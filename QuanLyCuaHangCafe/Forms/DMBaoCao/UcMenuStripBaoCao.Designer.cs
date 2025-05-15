@@ -65,6 +65,7 @@
             this.itemNhapHang.Name = "itemNhapHang";
             this.itemNhapHang.Size = new System.Drawing.Size(173, 27);
             this.itemNhapHang.Text = "Báo cáo nhập hàng";
+            this.itemNhapHang.Click += new System.EventHandler(this.itemNhapHang_Click);
             // 
             // itemDoanhThu
             // 

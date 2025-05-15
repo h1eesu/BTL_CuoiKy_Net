@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace QuanLyCuaHangCafe.Forms.FormBanHang
+namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
 {
     public partial class UcBanHang : UserControl
     {

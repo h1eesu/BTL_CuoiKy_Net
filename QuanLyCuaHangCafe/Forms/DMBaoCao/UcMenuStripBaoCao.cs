@@ -7,8 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using QuanLyCuaHangCafe.Forms.FormBanHang;
-using QuanLyCuaHangCafe.Forms;
+using QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang;
+using QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang;
 
 namespace QuanLyCuaHangCafe.Forms.DMBaoCao
 {
@@ -18,10 +18,15 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao
         {
             InitializeComponent();
         }
-
         private void itemBanHang_Click(object sender, EventArgs e)
         {
             var uc = new UcBanHang();
+            Panel panel = FormMain.PanelContent;
+            DAO.LoadPanel(uc, panel);
+        }
+        private void itemNhapHang_Click(object sender, EventArgs e)
+        {
+            var uc = new UcNhapHang();
             Panel panel = FormMain.PanelContent;
             DAO.LoadPanel(uc, panel);
         }

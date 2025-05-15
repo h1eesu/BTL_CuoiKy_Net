@@ -56,6 +56,12 @@
     <Compile Include="Forms\DMBaoCao\FormBanHang\UcBanHang.Designer.cs">
       <DependentUpon>UcBanHang.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\DMBaoCao\FormNhapHang\UcNhapHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMBaoCao\FormNhapHang\UcNhapHang.Designer.cs">
+      <DependentUpon>UcNhapHang.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\DMBaoCao\UcMenuStripBaoCao.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -72,6 +78,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Forms\DMBaoCao\FormBanHang\UcBanHang.resx">
       <DependentUpon>UcBanHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMBaoCao\FormNhapHang\UcNhapHang.resx">
+      <DependentUpon>UcNhapHang.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DMBaoCao\UcMenuStripBaoCao.resx">
       <DependentUpon>UcMenuStripBaoCao.cs</DependentUpon>

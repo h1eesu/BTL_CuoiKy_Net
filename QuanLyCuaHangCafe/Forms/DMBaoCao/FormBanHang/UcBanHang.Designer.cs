@@ -1,4 +1,4 @@
-﻿namespace QuanLyCuaHangCafe.Forms.FormBanHang
+﻿namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
 {
     partial class UcBanHang
     {
@@ -108,6 +108,8 @@
             this.cmbTenNV.Name = "cmbTenNV";
             this.cmbTenNV.Size = new System.Drawing.Size(234, 28);
             this.cmbTenNV.TabIndex = 5;
+            this.cmbTenNV.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbTenNV.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             // 
             // cmbTenSP
             // 
@@ -117,6 +119,8 @@
             this.cmbTenSP.Name = "cmbTenSP";
             this.cmbTenSP.Size = new System.Drawing.Size(234, 28);
             this.cmbTenSP.TabIndex = 6;
+            this.cmbTenSP.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbTenSP.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             // 
             // cmbTenNCC
             // 
@@ -126,6 +130,8 @@
             this.cmbTenNCC.Name = "cmbTenNCC";
             this.cmbTenNCC.Size = new System.Drawing.Size(234, 28);
             this.cmbTenNCC.TabIndex = 7;
+            this.cmbTenNCC.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbTenNCC.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             // 
             // btnTimKiem
             // 
