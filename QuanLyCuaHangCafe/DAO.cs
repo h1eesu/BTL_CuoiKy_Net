@@ -33,7 +33,6 @@ namespace QuanLyCuaHangCafe
         {
             try
             {
-                con.ConnectionString = connectionString;
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
@@ -50,6 +49,22 @@ namespace QuanLyCuaHangCafe
             DataTable dt = new DataTable();
             adapter.Fill(dt);
             return dt;
+        }
+        public static void LoadPanel(UserControl uc, Panel panel)
+        {
+            panel.Controls.Clear();
+            panel.Controls.Add(uc);
+            uc.Dock = DockStyle.Fill;
+        }
+        public static void LoadDataToComboBox(ComboBox cmb, string sql)
+        {
+            SqlCommand cmd = new SqlCommand(sql, con);
+            SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                cmb.Items.Add(reader[0].ToString());
+            }
+            reader.Close();
         }
     }
 }
