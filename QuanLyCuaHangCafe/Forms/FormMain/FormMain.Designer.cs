@@ -28,168 +28,158 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
-            this.meniDanhMuc = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuHoaDon = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuBaoCao = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuThoat = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemSanPham = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemNhanVien = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemKhachHang = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemNCC = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemKetQuaHDKD = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemBanHang = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemNhapHang = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemTopSanPham = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemLoai = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemQue = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuStrip1.SuspendLayout();
+            this.components = new System.ComponentModel.Container();
+            this.panelActivity = new System.Windows.Forms.Panel();
+            this.lblTime = new System.Windows.Forms.Label();
+            this.button5 = new System.Windows.Forms.Button();
+            this.btnThoat = new System.Windows.Forms.Button();
+            this.btnBaoCao = new System.Windows.Forms.Button();
+            this.btnHoaDon = new System.Windows.Forms.Button();
+            this.btnDanhMuc = new System.Windows.Forms.Button();
+            this.panelContent = new System.Windows.Forms.Panel();
+            this.panelMenuStrip = new System.Windows.Forms.Panel();
+            this.timer = new System.Windows.Forms.Timer(this.components);
+            this.panelActivity.SuspendLayout();
             this.SuspendLayout();
             // 
-            // menuStrip1
+            // panelActivity
             // 
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.meniDanhMuc,
-            this.menuHoaDon,
-            this.menuBaoCao,
-            this.menuThoat});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(800, 28);
-            this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
+            this.panelActivity.BackColor = System.Drawing.Color.LightGray;
+            this.panelActivity.Controls.Add(this.lblTime);
+            this.panelActivity.Controls.Add(this.button5);
+            this.panelActivity.Controls.Add(this.btnThoat);
+            this.panelActivity.Controls.Add(this.btnBaoCao);
+            this.panelActivity.Controls.Add(this.btnHoaDon);
+            this.panelActivity.Controls.Add(this.btnDanhMuc);
+            this.panelActivity.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelActivity.Location = new System.Drawing.Point(0, 0);
+            this.panelActivity.Name = "panelActivity";
+            this.panelActivity.Size = new System.Drawing.Size(152, 753);
+            this.panelActivity.TabIndex = 1;
             // 
-            // meniDanhMuc
+            // lblTime
             // 
-            this.meniDanhMuc.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.itemSanPham,
-            this.itemNhanVien,
-            this.itemKhachHang,
-            this.itemNCC,
-            this.itemLoai,
-            this.itemQue});
-            this.meniDanhMuc.Name = "meniDanhMuc";
-            this.meniDanhMuc.Size = new System.Drawing.Size(90, 24);
-            this.meniDanhMuc.Text = "Danh mục";
+            this.lblTime.AutoSize = true;
+            this.lblTime.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTime.Location = new System.Drawing.Point(12, 80);
+            this.lblTime.Name = "lblTime";
+            this.lblTime.Size = new System.Drawing.Size(50, 22);
+            this.lblTime.TabIndex = 5;
+            this.lblTime.Text = "Time";
             // 
-            // menuHoaDon
+            // button5
             // 
-            this.menuHoaDon.Name = "menuHoaDon";
-            this.menuHoaDon.Size = new System.Drawing.Size(81, 24);
-            this.menuHoaDon.Text = "Hóa đơn";
+            this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.button5.AutoSize = true;
+            this.button5.Location = new System.Drawing.Point(12, 444);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(132, 35);
+            this.button5.TabIndex = 4;
+            this.button5.Text = "button5";
+            this.button5.UseVisualStyleBackColor = true;
             // 
-            // menuBaoCao
+            // btnThoat
             // 
-            this.menuBaoCao.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.itemKetQuaHDKD,
-            this.itemBanHang,
-            this.itemNhapHang,
-            this.itemTopSanPham});
-            this.menuBaoCao.Name = "menuBaoCao";
-            this.menuBaoCao.Size = new System.Drawing.Size(77, 24);
-            this.menuBaoCao.Text = "Báo cáo";
+            this.btnThoat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnThoat.AutoSize = true;
+            this.btnThoat.Location = new System.Drawing.Point(12, 403);
+            this.btnThoat.Name = "btnThoat";
+            this.btnThoat.Size = new System.Drawing.Size(132, 35);
+            this.btnThoat.TabIndex = 3;
+            this.btnThoat.Text = "Thoát";
+            this.btnThoat.UseVisualStyleBackColor = true;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
-            // menuThoat
+            // btnBaoCao
             // 
-            this.menuThoat.Name = "menuThoat";
-            this.menuThoat.Size = new System.Drawing.Size(61, 24);
-            this.menuThoat.Text = "Thoát";
-            this.menuThoat.Click += new System.EventHandler(this.menuThoat_Click);
+            this.btnBaoCao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnBaoCao.AutoSize = true;
+            this.btnBaoCao.Location = new System.Drawing.Point(12, 362);
+            this.btnBaoCao.Name = "btnBaoCao";
+            this.btnBaoCao.Size = new System.Drawing.Size(132, 35);
+            this.btnBaoCao.TabIndex = 2;
+            this.btnBaoCao.Text = "Báo cáo";
+            this.btnBaoCao.UseVisualStyleBackColor = true;
+            this.btnBaoCao.Click += new System.EventHandler(this.btnBaoCao_Click);
             // 
-            // itemSanPham
+            // btnHoaDon
             // 
-            this.itemSanPham.Name = "itemSanPham";
-            this.itemSanPham.Size = new System.Drawing.Size(224, 26);
-            this.itemSanPham.Text = "Sản phẩm";
+            this.btnHoaDon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnHoaDon.AutoSize = true;
+            this.btnHoaDon.Location = new System.Drawing.Point(12, 321);
+            this.btnHoaDon.Name = "btnHoaDon";
+            this.btnHoaDon.Size = new System.Drawing.Size(132, 35);
+            this.btnHoaDon.TabIndex = 1;
+            this.btnHoaDon.Text = "Hóa đơn";
+            this.btnHoaDon.UseVisualStyleBackColor = true;
             // 
-            // itemNhanVien
+            // btnDanhMuc
             // 
-            this.itemNhanVien.Name = "itemNhanVien";
-            this.itemNhanVien.Size = new System.Drawing.Size(224, 26);
-            this.itemNhanVien.Text = "Nhân viên";
+            this.btnDanhMuc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnDanhMuc.AutoSize = true;
+            this.btnDanhMuc.Location = new System.Drawing.Point(12, 280);
+            this.btnDanhMuc.Name = "btnDanhMuc";
+            this.btnDanhMuc.Size = new System.Drawing.Size(132, 35);
+            this.btnDanhMuc.TabIndex = 0;
+            this.btnDanhMuc.Text = "Danh mục";
+            this.btnDanhMuc.UseVisualStyleBackColor = true;
             // 
-            // itemKhachHang
+            // panelContent
             // 
-            this.itemKhachHang.Name = "itemKhachHang";
-            this.itemKhachHang.Size = new System.Drawing.Size(224, 26);
-            this.itemKhachHang.Text = "Khách hàng";
+            this.panelContent.BackColor = System.Drawing.Color.Gainsboro;
+            this.panelContent.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelContent.Location = new System.Drawing.Point(152, 53);
+            this.panelContent.Name = "panelContent";
+            this.panelContent.Size = new System.Drawing.Size(1030, 700);
+            this.panelContent.TabIndex = 2;
             // 
-            // itemNCC
+            // panelMenuStrip
             // 
-            this.itemNCC.Name = "itemNCC";
-            this.itemNCC.Size = new System.Drawing.Size(224, 26);
-            this.itemNCC.Text = "Nhà cung cấp";
+            this.panelMenuStrip.BackColor = System.Drawing.Color.DarkGray;
+            this.panelMenuStrip.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelMenuStrip.Location = new System.Drawing.Point(152, 0);
+            this.panelMenuStrip.Name = "panelMenuStrip";
+            this.panelMenuStrip.Size = new System.Drawing.Size(1030, 42);
+            this.panelMenuStrip.TabIndex = 3;
             // 
-            // itemKetQuaHDKD
+            // timer
             // 
-            this.itemKetQuaHDKD.Name = "itemKetQuaHDKD";
-            this.itemKetQuaHDKD.Size = new System.Drawing.Size(248, 26);
-            this.itemKetQuaHDKD.Text = "Kết quả HĐKD";
-            // 
-            // itemBanHang
-            // 
-            this.itemBanHang.Name = "itemBanHang";
-            this.itemBanHang.Size = new System.Drawing.Size(248, 26);
-            this.itemBanHang.Text = "Bán hàng";
-            // 
-            // itemNhapHang
-            // 
-            this.itemNhapHang.Name = "itemNhapHang";
-            this.itemNhapHang.Size = new System.Drawing.Size(248, 26);
-            this.itemNhapHang.Text = "Nhập hàng";
-            // 
-            // itemTopSanPham
-            // 
-            this.itemTopSanPham.Name = "itemTopSanPham";
-            this.itemTopSanPham.Size = new System.Drawing.Size(248, 26);
-            this.itemTopSanPham.Text = "Top sản phẩm bán chạy";
-            // 
-            // itemLoai
-            // 
-            this.itemLoai.Name = "itemLoai";
-            this.itemLoai.Size = new System.Drawing.Size(224, 26);
-            this.itemLoai.Text = "Loại";
-            // 
-            // itemQue
-            // 
-            this.itemQue.Name = "itemQue";
-            this.itemQue.Size = new System.Drawing.Size(224, 26);
-            this.itemQue.Text = "Quê";
+            this.timer.Enabled = true;
+            this.timer.Interval = 1000;
+            this.timer.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
+            this.ClientSize = new System.Drawing.Size(1182, 753);
+            this.Controls.Add(this.panelMenuStrip);
+            this.Controls.Add(this.panelContent);
+            this.Controls.Add(this.panelActivity);
             this.Name = "FormMain";
             this.Text = "FormMain";
             this.Load += new System.EventHandler(this.FormMain_Load);
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
+            this.panelActivity.ResumeLayout(false);
+            this.panelActivity.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem meniDanhMuc;
-        private System.Windows.Forms.ToolStripMenuItem itemSanPham;
-        private System.Windows.Forms.ToolStripMenuItem itemNhanVien;
-        private System.Windows.Forms.ToolStripMenuItem itemKhachHang;
-        private System.Windows.Forms.ToolStripMenuItem itemNCC;
-        private System.Windows.Forms.ToolStripMenuItem menuHoaDon;
-        private System.Windows.Forms.ToolStripMenuItem menuBaoCao;
-        private System.Windows.Forms.ToolStripMenuItem itemKetQuaHDKD;
-        private System.Windows.Forms.ToolStripMenuItem itemBanHang;
-        private System.Windows.Forms.ToolStripMenuItem itemNhapHang;
-        private System.Windows.Forms.ToolStripMenuItem itemTopSanPham;
-        private System.Windows.Forms.ToolStripMenuItem menuThoat;
-        private System.Windows.Forms.ToolStripMenuItem itemLoai;
-        private System.Windows.Forms.ToolStripMenuItem itemQue;
+        private System.Windows.Forms.Panel panelActivity;
+        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button btnThoat;
+        private System.Windows.Forms.Button btnBaoCao;
+        private System.Windows.Forms.Button btnHoaDon;
+        private System.Windows.Forms.Button btnDanhMuc;
+        private System.Windows.Forms.Panel panelContent;
+        private System.Windows.Forms.Panel panelMenuStrip;
+        private System.Windows.Forms.Timer timer;
+        private System.Windows.Forms.Label lblTime;
     }
 }

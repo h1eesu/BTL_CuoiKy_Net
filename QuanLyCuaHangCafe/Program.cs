@@ -16,7 +16,7 @@ namespace QuanLyCuaHangCafe
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormBanHang());
+            Application.Run(new FormMain());
         }
     }
 }
