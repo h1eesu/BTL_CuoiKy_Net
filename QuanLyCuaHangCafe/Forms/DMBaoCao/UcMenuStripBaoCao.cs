@@ -30,5 +30,22 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao
             Panel panel = FormMain.PanelContent;
             DAO.LoadPanel(uc, panel);
         }
+
+        private ToolStripMenuItem currentSelectItem = null;
+        private void menuStripBaoCao_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            ToolStripMenuItem clickItem = e.ClickedItem as ToolStripMenuItem;
+            if (currentSelectItem == clickItem) return;
+            if (currentSelectItem != null)
+            {
+                currentSelectItem.BackColor = SystemColors.Control;
+                currentSelectItem.ForeColor = SystemColors.ControlText;
+                currentSelectItem.Font = new Font(currentSelectItem.Font, FontStyle.Regular);
+            }
+            currentSelectItem = clickItem;
+            currentSelectItem.BackColor = Color.LightBlue;
+            currentSelectItem.ForeColor = Color.Black;
+            currentSelectItem.Font = new Font(currentSelectItem.Font, FontStyle.Italic);
+        }
     }
 }

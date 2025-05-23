@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using System.Drawing;
 
 namespace QuanLyCuaHangCafe
 {
@@ -45,10 +46,15 @@ namespace QuanLyCuaHangCafe
         }
         public static DataTable LoadDataToTable(string sql)
         {
-            SqlDataAdapter adapter = new SqlDataAdapter(sql, con);
-            DataTable dt = new DataTable();
-            adapter.Fill(dt);
-            return dt;
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                {
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    return dt;
+                }
+            }
         }
         public static void LoadPanel(UserControl uc, Panel panel)
         {
@@ -65,6 +71,15 @@ namespace QuanLyCuaHangCafe
                 cmb.Items.Add(reader[0].ToString());
             }
             reader.Close();
+        }
+        public static void checkMaskedDate(MaskedTextBox mtb)
+        {
+            bool isValid = DateTime.TryParseExact(mtb.Text, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime dt);
+            if(!isValid )
+            {
+                MessageBox.Show("Ngày không hợp lệ");
+                mtb.Focus();
+            }    
         }
     }
 }

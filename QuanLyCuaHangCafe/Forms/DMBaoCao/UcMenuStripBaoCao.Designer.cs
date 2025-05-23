@@ -38,7 +38,7 @@
             // 
             // menuStripBaoCao
             // 
-            this.menuStripBaoCao.BackColor = System.Drawing.Color.Gainsboro;
+            this.menuStripBaoCao.BackColor = System.Drawing.SystemColors.Control;
             this.menuStripBaoCao.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.menuStripBaoCao.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStripBaoCao.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -52,6 +52,7 @@
             this.menuStripBaoCao.Size = new System.Drawing.Size(1032, 31);
             this.menuStripBaoCao.TabIndex = 0;
             this.menuStripBaoCao.Text = "menuStripBaoCao";
+            this.menuStripBaoCao.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStripBaoCao_ItemClicked);
             // 
             // itemBanHang
             // 

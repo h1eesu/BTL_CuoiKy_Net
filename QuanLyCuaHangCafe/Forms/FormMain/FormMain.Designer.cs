@@ -133,18 +133,19 @@
             // 
             this.panelContent.BackColor = System.Drawing.Color.Gainsboro;
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelContent.Location = new System.Drawing.Point(152, 53);
+            this.panelContent.Location = new System.Drawing.Point(152, 38);
             this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(1030, 700);
+            this.panelContent.Size = new System.Drawing.Size(1030, 715);
             this.panelContent.TabIndex = 2;
             // 
             // panelMenuStrip
             // 
-            this.panelMenuStrip.BackColor = System.Drawing.Color.DarkGray;
+            this.panelMenuStrip.BackColor = System.Drawing.SystemColors.Control;
+            this.panelMenuStrip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelMenuStrip.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelMenuStrip.Location = new System.Drawing.Point(152, 0);
             this.panelMenuStrip.Name = "panelMenuStrip";
-            this.panelMenuStrip.Size = new System.Drawing.Size(1030, 42);
+            this.panelMenuStrip.Size = new System.Drawing.Size(1030, 36);
             this.panelMenuStrip.TabIndex = 3;
             // 
             // timer
