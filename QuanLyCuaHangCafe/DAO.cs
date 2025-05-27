@@ -74,14 +74,5 @@ namespace QuanLyCuaHangCafe
             }
             reader.Close();
         }
-        public static void checkMaskedDate(MaskedTextBox mtb)
-        {
-            bool isValid = DateTime.TryParseExact(mtb.Text, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime dt);
-            if(!isValid )
-            {
-                MessageBox.Show("Ngày không hợp lệ");
-                mtb.Focus();
-            }    
-        }
     }
 }

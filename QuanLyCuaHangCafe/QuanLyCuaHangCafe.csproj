@@ -69,6 +69,12 @@
     <Compile Include="Forms\DMBaoCao\UcMenuStripBaoCao.Designer.cs">
       <DependentUpon>UcMenuStripBaoCao.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\DMDanhMuc\UcMenuStripDanhMuc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\UcMenuStripDanhMuc.Designer.cs">
+      <DependentUpon>UcMenuStripDanhMuc.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormMain\FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -103,6 +109,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DMBaoCao\UcMenuStripBaoCao.resx">
       <DependentUpon>UcMenuStripBaoCao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\UcMenuStripDanhMuc.resx">
+      <DependentUpon>UcMenuStripDanhMuc.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormMain\FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
