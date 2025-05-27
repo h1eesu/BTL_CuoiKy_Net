@@ -69,9 +69,6 @@
             // 
             // button5
             // 
-            this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.button5.AutoSize = true;
             this.button5.Location = new System.Drawing.Point(12, 444);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(132, 35);
@@ -81,9 +78,6 @@
             // 
             // btnThoat
             // 
-            this.btnThoat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnThoat.AutoSize = true;
             this.btnThoat.Location = new System.Drawing.Point(12, 403);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(132, 35);
@@ -94,9 +88,6 @@
             // 
             // btnBaoCao
             // 
-            this.btnBaoCao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnBaoCao.AutoSize = true;
             this.btnBaoCao.Location = new System.Drawing.Point(12, 362);
             this.btnBaoCao.Name = "btnBaoCao";
             this.btnBaoCao.Size = new System.Drawing.Size(132, 35);
@@ -107,9 +98,6 @@
             // 
             // btnHoaDon
             // 
-            this.btnHoaDon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnHoaDon.AutoSize = true;
             this.btnHoaDon.Location = new System.Drawing.Point(12, 321);
             this.btnHoaDon.Name = "btnHoaDon";
             this.btnHoaDon.Size = new System.Drawing.Size(132, 35);
@@ -119,15 +107,13 @@
             // 
             // btnDanhMuc
             // 
-            this.btnDanhMuc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnDanhMuc.AutoSize = true;
             this.btnDanhMuc.Location = new System.Drawing.Point(12, 280);
             this.btnDanhMuc.Name = "btnDanhMuc";
             this.btnDanhMuc.Size = new System.Drawing.Size(132, 35);
             this.btnDanhMuc.TabIndex = 0;
             this.btnDanhMuc.Text = "Danh mục";
             this.btnDanhMuc.UseVisualStyleBackColor = true;
+            this.btnDanhMuc.Click += new System.EventHandler(this.btnDanhMuc_Click);
             // 
             // panelContent
             // 
@@ -135,7 +121,7 @@
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelContent.Location = new System.Drawing.Point(152, 38);
             this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(1030, 715);
+            this.panelContent.Size = new System.Drawing.Size(1130, 715);
             this.panelContent.TabIndex = 2;
             // 
             // panelMenuStrip
@@ -145,7 +131,7 @@
             this.panelMenuStrip.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelMenuStrip.Location = new System.Drawing.Point(152, 0);
             this.panelMenuStrip.Name = "panelMenuStrip";
-            this.panelMenuStrip.Size = new System.Drawing.Size(1030, 36);
+            this.panelMenuStrip.Size = new System.Drawing.Size(1130, 36);
             this.panelMenuStrip.TabIndex = 3;
             // 
             // timer
@@ -158,7 +144,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1182, 753);
+            this.ClientSize = new System.Drawing.Size(1282, 753);
             this.Controls.Add(this.panelMenuStrip);
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.panelActivity);

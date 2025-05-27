@@ -42,5 +42,10 @@ namespace QuanLyCuaHangCafe
         {
             lblTime.Text = DateTime.Now.ToString("HH:mm:ss \ndd/MM/yyyy");
         }
+
+        private void btnDanhMuc_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

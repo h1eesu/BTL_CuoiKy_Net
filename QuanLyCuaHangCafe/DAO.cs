@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 using System.Drawing;
+using QuanLyCuaHangCafe.Forms.UcUtils;
 
 namespace QuanLyCuaHangCafe
 {
@@ -59,8 +60,9 @@ namespace QuanLyCuaHangCafe
         public static void LoadPanel(UserControl uc, Panel panel)
         {
             panel.Controls.Clear();
-            panel.Controls.Add(uc);
             uc.Dock = DockStyle.Fill;
+            panel.Controls.Add(uc);
+            
         }
         public static void LoadDataToComboBox(ComboBox cmb, string sql)
         {
