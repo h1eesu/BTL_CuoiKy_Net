@@ -1,0 +1,172 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
+{
+    public partial class UcCongDung : UserControl
+    {
+        public UcCongDung()
+        {
+            InitializeComponent();
+        }
+
+        DataTable tblCongDung;
+        private void UcCongDung_Load(object sender, EventArgs e)
+        {
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = false;
+            Load_DataGridView();
+            ResetValues();
+        }
+        private void Load_DataGridView()
+        {
+            string sql = "select * from tblCongDung";
+            tblCongDung = DAO.LoadDataToTable(sql);
+            dtgCongDung.DataSource = tblCongDung;
+            dtgCongDung.DefaultCellStyle.Font = new Font("Segoe UI", 10);
+            dtgCongDung.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            dtgCongDung.Columns[0].HeaderText = "Mã công dụng";
+            dtgCongDung.Columns[1].HeaderText = "Tên công dụng";
+            dtgCongDung.AllowUserToAddRows = false;
+            dtgCongDung.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dtgCongDung.EditMode = DataGridViewEditMode.EditProgrammatically;
+        }
+        private void ResetValues()
+        {
+            txtMacongdung.Text = "";
+            txtTencongdung.Text = "";
+        }
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            ResetValues();
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnThem.Enabled = false;
+            btnLuu.Enabled = true;
+            txtMacongdung.Enabled = true;
+            txtMacongdung.Focus();
+        }
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            txtMacongdung.Show();
+            string sql;
+            if (tblCongDung.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtMacongdung.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtTencongdung.Text == "")
+            {
+                MessageBox.Show("Hãy nhập tên công dụng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtTencongdung.Focus();
+            }
+            sql = "UPDATE tblCongDung SET TenCongDung=N'" + txtTencongdung.Text.ToString() + "' WHERE MaCongdung=N'" + txtMacongdung.Text + "'";
+            DAO.RunSql(sql);
+            Load_DataGridView();
+            btnBoqua.Enabled = false;
+            btnThem.Enabled = true;
+            ResetValues();
+        }
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (tblCongDung.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtMacongdung.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Bạn có chắc muốn xóa công dụng này không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                sql = "DELETE tblCongDung WHERE MaCongDung=N'" + txtMacongdung.Text + "'";
+                DAO.RunSql(sql);
+                Load_DataGridView();
+                ResetValues();
+                btnBoqua.Enabled = false;
+                btnThem.Enabled = true;
+            }
+
+        }
+        private void btnBoqua_Click(object sender, EventArgs e)
+        {
+            ResetValues();
+            btnXoa.Enabled = true;
+            btnThem.Enabled = true;
+            btnSua.Enabled = true;
+            btnBoqua.Enabled = false;
+            btnLuu.Enabled = false;
+            txtMacongdung.Enabled = false;
+        }
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (txtMacongdung.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập mã công dụng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMacongdung.Focus();
+                return;
+            }
+            if (txtTencongdung.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập tên công dụng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtTencongdung.Focus();
+                return;
+            }
+            sql = "SELECT MaCongDung FROM tblCongDung WHERE MaCongDung=N'" + txtMacongdung.Text.Trim() + "'";
+            if (DAO.CheckKey(sql))
+            {
+                MessageBox.Show("Mã công dụng này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMacongdung.Focus();
+                return;
+            }
+            sql = "INSERT INTO tblCongDung(MaCongDung, TenCongDung) VALUES(N'" + txtMacongdung.Text + "',N'" + txtTencongdung.Text + "')";
+            DAO.RunSql(sql);
+            MessageBox.Show("Lưu thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Load_DataGridView();
+            ResetValues();
+            btnXoa.Enabled = true;
+            btnThem.Enabled = true;
+            btnSua.Enabled = true;
+            btnBoqua.Enabled = false;
+            btnLuu.Enabled = false;
+            txtMacongdung.Enabled = false;
+        }
+        private void dtgCongDung_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (btnThem.Enabled == false)
+            {
+                MessageBox.Show("Bạn đang ở chế độ thêm mới, không thể chọn bản ghi", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (tblCongDung.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            txtMacongdung.Text = dtgCongDung.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            txtTencongdung.Text = dtgCongDung.CurrentRow.Cells["TenCongDung"].Value.ToString();
+            txtMacongdung.Enabled = false;
+            btnSua.Enabled = true;
+            btnXoa.Enabled = true;
+            btnBoqua.Enabled = true;
+        }
+    }
+}
+

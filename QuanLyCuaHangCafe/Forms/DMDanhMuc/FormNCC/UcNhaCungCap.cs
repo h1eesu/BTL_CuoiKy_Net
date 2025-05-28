@@ -1,0 +1,203 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
+{
+    public partial class UcNhaCungCap : UserControl
+    {
+        public UcNhaCungCap()
+        {
+            InitializeComponent();
+        }
+        DataTable tblNhacungcap = new DataTable();
+        private void UcNhaCungCap_Load(object sender, EventArgs e)
+        {
+            LoadDataToGridView();
+            ResetValues();
+        }
+        private void ButtonState()
+        {
+            btnXoa.Enabled = true;
+            btnThem.Enabled = true;
+            btnSua.Enabled = true;
+            btnBoqua.Enabled = false;
+            btnLuu.Enabled = false;
+            txtMaNCC.Enabled = false;
+        }
+        private void LoadDataToGridView()
+        {
+            string sql;
+            sql = "SELECT MaNCC, TenNCC, Diachi,SDT FROM tblNhacungcap";
+            tblNhacungcap = DAO.LoadDataToTable(sql);
+            dtgNCC.DataSource = tblNhacungcap;
+            dtgNCC.DefaultCellStyle.Font = new Font("Segoe UI", 10);
+            dtgNCC.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            dtgNCC.Columns[0].HeaderText = "Mã nhà cung cấp";
+            dtgNCC.Columns[1].HeaderText = "Tên nhà cung cấp";
+            dtgNCC.Columns[2].HeaderText = "Địa chỉ";
+            dtgNCC.Columns[3].HeaderText = "Điện thoại";
+            dtgNCC.Columns[0].Width = 150;
+            dtgNCC.Columns[1].Width = 200;
+            dtgNCC.Columns[2].Width = 270;
+            dtgNCC.Columns[3].Width = 150;
+            dtgNCC.AllowUserToAddRows = false;
+            dtgNCC.EditMode = DataGridViewEditMode.EditProgrammatically;
+        }
+        private void dtgNCC_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (btnThem.Enabled == false)
+            {
+                MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMaNCC.Focus();
+                return;
+            }
+            if (dtgNCC.Rows.Count == 0)//
+            {
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            txtMaNCC.Text = dtgNCC.CurrentRow.Cells["MaNCC"].Value.ToString();
+            txtTenNCC.Text = dtgNCC.CurrentRow.Cells["TenNCC"].Value.ToString();
+            txtDiachi.Text = dtgNCC.CurrentRow.Cells["Diachi"].Value.ToString();
+            maskedSDT.Text = dtgNCC.CurrentRow.Cells["SDT"].Value.ToString();
+            btnSua.Enabled = true;
+            btnXoa.Enabled = true;
+            btnBoqua.Enabled = true;
+        }
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnThem.Enabled = false;
+            btnLuu.Enabled = true;
+            ResetValues();
+            txtMaNCC.Enabled = true;
+            txtMaNCC.Focus();
+        }
+        private void ResetValues()
+        {
+            txtMaNCC.Text = "";
+            txtTenNCC.Text = "";
+            txtDiachi.Text = "";
+            maskedSDT.Text = "";
+        }
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (txtMaNCC.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập mã nhà cung cấp! ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMaNCC.Focus();
+                return;
+            }
+            if (txtTenNCC.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập tên Nhà cung cấp! ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTenNCC.Focus();
+                return;
+            }
+            if (txtDiachi.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập địa chỉ ! ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDiachi.Focus();
+                return;
+            }
+            if (maskedSDT.Text == "(   )    -")
+            {
+                MessageBox.Show("Bạn phải nhập số điện thoại! ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                maskedSDT.Focus();
+                return;
+            }
+
+            sql = "select MaNCC from tblNhacungcap where MaNCC =N'" + txtMaNCC.Text + "'";
+            if (DAO.CheckKey(sql))
+            {
+                MessageBox.Show("Mã này đã có, bạn phải nhập mã khác!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMaNCC.Focus();
+                txtMaNCC.Text = "";
+                return;
+            }
+            sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + maskedSDT.Text + "');";
+            DAO.RunSql(sql);
+            LoadDataToGridView();
+            ResetValues();
+            ButtonState();
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (dtgNCC.Rows.Count == 0)
+            {
+                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Bạn có muốn thay đổi thông tin nhà cung cấp không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                if (txtMaNCC.Text == "")
+                {
+                    MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (txtTenNCC.Text.Trim().Length == 0)
+                {
+                    MessageBox.Show("Bạn phải nhập tên nhà cung cấp", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTenNCC.Focus();
+                    return;
+                }
+                if (txtDiachi.Text.Trim().Length == 0)
+                {
+                    MessageBox.Show("Bạn phải nhập địa chỉ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDiachi.Focus();
+                    return;
+                }
+                if (maskedSDT.Text == "(   )     -")
+                {
+                    MessageBox.Show("Bạn phải nhập điện thoại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    maskedSDT.Focus();
+                    return;
+                }
+
+                sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + maskedSDT.Text.ToString() + "' where MaNCC=N'" + txtMaNCC.Text + "'";
+                DAO.RunSql(sql);
+                LoadDataToGridView();
+                ResetValues();
+            }
+        }
+        private void btnBoqua_Click(object sender, EventArgs e)
+        {
+            ResetValues();
+            ButtonState();
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (dtgNCC.Rows.Count == 0)
+            {
+                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtMaNCC.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Bạn có muốn xóa không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                sql = "DELETE tblNhacungcap WHERE MaNCC=N'" + txtMaNCC.Text + "'";
+                DAO.RunSql(sql);
+                LoadDataToGridView();
+                ResetValues();
+            }
+        }
+    }
+}

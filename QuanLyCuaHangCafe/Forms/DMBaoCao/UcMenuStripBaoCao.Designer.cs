@@ -31,27 +31,26 @@
             this.menuStripBaoCao = new System.Windows.Forms.MenuStrip();
             this.itemBanHang = new System.Windows.Forms.ToolStripMenuItem();
             this.itemNhapHang = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemDoanhThu = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemTopSanPham = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemKQHDKD = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStripBaoCao.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStripBaoCao
             // 
-            this.menuStripBaoCao.BackColor = System.Drawing.Color.Gainsboro;
+            this.menuStripBaoCao.BackColor = System.Drawing.SystemColors.Control;
             this.menuStripBaoCao.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.menuStripBaoCao.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStripBaoCao.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.itemBanHang,
             this.itemNhapHang,
-            this.itemDoanhThu,
-            this.itemTopSanPham});
+            this.itemKQHDKD});
             this.menuStripBaoCao.Location = new System.Drawing.Point(0, 0);
             this.menuStripBaoCao.Margin = new System.Windows.Forms.Padding(1);
             this.menuStripBaoCao.Name = "menuStripBaoCao";
             this.menuStripBaoCao.Size = new System.Drawing.Size(1032, 31);
             this.menuStripBaoCao.TabIndex = 0;
             this.menuStripBaoCao.Text = "menuStripBaoCao";
+            this.menuStripBaoCao.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStripBaoCao_ItemClicked);
             // 
             // itemBanHang
             // 
@@ -65,18 +64,14 @@
             this.itemNhapHang.Name = "itemNhapHang";
             this.itemNhapHang.Size = new System.Drawing.Size(173, 27);
             this.itemNhapHang.Text = "Báo cáo nhập hàng";
+            this.itemNhapHang.Click += new System.EventHandler(this.itemNhapHang_Click);
             // 
-            // itemDoanhThu
+            // itemKQHDKD
             // 
-            this.itemDoanhThu.Name = "itemDoanhThu";
-            this.itemDoanhThu.Size = new System.Drawing.Size(170, 27);
-            this.itemDoanhThu.Text = "Báo cáo doanh thu";
-            // 
-            // itemTopSanPham
-            // 
-            this.itemTopSanPham.Name = "itemTopSanPham";
-            this.itemTopSanPham.Size = new System.Drawing.Size(196, 27);
-            this.itemTopSanPham.Text = "Báo cáo top sản phẩm";
+            this.itemKQHDKD.Name = "itemKQHDKD";
+            this.itemKQHDKD.Size = new System.Drawing.Size(159, 27);
+            this.itemKQHDKD.Text = "Báo cáo KQHDKD";
+            this.itemKQHDKD.Click += new System.EventHandler(this.itemKQHDKD_Click);
             // 
             // UcMenuStripBaoCao
             // 
@@ -97,7 +92,6 @@
         private System.Windows.Forms.MenuStrip menuStripBaoCao;
         private System.Windows.Forms.ToolStripMenuItem itemBanHang;
         private System.Windows.Forms.ToolStripMenuItem itemNhapHang;
-        private System.Windows.Forms.ToolStripMenuItem itemDoanhThu;
-        private System.Windows.Forms.ToolStripMenuItem itemTopSanPham;
+        private System.Windows.Forms.ToolStripMenuItem itemKQHDKD;
     }
 }
