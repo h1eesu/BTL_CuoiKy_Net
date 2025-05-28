@@ -49,20 +49,24 @@
             // dtgKhachHang
             // 
             this.dtgKhachHang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgKhachHang.Location = new System.Drawing.Point(14, 302);
+            this.dtgKhachHang.Location = new System.Drawing.Point(16, 378);
+            this.dtgKhachHang.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.dtgKhachHang.Name = "dtgKhachHang";
             this.dtgKhachHang.RowHeadersWidth = 51;
             this.dtgKhachHang.RowTemplate.Height = 24;
-            this.dtgKhachHang.Size = new System.Drawing.Size(1100, 400);
+            this.dtgKhachHang.Size = new System.Drawing.Size(1238, 500);
             this.dtgKhachHang.TabIndex = 2;
             this.dtgKhachHang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgKhachHang_CellContentClick);
             // 
             // btnTimKiem
             // 
             this.btnTimKiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimKiem.Location = new System.Drawing.Point(710, 251);
+            this.btnTimKiem.Image = global::QuanLyCuaHangCafe.Properties.Resources.Find16;
+            this.btnTimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTimKiem.Location = new System.Drawing.Point(788, 314);
+            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnTimKiem.Name = "btnTimKiem";
-            this.btnTimKiem.Size = new System.Drawing.Size(103, 33);
+            this.btnTimKiem.Size = new System.Drawing.Size(135, 41);
             this.btnTimKiem.TabIndex = 29;
             this.btnTimKiem.Text = "Tìm kiếm";
             this.btnTimKiem.UseVisualStyleBackColor = true;
@@ -71,9 +75,12 @@
             // btnLuu
             // 
             this.btnLuu.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLuu.Location = new System.Drawing.Point(575, 251);
+            this.btnLuu.Image = global::QuanLyCuaHangCafe.Properties.Resources.print;
+            this.btnLuu.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLuu.Location = new System.Drawing.Point(647, 314);
+            this.btnLuu.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(103, 33);
+            this.btnLuu.Size = new System.Drawing.Size(116, 41);
             this.btnLuu.TabIndex = 27;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = true;
@@ -82,9 +89,12 @@
             // btnSua
             // 
             this.btnSua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSua.Location = new System.Drawing.Point(441, 251);
+            this.btnSua.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit;
+            this.btnSua.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSua.Location = new System.Drawing.Point(496, 314);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(103, 33);
+            this.btnSua.Size = new System.Drawing.Size(116, 41);
             this.btnSua.TabIndex = 26;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = true;
@@ -93,9 +103,12 @@
             // btnXoa
             // 
             this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(308, 251);
+            this.btnXoa.Image = global::QuanLyCuaHangCafe.Properties.Resources.Delete16;
+            this.btnXoa.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnXoa.Location = new System.Drawing.Point(346, 314);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(103, 33);
+            this.btnXoa.Size = new System.Drawing.Size(116, 41);
             this.btnXoa.TabIndex = 25;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
@@ -104,9 +117,12 @@
             // btnThem
             // 
             this.btnThem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThem.Location = new System.Drawing.Point(172, 251);
+            this.btnThem.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit_add;
+            this.btnThem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnThem.Location = new System.Drawing.Point(194, 314);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(103, 33);
+            this.btnThem.Size = new System.Drawing.Size(116, 41);
             this.btnThem.TabIndex = 24;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = true;
@@ -115,34 +131,37 @@
             // txtMaKH
             // 
             this.txtMaKH.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMaKH.Location = new System.Drawing.Point(281, 87);
+            this.txtMaKH.Location = new System.Drawing.Point(316, 109);
+            this.txtMaKH.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtMaKH.Name = "txtMaKH";
-            this.txtMaKH.Size = new System.Drawing.Size(233, 27);
+            this.txtMaKH.Size = new System.Drawing.Size(262, 31);
             this.txtMaKH.TabIndex = 30;
             // 
             // txtTenKH
             // 
             this.txtTenKH.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTenKH.Location = new System.Drawing.Point(278, 148);
+            this.txtTenKH.Location = new System.Drawing.Point(313, 185);
+            this.txtTenKH.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTenKH.Name = "txtTenKH";
-            this.txtTenKH.Size = new System.Drawing.Size(236, 27);
+            this.txtTenKH.Size = new System.Drawing.Size(265, 31);
             this.txtTenKH.TabIndex = 31;
             // 
             // txtDiachi
             // 
             this.txtDiachi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDiachi.Location = new System.Drawing.Point(757, 87);
+            this.txtDiachi.Location = new System.Drawing.Point(852, 109);
+            this.txtDiachi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtDiachi.Name = "txtDiachi";
-            this.txtDiachi.Size = new System.Drawing.Size(218, 27);
+            this.txtDiachi.Size = new System.Drawing.Size(245, 31);
             this.txtDiachi.TabIndex = 32;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(109, 88);
+            this.label1.Location = new System.Drawing.Point(123, 110);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(147, 25);
+            this.label1.Size = new System.Drawing.Size(174, 29);
             this.label1.TabIndex = 33;
             this.label1.Text = "Mã khách hàng";
             // 
@@ -150,9 +169,9 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(109, 149);
+            this.label2.Location = new System.Drawing.Point(123, 186);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(154, 25);
+            this.label2.Size = new System.Drawing.Size(184, 29);
             this.label2.TabIndex = 34;
             this.label2.Text = "Tên khách hàng";
             // 
@@ -160,37 +179,41 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(663, 88);
+            this.label3.Location = new System.Drawing.Point(746, 110);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(71, 25);
+            this.label3.Size = new System.Drawing.Size(86, 29);
             this.label3.TabIndex = 35;
             this.label3.Text = "Địa chỉ";
             // 
             // mskDienthoai
             // 
             this.mskDienthoai.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mskDienthoai.Location = new System.Drawing.Point(757, 148);
+            this.mskDienthoai.Location = new System.Drawing.Point(852, 185);
+            this.mskDienthoai.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.mskDienthoai.Mask = "(999) 000-0000";
             this.mskDienthoai.Name = "mskDienthoai";
-            this.mskDienthoai.Size = new System.Drawing.Size(218, 27);
+            this.mskDienthoai.Size = new System.Drawing.Size(245, 31);
             this.mskDienthoai.TabIndex = 36;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(663, 149);
+            this.label4.Location = new System.Drawing.Point(746, 186);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(53, 25);
+            this.label4.Size = new System.Drawing.Size(62, 29);
             this.label4.TabIndex = 37;
             this.label4.Text = "SDT";
             // 
             // btnBoqua
             // 
             this.btnBoqua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBoqua.Location = new System.Drawing.Point(843, 251);
+            this.btnBoqua.Image = global::QuanLyCuaHangCafe.Properties.Resources.next;
+            this.btnBoqua.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnBoqua.Location = new System.Drawing.Point(948, 314);
+            this.btnBoqua.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnBoqua.Name = "btnBoqua";
-            this.btnBoqua.Size = new System.Drawing.Size(103, 33);
+            this.btnBoqua.Size = new System.Drawing.Size(116, 41);
             this.btnBoqua.TabIndex = 38;
             this.btnBoqua.Text = "Bỏ qua";
             this.btnBoqua.UseVisualStyleBackColor = true;
@@ -198,7 +221,7 @@
             // 
             // UcKhachHang
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.btnBoqua);
             this.Controls.Add(this.label4);
@@ -215,8 +238,9 @@
             this.Controls.Add(this.btnXoa);
             this.Controls.Add(this.btnThem);
             this.Controls.Add(this.dtgKhachHang);
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "UcKhachHang";
-            this.Size = new System.Drawing.Size(1130, 715);
+            this.Size = new System.Drawing.Size(1271, 894);
             this.Load += new System.EventHandler(this.UcKhachHang_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dtgKhachHang)).EndInit();
             this.ResumeLayout(false);
