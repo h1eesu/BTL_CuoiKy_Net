@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using QuanLyCuaHangCafe.Forms.DMBaoCao;
+using QuanLyCuaHangCafe.Forms.DMDanhMuc;
 
 namespace QuanLyCuaHangCafe
 {
@@ -33,19 +34,29 @@ namespace QuanLyCuaHangCafe
         }
         private void btnBaoCao_Click(object sender, EventArgs e)
         {
+            Panel panelcontent = panelContent;
+            if(panelcontent != null)
+            {
+                panelcontent.Controls.Clear();
+            }
             var uc = new UcMenuStripBaoCao();
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
         }
-
         private void timer1_Tick(object sender, EventArgs e)
         {
             lblTime.Text = DateTime.Now.ToString("HH:mm:ss \ndd/MM/yyyy");
         }
-
         private void btnDanhMuc_Click(object sender, EventArgs e)
         {
-
+            Panel panelcontent = panelContent;
+            if (panelcontent != null)
+            {
+                panelcontent.Controls.Clear();
+            }
+            var uc = new UcMenuStripDanhMuc();
+            Panel panel = panelMenuStrip;
+            DAO.LoadPanel(uc, panel);
         }
     }
 }

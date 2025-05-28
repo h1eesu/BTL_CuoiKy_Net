@@ -74,5 +74,51 @@ namespace QuanLyCuaHangCafe
             }
             reader.Close();
         }
+        public static bool CheckKey(string sql)
+        {
+            SqlDataAdapter da = new SqlDataAdapter(sql, DAO.con);
+            DataTable table = new DataTable();
+            da.Fill(table);
+            if (table.Rows.Count > 0)
+                return true;
+            else
+                return false;
+        }
+        public static void RunSql(string sql)
+        {
+            SqlCommand cmd = new SqlCommand(sql, con);
+            try
+            {
+                cmd.ExecuteNonQuery();
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+            cmd.Dispose();
+            cmd = null;
+        }
+        public static void FillCombo(string sql, ComboBox cbo, string ma, string ten)
+        {
+            SqlDataAdapter Mydata = new SqlDataAdapter(sql, DAO.con);
+            DataTable table = new DataTable();
+            Mydata.Fill(table);
+            cbo.DataSource = table;
+            cbo.ValueMember = ma; // Truong gia tri
+            cbo.DisplayMember = ten; // Truong hien thi
+        }
+        public static string GetFieldValues(string sql)
+        {
+            string ma = "";
+            SqlCommand cmd = new SqlCommand(sql, DAO.con);
+            SqlDataReader reader;
+            reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                ma = reader.GetValue(0).ToString();
+            }
+            reader.Close();
+            return ma;
+        }
     }
 }

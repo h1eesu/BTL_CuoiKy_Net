@@ -69,6 +69,42 @@
     <Compile Include="Forms\DMBaoCao\UcMenuStripBaoCao.Designer.cs">
       <DependentUpon>UcMenuStripBaoCao.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormCongDung\UcCongDung.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormCongDung\UcCongDung.Designer.cs">
+      <DependentUpon>UcCongDung.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormKhachHang\UcKhachHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormKhachHang\UcKhachHang.Designer.cs">
+      <DependentUpon>UcKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormLoai\UcLoai.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormLoai\UcLoai.Designer.cs">
+      <DependentUpon>UcLoai.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormNCC\UcNhaCungCap.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormNCC\UcNhaCungCap.Designer.cs">
+      <DependentUpon>UcNhaCungCap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormNhanVien\UcNhanVien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormNhanVien\UcNhanVien.Designer.cs">
+      <DependentUpon>UcNhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormSanPham\UcSanPham.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DMDanhMuc\FormSanPham\UcSanPham.Designer.cs">
+      <DependentUpon>UcSanPham.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\DMDanhMuc\UcMenuStripDanhMuc.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -109,6 +145,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DMBaoCao\UcMenuStripBaoCao.resx">
       <DependentUpon>UcMenuStripBaoCao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormCongDung\UcCongDung.resx">
+      <DependentUpon>UcCongDung.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormKhachHang\UcKhachHang.resx">
+      <DependentUpon>UcKhachHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormLoai\UcLoai.resx">
+      <DependentUpon>UcLoai.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormNCC\UcNhaCungCap.resx">
+      <DependentUpon>UcNhaCungCap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormNhanVien\UcNhanVien.resx">
+      <DependentUpon>UcNhanVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DMDanhMuc\FormSanPham\UcSanPham.resx">
+      <DependentUpon>UcSanPham.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DMDanhMuc\UcMenuStripDanhMuc.resx">
       <DependentUpon>UcMenuStripDanhMuc.cs</DependentUpon>

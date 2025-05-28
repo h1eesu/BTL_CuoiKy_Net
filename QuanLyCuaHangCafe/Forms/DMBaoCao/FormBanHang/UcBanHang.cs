@@ -36,8 +36,9 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void LoadDataToCmbTenSP()
         {
-            string sql = "SELECT TenSP FROM tblSanpham";
+            string sql = "SELECT TenSP, MaSP FROM tblSanpham";
             DAO.LoadDataToComboBox(cmbTenSP, sql);
+
         }
         private void btnTimLai_Click(object sender, EventArgs e)
         {
