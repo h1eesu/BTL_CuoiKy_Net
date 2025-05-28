@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Form_HDB_HDN;
 using QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang;
 using QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang;
 
@@ -22,12 +23,14 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao
         {
             var uc = new UcBanHang();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
         private void itemNhapHang_Click(object sender, EventArgs e)
         {
             var uc = new UcNhapHang();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
 
@@ -46,6 +49,14 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao
             currentSelectItem.BackColor = Color.LightBlue;
             currentSelectItem.ForeColor = Color.Black;
             currentSelectItem.Font = new Font(currentSelectItem.Font, FontStyle.Italic);
+        }
+
+        private void itemKQHDKD_Click(object sender, EventArgs e)
+        {
+            var uc = new UcBaoCaoKQHDKD();
+            Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
+            DAO.LoadPanel(uc, panel);
         }
     }
 }

@@ -96,6 +96,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             ResetValues();
             txtMaNV.Enabled = true;
             txtMaNV.Focus();
+            btnThem.Enabled = false;
         }
         private void ResetValues()
         {
@@ -350,6 +351,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
             btnLuu.Enabled = false;
+            ResetValues();
+        }
+
+        private void btnHienThi_Click(object sender, EventArgs e)
+        {
+            LoadDataGridView();
             ResetValues();
         }
     }

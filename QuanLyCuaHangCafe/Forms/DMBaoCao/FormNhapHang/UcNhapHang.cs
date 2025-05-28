@@ -23,6 +23,8 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         {
             clear();
             LoadDataToCmbTenSP();
+            cmbThoiGian.SelectedIndex = 0;
+            cmbTenSP.SelectedIndex = 0;
         }
         private void clear()
         {

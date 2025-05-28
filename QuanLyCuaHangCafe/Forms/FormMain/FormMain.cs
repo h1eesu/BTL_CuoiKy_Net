@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using QuanLyCuaHangCafe.Forms.DMBaoCao;
 using QuanLyCuaHangCafe.Forms.DMDanhMuc;
+using QuanLyCuaHangCafe.Forms.DMHoaDon;
 
 namespace QuanLyCuaHangCafe
 {
@@ -55,6 +56,18 @@ namespace QuanLyCuaHangCafe
                 panelcontent.Controls.Clear();
             }
             var uc = new UcMenuStripDanhMuc();
+            Panel panel = panelMenuStrip;
+            DAO.LoadPanel(uc, panel);
+        }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            Panel panelcontent = panelContent;
+            if (panelcontent != null)
+            {
+                panelcontent.Controls.Clear();
+            }
+            var uc = new UcMenuStripHoaDon();
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
         }

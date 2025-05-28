@@ -31,7 +31,7 @@
             this.menuStripBaoCao = new System.Windows.Forms.MenuStrip();
             this.itemBanHang = new System.Windows.Forms.ToolStripMenuItem();
             this.itemNhapHang = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemDoanhThu = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemKQHDKD = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStripBaoCao.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -43,7 +43,7 @@
             this.menuStripBaoCao.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.itemBanHang,
             this.itemNhapHang,
-            this.itemDoanhThu});
+            this.itemKQHDKD});
             this.menuStripBaoCao.Location = new System.Drawing.Point(0, 0);
             this.menuStripBaoCao.Margin = new System.Windows.Forms.Padding(1);
             this.menuStripBaoCao.Name = "menuStripBaoCao";
@@ -66,11 +66,12 @@
             this.itemNhapHang.Text = "Báo cáo nhập hàng";
             this.itemNhapHang.Click += new System.EventHandler(this.itemNhapHang_Click);
             // 
-            // itemDoanhThu
+            // itemKQHDKD
             // 
-            this.itemDoanhThu.Name = "itemDoanhThu";
-            this.itemDoanhThu.Size = new System.Drawing.Size(159, 27);
-            this.itemDoanhThu.Text = "Báo cáo KQHDKD";
+            this.itemKQHDKD.Name = "itemKQHDKD";
+            this.itemKQHDKD.Size = new System.Drawing.Size(159, 27);
+            this.itemKQHDKD.Text = "Báo cáo KQHDKD";
+            this.itemKQHDKD.Click += new System.EventHandler(this.itemKQHDKD_Click);
             // 
             // UcMenuStripBaoCao
             // 
@@ -91,6 +92,6 @@
         private System.Windows.Forms.MenuStrip menuStripBaoCao;
         private System.Windows.Forms.ToolStripMenuItem itemBanHang;
         private System.Windows.Forms.ToolStripMenuItem itemNhapHang;
-        private System.Windows.Forms.ToolStripMenuItem itemDoanhThu;
+        private System.Windows.Forms.ToolStripMenuItem itemKQHDKD;
     }
 }

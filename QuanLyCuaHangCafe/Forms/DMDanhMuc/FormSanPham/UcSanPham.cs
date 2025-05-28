@@ -28,9 +28,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             dtgSanPham.Columns[0].HeaderText = "Mã sản phẩm";
             dtgSanPham.Columns[1].HeaderText = "Tên sản phẩm";
             dtgSanPham.Columns[2].HeaderText = "Loại";
-            dtgSanPham.Columns[3].HeaderText = "Số lượng";
+            dtgSanPham.Columns[3].HeaderText = "Giá bán";
             dtgSanPham.Columns[4].HeaderText = "Giá nhập";
-            dtgSanPham.Columns[5].HeaderText = "Giá bán";
+            dtgSanPham.Columns[5].HeaderText = "Số lượng";
             dtgSanPham.Columns[6].HeaderText = "Công dụng";
             dtgSanPham.Columns[7].HeaderText = "Hình ảnh";
             dtgSanPham.Columns[0].Width = 110;
@@ -280,7 +280,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 btnBoqua.Enabled = false;
             }
         }
-
         private void btnHienthiDS_Click(object sender, EventArgs e)
         {
             Load_dtgSanPham();

@@ -69,18 +69,19 @@
             // 
             // button5
             // 
-            this.button5.Location = new System.Drawing.Point(12, 444);
+            this.button5.Location = new System.Drawing.Point(0, 444);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(132, 35);
+            this.button5.Size = new System.Drawing.Size(152, 43);
             this.button5.TabIndex = 4;
             this.button5.Text = "button5";
             this.button5.UseVisualStyleBackColor = true;
             // 
             // btnThoat
             // 
-            this.btnThoat.Location = new System.Drawing.Point(12, 403);
+            this.btnThoat.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThoat.Location = new System.Drawing.Point(0, 401);
             this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(132, 35);
+            this.btnThoat.Size = new System.Drawing.Size(152, 43);
             this.btnThoat.TabIndex = 3;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
@@ -88,9 +89,10 @@
             // 
             // btnBaoCao
             // 
-            this.btnBaoCao.Location = new System.Drawing.Point(12, 362);
+            this.btnBaoCao.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBaoCao.Location = new System.Drawing.Point(0, 358);
             this.btnBaoCao.Name = "btnBaoCao";
-            this.btnBaoCao.Size = new System.Drawing.Size(132, 35);
+            this.btnBaoCao.Size = new System.Drawing.Size(152, 43);
             this.btnBaoCao.TabIndex = 2;
             this.btnBaoCao.Text = "Báo cáo";
             this.btnBaoCao.UseVisualStyleBackColor = true;
@@ -98,18 +100,21 @@
             // 
             // btnHoaDon
             // 
-            this.btnHoaDon.Location = new System.Drawing.Point(12, 321);
+            this.btnHoaDon.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHoaDon.Location = new System.Drawing.Point(0, 315);
             this.btnHoaDon.Name = "btnHoaDon";
-            this.btnHoaDon.Size = new System.Drawing.Size(132, 35);
+            this.btnHoaDon.Size = new System.Drawing.Size(152, 43);
             this.btnHoaDon.TabIndex = 1;
             this.btnHoaDon.Text = "Hóa đơn";
             this.btnHoaDon.UseVisualStyleBackColor = true;
+            this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click);
             // 
             // btnDanhMuc
             // 
-            this.btnDanhMuc.Location = new System.Drawing.Point(12, 280);
+            this.btnDanhMuc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDanhMuc.Location = new System.Drawing.Point(0, 272);
             this.btnDanhMuc.Name = "btnDanhMuc";
-            this.btnDanhMuc.Size = new System.Drawing.Size(132, 35);
+            this.btnDanhMuc.Size = new System.Drawing.Size(152, 43);
             this.btnDanhMuc.TabIndex = 0;
             this.btnDanhMuc.Text = "Danh mục";
             this.btnDanhMuc.UseVisualStyleBackColor = true;
@@ -117,7 +122,7 @@
             // 
             // panelContent
             // 
-            this.panelContent.BackColor = System.Drawing.Color.Gainsboro;
+            this.panelContent.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelContent.Location = new System.Drawing.Point(152, 38);
             this.panelContent.Name = "panelContent";

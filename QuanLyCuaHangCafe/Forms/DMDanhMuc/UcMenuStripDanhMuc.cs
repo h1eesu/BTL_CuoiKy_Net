@@ -37,24 +37,28 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc
         {
             var uc = new UcNhaCungCap();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
         private void itemLoai_Click(object sender, EventArgs e)
         {
             var uc = new FormLoai.UcLoai();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
         private void itemCongDung_Click(object sender, EventArgs e)
         {
             var uc = new FormCongDung.UcCongDung();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
         private void sảnPhẩmToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var uc = new FormSanPham.UcSanPham();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
 
@@ -62,6 +66,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc
         {
             var uc = new FormKhachHang.UcKhachHang();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
 
@@ -69,6 +74,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc
         {
             var uc = new FormNhanVien.UcNhanVien();
             Panel panel = FormMain.PanelContent;
+            panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
     }

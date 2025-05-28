@@ -49,6 +49,7 @@
             this.mskNgaysinh = new System.Windows.Forms.MaskedTextBox();
             this.cmbQue = new System.Windows.Forms.ComboBox();
             this.chkNam = new System.Windows.Forms.CheckBox();
+            this.btnHienThi = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dtgNhanVien)).BeginInit();
             this.SuspendLayout();
             // 
@@ -66,7 +67,7 @@
             // btnBoqua
             // 
             this.btnBoqua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBoqua.Location = new System.Drawing.Point(851, 308);
+            this.btnBoqua.Location = new System.Drawing.Point(937, 308);
             this.btnBoqua.Name = "btnBoqua";
             this.btnBoqua.Size = new System.Drawing.Size(103, 33);
             this.btnBoqua.TabIndex = 44;
@@ -77,7 +78,7 @@
             // btnTimKiem
             // 
             this.btnTimKiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimKiem.Location = new System.Drawing.Point(718, 308);
+            this.btnTimKiem.Location = new System.Drawing.Point(678, 308);
             this.btnTimKiem.Name = "btnTimKiem";
             this.btnTimKiem.Size = new System.Drawing.Size(103, 33);
             this.btnTimKiem.TabIndex = 43;
@@ -88,7 +89,7 @@
             // btnLuu
             // 
             this.btnLuu.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLuu.Location = new System.Drawing.Point(583, 308);
+            this.btnLuu.Location = new System.Drawing.Point(543, 308);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(103, 33);
             this.btnLuu.TabIndex = 42;
@@ -99,7 +100,7 @@
             // btnSua
             // 
             this.btnSua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSua.Location = new System.Drawing.Point(449, 308);
+            this.btnSua.Location = new System.Drawing.Point(409, 308);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(103, 33);
             this.btnSua.TabIndex = 41;
@@ -110,7 +111,7 @@
             // btnXoa
             // 
             this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(316, 308);
+            this.btnXoa.Location = new System.Drawing.Point(276, 308);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(103, 33);
             this.btnXoa.TabIndex = 40;
@@ -121,7 +122,7 @@
             // btnThem
             // 
             this.btnThem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThem.Location = new System.Drawing.Point(180, 308);
+            this.btnThem.Location = new System.Drawing.Point(140, 308);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(103, 33);
             this.btnThem.TabIndex = 39;
@@ -262,10 +263,22 @@
             this.chkNam.Text = "Nam";
             this.chkNam.UseVisualStyleBackColor = true;
             // 
+            // btnHienThi
+            // 
+            this.btnHienThi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHienThi.Location = new System.Drawing.Point(808, 308);
+            this.btnHienThi.Name = "btnHienThi";
+            this.btnHienThi.Size = new System.Drawing.Size(103, 33);
+            this.btnHienThi.TabIndex = 59;
+            this.btnHienThi.Text = "Hiển thị";
+            this.btnHienThi.UseVisualStyleBackColor = true;
+            this.btnHienThi.Click += new System.EventHandler(this.btnHienThi_Click);
+            // 
             // UcNhanVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.btnHienThi);
             this.Controls.Add(this.chkNam);
             this.Controls.Add(this.cmbQue);
             this.Controls.Add(this.mskNgaysinh);
@@ -319,5 +332,6 @@
         private System.Windows.Forms.MaskedTextBox mskNgaysinh;
         private System.Windows.Forms.ComboBox cmbQue;
         private System.Windows.Forms.CheckBox chkNam;
+        private System.Windows.Forms.Button btnHienThi;
     }
 }
