@@ -125,7 +125,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                 txtMaNCC.Text = "";
                 return;
             }
-            sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + maskedSDT.Text + "');";
+            string SDT = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+            sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + SDT + "');";
             DAO.RunSql(sql);
             LoadDataToGridView();
             ResetValues();
@@ -134,7 +135,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            string sql;
+            string sql, SDT;
             if (dtgNCC.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -165,8 +166,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                     maskedSDT.Focus();
                     return;
                 }
-
-                sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + maskedSDT.Text.ToString() + "' where MaNCC=N'" + txtMaNCC.Text + "'";
+                SDT = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+                sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + SDT + "' where MaNCC=N'" + txtMaNCC.Text + "'";
                 DAO.RunSql(sql);
                 LoadDataToGridView();
                 ResetValues();
