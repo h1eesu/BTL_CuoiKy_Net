@@ -22,7 +22,6 @@ namespace QuanLyCuaHangCafe
         }
         private void FormMain_Load(object sender, EventArgs e)
         {
-            DAO.Connect();
         }
         private void btnThoat_Click(object sender, EventArgs e)
         {

@@ -135,6 +135,12 @@
     <Compile Include="Forms\DMHoaDon\UcMenuStripHoaDon.Designer.cs">
       <DependentUpon>UcMenuStripHoaDon.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormDangNhap\FormDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormDangNhap\FormDangNhap.Designer.cs">
+      <DependentUpon>FormDangNhap.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormMain\FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -205,6 +211,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DMHoaDon\UcMenuStripHoaDon.resx">
       <DependentUpon>UcMenuStripHoaDon.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormDangNhap\FormDangNhap.resx">
+      <DependentUpon>FormDangNhap.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormMain\FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
