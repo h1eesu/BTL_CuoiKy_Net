@@ -370,17 +370,17 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             //    coDieuKien = true;
             //}
 
-            if (rdNam.Checked || rdNu.Checked)
-            {
+            //if (rdNam.Checked || rdNu.Checked)
+            //{
                 string gioiTinh = rdNam.Checked ? "Nam" : "Nữ";
                 sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
                 coDieuKien = true;
-            }
-            else
-            {
-                MessageBox.Show("Vui lòng chọn giới tính");
-                return;
-            }
+            //}
+            //else
+            //{
+            //    MessageBox.Show("Vui lòng chọn giới tính");
+            //    return;
+            //}
 
             if (!coDieuKien)
             {

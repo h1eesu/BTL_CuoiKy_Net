@@ -79,10 +79,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             txtGiaban.Text = dtgSanPham.CurrentRow.Cells["GiaBan"].Value.ToString();
             
             string ma;
-            ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbLoai.Text = DAO.GetFieldValues("select TenLoai from tblLoai where MaLoai = N'" + ma + "'");
 
-            ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbCongdung.Text = DAO.GetFieldValues("select TenCongDung from tblCongdung where MaCongDung = N'" + ma + "'");
 
             //txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
@@ -210,8 +212,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             MessageBox.Show("Bạn đã thêm thành công sản phẩm", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Load_dtgSanPham(); // load lại dữ liệu
             ResetValues();
-            MessageBox.Show("Giá trị MaLoai: " + cmbLoai.SelectedValue);
-            MessageBox.Show("Giá trị MaCongDung: " + cmbCongdung.SelectedValue);
+            //MessageBox.Show("Giá trị MaLoai: " + cmbLoai.SelectedValue);
+            //MessageBox.Show("Giá trị MaCongDung: " + cmbCongdung.SelectedValue);
             // Reset nút
             btnThem.Enabled = true;
             btnSua.Enabled = true;
@@ -326,8 +328,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 MessageBox.Show("Hãy nhập một điều kiện tìm kiếm!!!", "Yêu cầu ...", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            sql = @"SELECT tblSanpham.MaSP, tblSanpham.TenSP, tblLoai.MaLoai,                   
-                   tblSanpham.SoLuong, tblSanpham.GiaNhap, tblSanpham.GiaBan
+            sql = @"SELECT tblSanpham.MaSP, tblSanpham.TenSP, tblLoai.MaLoai, tblCongdung.MaCongDung,                  
+                    tblSanpham.SoLuong, tblSanpham.GiaNhap, tblSanpham.GiaBan
                    FROM tblSanpham
                    JOIN tblLoai ON tblSanpham.MaLoai = tblLoai.MaLoai
                    JOIN  tblCongDung on tblSanpham.MaCongDung = tblCongDung.MaCongDung WHERE 1=1";
@@ -341,11 +343,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 sql = sql + " AND tblCongdung.MaCongDung Like N'%" + cmbCongdung.SelectedValue + "%'";
 
             tblSanpham = DAO.LoadDataToTable(sql);
-            if (dtgSanPham.Rows.Count == 0)
+            if (tblSanpham.Rows.Count == 0)
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
-                MessageBox.Show("Có " + dtgSanPham.Rows.Count + " bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                MessageBox.Show("Có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //" + dtgSanPham.Rows.Count + " 
             dtgSanPham.DataSource = tblSanpham;
             ResetValues();
         }

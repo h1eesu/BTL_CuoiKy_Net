@@ -303,5 +303,8 @@
   <ItemGroup>
     <None Include="Resources\vcs_browse.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ảnh 210.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
