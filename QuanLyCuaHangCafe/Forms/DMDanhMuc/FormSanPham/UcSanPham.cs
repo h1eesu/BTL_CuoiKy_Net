@@ -86,7 +86,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
 
             txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
             picAnh.SizeMode = PictureBoxSizeMode.Zoom;
-            picAnh.Image = Image.FromFile(txtAnh.Text); // Hien thi hinh anh
+            picAnh.Image = Image.FromFile(txtAnh.Text);
 
             btnSua.Enabled = true;
             btnXoa.Enabled = true;

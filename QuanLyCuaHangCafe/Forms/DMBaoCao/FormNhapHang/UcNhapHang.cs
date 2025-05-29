@@ -253,7 +253,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         private string Quenry(string WHERE)
         {
             string sql =
-                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-Khuyenmai)) as TongChiPhi " +
+                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-Khuyenmai*0.01)) as TongChiPhi " +
                 "FROM tblHoadonnhap hdn " +
                 "INNER JOIN tblChitiethdn ct on hdn.MaHDN = ct.MaHDN " +
                 "INNER JOIN tblSanpham sp on sp.MaSP = ct.MaSP " +
