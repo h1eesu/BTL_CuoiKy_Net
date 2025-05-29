@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
 {
@@ -84,9 +85,22 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
             cmbCongdung.Text = DAO.GetFieldValues("select TenCongDung from tblCongdung where MaCongDung = N'" + ma + "'");
 
+            //txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
+            //picAnh.SizeMode = PictureBoxSizeMode.Zoom;
+            //picAnh.Image = Image.FromFile(txtAnh.Text); // Hien thi hinh anh
             txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
-            picAnh.SizeMode = PictureBoxSizeMode.Zoom;
-            picAnh.Image = Image.FromFile(txtAnh.Text); // Hien thi hinh anh
+
+            string imagePath = txtAnh.Text.Trim();
+            if (!string.IsNullOrEmpty(imagePath) && File.Exists(imagePath))
+            {
+                picAnh.SizeMode = PictureBoxSizeMode.Zoom;
+                picAnh.Image = Image.FromFile(imagePath);
+            }
+            else
+            {
+                picAnh.Image = null; // hoặc gán ảnh mặc định nếu cần
+                MessageBox.Show("Không thể tải ảnh: Đường dẫn không hợp lệ hoặc ảnh không tồn tại.", "Lỗi ảnh", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
 
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
@@ -158,6 +172,22 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             if (txtAnh.Text.Trim().Length == 0)
             {
                 MessageBox.Show("Bạn phải chọn ảnh để hiển thị!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtAnh.Focus();
+                return;
+            }
+
+            // Kiểm tra đường dẫn ảnh có hợp lệ không
+            string imagePath = txtAnh.Text.Trim();
+            if (!File.Exists(imagePath))
+            {
+                MessageBox.Show("Đường dẫn ảnh không tồn tại! Vui lòng chọn lại ảnh.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtAnh.Focus();
+                return;
+            }
+            string ext = Path.GetExtension(imagePath).ToLower();
+            if (ext != ".jpg" && ext != ".jpeg" && ext != ".png" && ext != ".bmp" && ext != ".gif")
+            {
+                MessageBox.Show("Chỉ được chọn các file ảnh có định dạng: JPG, PNG, BMP, GIF!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAnh.Focus();
                 return;
             }
