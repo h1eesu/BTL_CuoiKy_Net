@@ -194,6 +194,19 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
             string SDT = new string(mskDienthoai.Text.Where(char.IsDigit).ToArray());
+            //
+            // Kiểm tra tất cả trường đều rỗng
+            if (string.IsNullOrWhiteSpace(txtMaKH.Text)
+                && string.IsNullOrWhiteSpace(txtTenKH.Text)
+                && string.IsNullOrWhiteSpace(txtDiachi.Text)
+                && string.IsNullOrWhiteSpace(SDT))
+            {
+                MessageBox.Show("Hãy nhập ít nhất một điều kiện tìm kiếm!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            //
+
             if (string.IsNullOrWhiteSpace(txtMaKH.Text) && string.IsNullOrWhiteSpace(txtTenKH.Text) && string.IsNullOrWhiteSpace(txtDiachi.Text) && string.IsNullOrWhiteSpace(mskDienthoai.Text))
             {
                 MessageBox.Show("Hãy nhập ít nhất một điều kiện tìm kiếm!", "Thông báo",
@@ -201,7 +214,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 return;
             }
             string sql = "SELECT * FROM tblKhachhang WHERE 1=1";
-
+            
             if (!string.IsNullOrWhiteSpace(txtMaKH.Text))
                 sql += " AND MaKH LIKE N'%" + txtMaKH.Text.Trim() + "%'";
 

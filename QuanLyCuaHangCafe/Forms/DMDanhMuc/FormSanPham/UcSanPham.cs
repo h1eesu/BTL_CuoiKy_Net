@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
 {
@@ -78,15 +79,30 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             txtGiaban.Text = dtgSanPham.CurrentRow.Cells["GiaBan"].Value.ToString();
             
             string ma;
-            ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbLoai.Text = DAO.GetFieldValues("select TenLoai from tblLoai where MaLoai = N'" + ma + "'");
 
-            ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbCongdung.Text = DAO.GetFieldValues("select TenCongDung from tblCongdung where MaCongDung = N'" + ma + "'");
 
+            //txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
+            //picAnh.SizeMode = PictureBoxSizeMode.Zoom;
+            //picAnh.Image = Image.FromFile(txtAnh.Text); // Hien thi hinh anh
             txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
-            picAnh.SizeMode = PictureBoxSizeMode.Zoom;
-            picAnh.Image = Image.FromFile(txtAnh.Text); // Hien thi hinh anh
+
+            string imagePath = txtAnh.Text.Trim();
+            if (!string.IsNullOrEmpty(imagePath) && File.Exists(imagePath))
+            {
+                picAnh.SizeMode = PictureBoxSizeMode.Zoom;
+                picAnh.Image = Image.FromFile(imagePath);
+            }
+            else
+            {
+                picAnh.Image = null; // hoặc gán ảnh mặc định nếu cần
+                MessageBox.Show("Không thể tải ảnh: Đường dẫn không hợp lệ hoặc ảnh không tồn tại.", "Lỗi ảnh", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
 
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
@@ -162,6 +178,22 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 return;
             }
 
+            // Kiểm tra đường dẫn ảnh có hợp lệ không
+            string imagePath = txtAnh.Text.Trim();
+            if (!File.Exists(imagePath))
+            {
+                MessageBox.Show("Đường dẫn ảnh không tồn tại! Vui lòng chọn lại ảnh.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtAnh.Focus();
+                return;
+            }
+            string ext = Path.GetExtension(imagePath).ToLower();
+            if (ext != ".jpg" && ext != ".jpeg" && ext != ".png" && ext != ".bmp" && ext != ".gif")
+            {
+                MessageBox.Show("Chỉ được chọn các file ảnh có định dạng: JPG, PNG, BMP, GIF!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtAnh.Focus();
+                return;
+            }
+
             // Kiểm tra mã trùng
             sql = "SELECT MaSP FROM tblSanpham WHERE MaSP = N'" + txtMasanpham.Text.Trim() + "'";
             if (DAO.CheckKey(sql))
@@ -180,8 +212,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             MessageBox.Show("Bạn đã thêm thành công sản phẩm", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Load_dtgSanPham(); // load lại dữ liệu
             ResetValues();
-            MessageBox.Show("Giá trị MaLoai: " + cmbLoai.SelectedValue);
-            MessageBox.Show("Giá trị MaCongDung: " + cmbCongdung.SelectedValue);
+            //MessageBox.Show("Giá trị MaLoai: " + cmbLoai.SelectedValue);
+            //MessageBox.Show("Giá trị MaCongDung: " + cmbCongdung.SelectedValue);
             // Reset nút
             btnThem.Enabled = true;
             btnSua.Enabled = true;
@@ -296,8 +328,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 MessageBox.Show("Hãy nhập một điều kiện tìm kiếm!!!", "Yêu cầu ...", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            sql = @"SELECT tblSanpham.MaSP, tblSanpham.TenSP, tblLoai.MaLoai,                   
-                   tblSanpham.SoLuong, tblSanpham.GiaNhap, tblSanpham.GiaBan
+            sql = @"SELECT tblSanpham.MaSP, tblSanpham.TenSP, tblLoai.MaLoai, tblCongdung.MaCongDung,                  
+                    tblSanpham.SoLuong, tblSanpham.GiaNhap, tblSanpham.GiaBan
                    FROM tblSanpham
                    JOIN tblLoai ON tblSanpham.MaLoai = tblLoai.MaLoai
                    JOIN  tblCongDung on tblSanpham.MaCongDung = tblCongDung.MaCongDung WHERE 1=1";
@@ -311,11 +343,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 sql = sql + " AND tblCongdung.MaCongDung Like N'%" + cmbCongdung.SelectedValue + "%'";
 
             tblSanpham = DAO.LoadDataToTable(sql);
-            if (dtgSanPham.Rows.Count == 0)
+            if (tblSanpham.Rows.Count == 0)
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
-                MessageBox.Show("Có " + dtgSanPham.Rows.Count + " bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                MessageBox.Show("Có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //" + dtgSanPham.Rows.Count + " 
             dtgSanPham.DataSource = tblSanpham;
             ResetValues();
         }

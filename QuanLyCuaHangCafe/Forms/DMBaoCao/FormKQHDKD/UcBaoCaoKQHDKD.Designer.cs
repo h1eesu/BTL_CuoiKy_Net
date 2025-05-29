@@ -59,9 +59,9 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(320, 40);
+            this.label1.Location = new System.Drawing.Point(360, 50);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(511, 31);
+            this.label1.Size = new System.Drawing.Size(606, 37);
             this.label1.TabIndex = 0;
             this.label1.Text = "Báo cáo kết quả hoạt động kinh doanh";
             // 
@@ -70,11 +70,12 @@
             this.btnTimkiemHDKD.BackColor = System.Drawing.Color.White;
             this.btnTimkiemHDKD.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTimkiemHDKD.ForeColor = System.Drawing.Color.Black;
+            this.btnTimkiemHDKD.Image = global::QuanLyCuaHangCafe.Properties.Resources.Find16;
             this.btnTimkiemHDKD.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTimkiemHDKD.Location = new System.Drawing.Point(366, 600);
+            this.btnTimkiemHDKD.Location = new System.Drawing.Point(412, 750);
             this.btnTimkiemHDKD.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnTimkiemHDKD.Name = "btnTimkiemHDKD";
-            this.btnTimkiemHDKD.Size = new System.Drawing.Size(129, 39);
+            this.btnTimkiemHDKD.Size = new System.Drawing.Size(208, 49);
             this.btnTimkiemHDKD.TabIndex = 2;
             this.btnTimkiemHDKD.Text = "&Tìm kiếm";
             this.btnTimkiemHDKD.UseVisualStyleBackColor = false;
@@ -85,11 +86,12 @@
             this.btnInhoadonHDKD.BackColor = System.Drawing.Color.White;
             this.btnInhoadonHDKD.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInhoadonHDKD.ForeColor = System.Drawing.Color.Black;
+            this.btnInhoadonHDKD.Image = global::QuanLyCuaHangCafe.Properties.Resources.print;
             this.btnInhoadonHDKD.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInhoadonHDKD.Location = new System.Drawing.Point(650, 600);
+            this.btnInhoadonHDKD.Location = new System.Drawing.Point(714, 750);
             this.btnInhoadonHDKD.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnInhoadonHDKD.Name = "btnInhoadonHDKD";
-            this.btnInhoadonHDKD.Size = new System.Drawing.Size(129, 39);
+            this.btnInhoadonHDKD.Size = new System.Drawing.Size(208, 49);
             this.btnInhoadonHDKD.TabIndex = 25;
             this.btnInhoadonHDKD.Text = "&In báo cáo";
             this.btnInhoadonHDKD.UseVisualStyleBackColor = false;
@@ -99,20 +101,20 @@
             // 
             this.dtpNgaybatdau.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNgaybatdau.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpNgaybatdau.Location = new System.Drawing.Point(278, 140);
+            this.dtpNgaybatdau.Location = new System.Drawing.Point(313, 175);
             this.dtpNgaybatdau.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpNgaybatdau.Name = "dtpNgaybatdau";
-            this.dtpNgaybatdau.Size = new System.Drawing.Size(178, 27);
+            this.dtpNgaybatdau.Size = new System.Drawing.Size(200, 31);
             this.dtpNgaybatdau.TabIndex = 27;
             // 
             // dtpNgayketthuc
             // 
             this.dtpNgayketthuc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNgayketthuc.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpNgayketthuc.Location = new System.Drawing.Point(764, 138);
+            this.dtpNgayketthuc.Location = new System.Drawing.Point(860, 172);
             this.dtpNgayketthuc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpNgayketthuc.Name = "dtpNgayketthuc";
-            this.dtpNgayketthuc.Size = new System.Drawing.Size(178, 27);
+            this.dtpNgayketthuc.Size = new System.Drawing.Size(200, 31);
             this.dtpNgayketthuc.TabIndex = 28;
             // 
             // label2
@@ -120,9 +122,9 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label2.Location = new System.Drawing.Point(143, 145);
+            this.label2.Location = new System.Drawing.Point(161, 181);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(107, 20);
+            this.label2.Size = new System.Drawing.Size(140, 25);
             this.label2.TabIndex = 29;
             this.label2.Text = "Ngày bắt đầu";
             // 
@@ -131,9 +133,9 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label3.Location = new System.Drawing.Point(630, 143);
+            this.label3.Location = new System.Drawing.Point(709, 179);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(111, 20);
+            this.label3.Size = new System.Drawing.Size(144, 25);
             this.label3.TabIndex = 30;
             this.label3.Text = "Ngày kết thúc";
             // 
@@ -143,9 +145,9 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label4.Location = new System.Drawing.Point(6, 15);
+            this.label4.Location = new System.Drawing.Point(6, 19);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(177, 20);
+            this.label4.Size = new System.Drawing.Size(231, 25);
             this.label4.TabIndex = 31;
             this.label4.Text = "1. Doanh thu bán hàng";
             // 
@@ -155,9 +157,9 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label5.Location = new System.Drawing.Point(6, 63);
+            this.label5.Location = new System.Drawing.Point(6, 66);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(250, 20);
+            this.label5.Size = new System.Drawing.Size(294, 50);
             this.label5.TabIndex = 32;
             this.label5.Text = "2. Các khoản giảm trừ doanh thu";
             // 
@@ -167,9 +169,9 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label6.Location = new System.Drawing.Point(6, 111);
+            this.label6.Location = new System.Drawing.Point(6, 126);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(245, 20);
+            this.label6.Size = new System.Drawing.Size(272, 50);
             this.label6.TabIndex = 33;
             this.label6.Text = "3. Doanh thu thuần về bán hàng";
             // 
@@ -179,9 +181,9 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label7.Location = new System.Drawing.Point(6, 159);
+            this.label7.Location = new System.Drawing.Point(6, 199);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(157, 20);
+            this.label7.Size = new System.Drawing.Size(206, 25);
             this.label7.TabIndex = 34;
             this.label7.Text = "4. Giá vốn hàng bán";
             // 
@@ -191,9 +193,9 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label8.Location = new System.Drawing.Point(6, 207);
+            this.label8.Location = new System.Drawing.Point(6, 259);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(185, 20);
+            this.label8.Size = new System.Drawing.Size(239, 25);
             this.label8.TabIndex = 35;
             this.label8.Text = "5. Lợi nhuận trước thuế ";
             // 
@@ -203,9 +205,9 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label9.Location = new System.Drawing.Point(6, 255);
+            this.label9.Location = new System.Drawing.Point(6, 306);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(260, 20);
+            this.label9.Size = new System.Drawing.Size(271, 50);
             this.label9.TabIndex = 36;
             this.label9.Text = "6. Chi phí thuế TNDN(20% LNTT)";
             // 
@@ -215,9 +217,9 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label10.Location = new System.Drawing.Point(6, 304);
+            this.label10.Location = new System.Drawing.Point(6, 380);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(169, 20);
+            this.label10.Size = new System.Drawing.Size(220, 25);
             this.label10.TabIndex = 37;
             this.label10.Text = "7. Lợi nhuận sau thuế";
             // 
@@ -226,11 +228,11 @@
             this.txtDTBH.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtDTBH.BackColor = System.Drawing.Color.Gainsboro;
             this.txtDTBH.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDTBH.Location = new System.Drawing.Point(289, 12);
+            this.txtDTBH.Location = new System.Drawing.Point(324, 16);
             this.txtDTBH.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDTBH.Name = "txtDTBH";
             this.txtDTBH.ReadOnly = true;
-            this.txtDTBH.Size = new System.Drawing.Size(274, 27);
+            this.txtDTBH.Size = new System.Drawing.Size(308, 31);
             this.txtDTBH.TabIndex = 38;
             // 
             // txtCKGTDT
@@ -238,11 +240,11 @@
             this.txtCKGTDT.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtCKGTDT.BackColor = System.Drawing.Color.Gainsboro;
             this.txtCKGTDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCKGTDT.Location = new System.Drawing.Point(289, 60);
+            this.txtCKGTDT.Location = new System.Drawing.Point(324, 76);
             this.txtCKGTDT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtCKGTDT.Name = "txtCKGTDT";
             this.txtCKGTDT.ReadOnly = true;
-            this.txtCKGTDT.Size = new System.Drawing.Size(274, 27);
+            this.txtCKGTDT.Size = new System.Drawing.Size(308, 31);
             this.txtCKGTDT.TabIndex = 39;
             // 
             // txtDTTVBH
@@ -250,11 +252,11 @@
             this.txtDTTVBH.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtDTTVBH.BackColor = System.Drawing.Color.Gainsboro;
             this.txtDTTVBH.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDTTVBH.Location = new System.Drawing.Point(289, 108);
+            this.txtDTTVBH.Location = new System.Drawing.Point(324, 136);
             this.txtDTTVBH.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDTTVBH.Name = "txtDTTVBH";
             this.txtDTTVBH.ReadOnly = true;
-            this.txtDTTVBH.Size = new System.Drawing.Size(274, 27);
+            this.txtDTTVBH.Size = new System.Drawing.Size(308, 31);
             this.txtDTTVBH.TabIndex = 40;
             // 
             // txtGVHB
@@ -262,11 +264,11 @@
             this.txtGVHB.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtGVHB.BackColor = System.Drawing.Color.Gainsboro;
             this.txtGVHB.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGVHB.Location = new System.Drawing.Point(289, 156);
+            this.txtGVHB.Location = new System.Drawing.Point(324, 196);
             this.txtGVHB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtGVHB.Name = "txtGVHB";
             this.txtGVHB.ReadOnly = true;
-            this.txtGVHB.Size = new System.Drawing.Size(274, 27);
+            this.txtGVHB.Size = new System.Drawing.Size(308, 31);
             this.txtGVHB.TabIndex = 41;
             // 
             // txtLNTT
@@ -274,11 +276,11 @@
             this.txtLNTT.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtLNTT.BackColor = System.Drawing.Color.Gainsboro;
             this.txtLNTT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLNTT.Location = new System.Drawing.Point(289, 204);
+            this.txtLNTT.Location = new System.Drawing.Point(324, 256);
             this.txtLNTT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtLNTT.Name = "txtLNTT";
             this.txtLNTT.ReadOnly = true;
-            this.txtLNTT.Size = new System.Drawing.Size(274, 27);
+            this.txtLNTT.Size = new System.Drawing.Size(308, 31);
             this.txtLNTT.TabIndex = 42;
             // 
             // txtCPTTNDN
@@ -286,11 +288,11 @@
             this.txtCPTTNDN.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtCPTTNDN.BackColor = System.Drawing.Color.Gainsboro;
             this.txtCPTTNDN.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCPTTNDN.Location = new System.Drawing.Point(289, 252);
+            this.txtCPTTNDN.Location = new System.Drawing.Point(324, 316);
             this.txtCPTTNDN.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtCPTTNDN.Name = "txtCPTTNDN";
             this.txtCPTTNDN.ReadOnly = true;
-            this.txtCPTTNDN.Size = new System.Drawing.Size(274, 27);
+            this.txtCPTTNDN.Size = new System.Drawing.Size(308, 31);
             this.txtCPTTNDN.TabIndex = 43;
             // 
             // txtLNST
@@ -298,11 +300,11 @@
             this.txtLNST.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.txtLNST.BackColor = System.Drawing.Color.Gainsboro;
             this.txtLNST.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLNST.Location = new System.Drawing.Point(289, 301);
+            this.txtLNST.Location = new System.Drawing.Point(324, 377);
             this.txtLNST.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtLNST.Name = "txtLNST";
             this.txtLNST.ReadOnly = true;
-            this.txtLNST.Size = new System.Drawing.Size(274, 27);
+            this.txtLNST.Size = new System.Drawing.Size(308, 31);
             this.txtLNST.TabIndex = 44;
             // 
             // label11
@@ -310,11 +312,12 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label11.Location = new System.Drawing.Point(760, 197);
+            this.label11.Location = new System.Drawing.Point(851, 244);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(99, 20);
+            this.label11.Size = new System.Drawing.Size(126, 25);
             this.label11.TabIndex = 45;
             this.label11.Text = "đơn vị: VND";
+            this.label11.Click += new System.EventHandler(this.label11_Click);
             // 
             // tableLayoutPanel1
             // 
@@ -338,7 +341,8 @@
             this.tableLayoutPanel1.Controls.Add(this.txtLNTT, 1, 4);
             this.tableLayoutPanel1.Controls.Add(this.label5, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.label4, 0, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(305, 220);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(337, 273);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 7;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
@@ -348,12 +352,12 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(569, 341);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(640, 426);
             this.tableLayoutPanel1.TabIndex = 46;
             // 
             // UcBaoCaoKQHDKD
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.Controls.Add(this.tableLayoutPanel1);
@@ -368,7 +372,7 @@
             this.ForeColor = System.Drawing.SystemColors.MenuHighlight;
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "UcBaoCaoKQHDKD";
-            this.Size = new System.Drawing.Size(1163, 715);
+            this.Size = new System.Drawing.Size(1308, 894);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);

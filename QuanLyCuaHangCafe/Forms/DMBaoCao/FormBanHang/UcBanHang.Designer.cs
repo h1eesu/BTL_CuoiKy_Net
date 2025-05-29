@@ -44,11 +44,11 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             this.label2 = new System.Windows.Forms.Label();
             this.cmbThoiGian = new System.Windows.Forms.ComboBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnTimKiem = new System.Windows.Forms.Button();
+            this.btnTImLai = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.chartDoanhThu = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartSoLuong = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.btnTimKiem = new System.Windows.Forms.Button();
-            this.btnTImLai = new System.Windows.Forms.Button();
             this.btnIn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dtgBanHang)).BeginInit();
             this.panel1.SuspendLayout();
@@ -153,6 +153,34 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             this.panel1.Size = new System.Drawing.Size(589, 168);
             this.panel1.TabIndex = 19;
             // 
+            // btnTimKiem
+            // 
+            this.btnTimKiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTimKiem.Image = global::QuanLyCuaHangCafe.Properties.Resources.Find16;
+            this.btnTimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTimKiem.Location = new System.Drawing.Point(399, 12);
+            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.btnTimKiem.Name = "btnTimKiem";
+            this.btnTimKiem.Size = new System.Drawing.Size(174, 44);
+            this.btnTimKiem.TabIndex = 8;
+            this.btnTimKiem.Text = "Tìm kiếm";
+            this.btnTimKiem.UseVisualStyleBackColor = true;
+            this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
+            // 
+            // btnTImLai
+            // 
+            this.btnTImLai.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTImLai.Image = global::QuanLyCuaHangCafe.Properties.Resources.Refresh16;
+            this.btnTImLai.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTImLai.Location = new System.Drawing.Point(399, 59);
+            this.btnTImLai.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.btnTImLai.Name = "btnTImLai";
+            this.btnTImLai.Size = new System.Drawing.Size(174, 44);
+            this.btnTImLai.TabIndex = 9;
+            this.btnTImLai.Text = "Làm mới";
+            this.btnTImLai.UseVisualStyleBackColor = true;
+            this.btnTImLai.Click += new System.EventHandler(this.btnTimLai_Click);
+            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -203,43 +231,15 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             this.chartSoLuong.TabIndex = 22;
             this.chartSoLuong.Text = "Tổng số lượng";
             // 
-            // btnTimKiem
-            // 
-            this.btnTimKiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimKiem.Image = global::QuanLyCuaHangCafe.Properties.Resources.Find16;
-            this.btnTimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTimKiem.Location = new System.Drawing.Point(430, 12);
-            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btnTimKiem.Name = "btnTimKiem";
-            this.btnTimKiem.Size = new System.Drawing.Size(143, 44);
-            this.btnTimKiem.TabIndex = 8;
-            this.btnTimKiem.Text = "Tìm kiếm";
-            this.btnTimKiem.UseVisualStyleBackColor = true;
-            this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
-            // 
-            // btnTImLai
-            // 
-            this.btnTImLai.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTImLai.Image = global::QuanLyCuaHangCafe.Properties.Resources.Refresh16;
-            this.btnTImLai.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTImLai.Location = new System.Drawing.Point(430, 59);
-            this.btnTImLai.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btnTImLai.Name = "btnTImLai";
-            this.btnTImLai.Size = new System.Drawing.Size(143, 44);
-            this.btnTImLai.TabIndex = 9;
-            this.btnTImLai.Text = "Làm mới";
-            this.btnTImLai.UseVisualStyleBackColor = true;
-            this.btnTImLai.Click += new System.EventHandler(this.btnTimLai_Click);
-            // 
             // btnIn
             // 
             this.btnIn.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIn.Image = global::QuanLyCuaHangCafe.Properties.Resources.print;
             this.btnIn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnIn.Location = new System.Drawing.Point(449, 249);
+            this.btnIn.Location = new System.Drawing.Point(418, 249);
             this.btnIn.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnIn.Name = "btnIn";
-            this.btnIn.Size = new System.Drawing.Size(144, 44);
+            this.btnIn.Size = new System.Drawing.Size(175, 44);
             this.btnIn.TabIndex = 18;
             this.btnIn.Text = "In báo cáo";
             this.btnIn.UseVisualStyleBackColor = true;

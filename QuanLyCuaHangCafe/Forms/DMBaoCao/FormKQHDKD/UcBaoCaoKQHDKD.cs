@@ -197,5 +197,10 @@ namespace Form_HDB_HDN
 
             exApp.Visible = true;
         }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

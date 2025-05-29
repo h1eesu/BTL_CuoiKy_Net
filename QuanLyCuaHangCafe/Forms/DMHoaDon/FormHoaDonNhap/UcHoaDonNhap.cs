@@ -691,5 +691,11 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             tt = sl * dg - sl * dg * gg / 100;
             txtThanhtiennhap.Text = tt.ToString();
         }
+
+        private void btnBoquanhap_Click(object sender, EventArgs e)
+        {
+            btnThemhoadonnhap.Enabled = true;
+            ResetValues();
+        }
     }
 }

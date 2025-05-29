@@ -63,6 +63,16 @@ namespace QuanLyCuaHangCafe.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ảnh_210 {
+            get {
+                object obj = ResourceManager.GetObject("ảnh 210", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap ảnh_211 {
             get {
                 object obj = ResourceManager.GetObject("ảnh 211", resourceCulture);

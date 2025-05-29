@@ -75,10 +75,22 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
             txtMaNV.Text = dtgNhanVien.CurrentRow.Cells["MaNV"].Value.ToString();
             txtTenNV.Text = dtgNhanVien.CurrentRow.Cells["TenNV"].Value.ToString();
+            //if (dtgNhanVien.CurrentRow.Cells["GioiTinh"].Value.ToString() == "Nam")
+            //    chkNam.Checked = true;
+            //else
+            //    chkNam.Checked = false;
+
+            //
             if (dtgNhanVien.CurrentRow.Cells["GioiTinh"].Value.ToString() == "Nam")
-                chkNam.Checked = true;
-            else
-                chkNam.Checked = false;
+            {
+                rdNam.Checked = true;
+            }
+            else if (dtgNhanVien.CurrentRow.Cells["GioiTinh"].Value.ToString() == "Nữ")
+            {
+                rdNu.Checked = true;
+            }
+            //
+
             txtDiachi.Text = dtgNhanVien.CurrentRow.Cells["DiaChi"].Value.ToString();
             cmbQue.SelectedValue = dtgNhanVien.CurrentRow.Cells["MaQue"].Value.ToString();
             mskSDT.Text = dtgNhanVien.CurrentRow.Cells["SDT"].Value.ToString();
@@ -102,7 +114,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         {
             txtMaNV.Text = "";
             txtTenNV.Text = "";
-            chkNam.Checked = false;
+            //chkNam.Checked = false;
+            rdNam.Checked = false;
+            rdNu.Checked = false;
             txtDiachi.Text = "";
             cmbQue.SelectedIndex = -1;
             mskNgaysinh.Text = "";
@@ -167,10 +181,24 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 mskNgaysinh.Focus();
                 return;
             }
-            if (chkNam.Checked == true)
+            //if (chkNam.Checked == true)
+            //    gt = "Nam";
+            //else
+            //    gt = "Nữ";
+            if (rdNam.Checked)
+            {
                 gt = "Nam";
-            else
+            }
+            else if (rdNu.Checked)
+            {
                 gt = "Nữ";
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn giới tính");
+                return; // Dừng tại đây nếu chưa chọn => tránh việc dùng gt chưa gán
+            }
+
             bool checkDate = DateTime.TryParseExact(mskNgaysinh.Text, "dd/MM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime ngaysinh);
             if(!checkDate)
             {
@@ -238,10 +266,25 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 mskNgaysinh.Focus();
                 return;
             }
-            if (chkNam.Checked == true)
+            //if (chkNam.Checked == true)
+            //    gt = "Nam";
+            //else 
+            //    gt = "Nữ";
+            if (rdNam.Checked)
+            {
                 gt = "Nam";
-            else
+            }
+            else if (rdNu.Checked)
+            {
                 gt = "Nữ";
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn giới tính");
+                return; // Dừng tại đây nếu chưa chọn => tránh việc dùng gt chưa gán
+            }
+
+
             sql = "SELECT MaNV FROM tblNhanvien WHERE MaNV=N'" + txtMaNV.Text.Trim() + "'";
             if (DAO.CheckKey(sql))
             {
@@ -320,12 +363,24 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 coDieuKien = true;
             }
 
-            if (chkNam.CheckState != CheckState.Indeterminate)
-            {
-                string gioiTinh = chkNam.Checked ? "Nam" : "Nữ";
+            //if (chkNam.CheckState != CheckState.Indeterminate)
+            //{
+            //    string gioiTinh = chkNam.Checked ? "Nam" : "Nữ";
+            //    sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
+            //    coDieuKien = true;
+            //}
+
+            //if (rdNam.Checked || rdNu.Checked)
+            //{
+                string gioiTinh = rdNam.Checked ? "Nam" : "Nữ";
                 sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
                 coDieuKien = true;
-            }
+            //}
+            //else
+            //{
+            //    MessageBox.Show("Vui lòng chọn giới tính");
+            //    return;
+            //}
 
             if (!coDieuKien)
             {
@@ -358,6 +413,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         {
             LoadDataGridView();
             ResetValues();
+        }
+
+        private void chkNam_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
