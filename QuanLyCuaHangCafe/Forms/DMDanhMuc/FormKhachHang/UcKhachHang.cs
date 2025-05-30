@@ -168,6 +168,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                   + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "',SDT='" 
                   + SDT + "' WHERE MaKH=N'" + txtMaKH.Text + "'";
             DAO.RunSql(sql);
+            
             LoadDataGridView();
             ResetValues();
         }
@@ -226,7 +227,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
 
             if (!string.IsNullOrEmpty(mskDienthoai.Text))
                 sql += " AND SDT LIKE N'%" + SDT.Trim() + "%'";
-            MessageBox.Show(sql);
+            //MessageBox.Show(sql);
             tblKhachHang = DAO.LoadDataToTable(sql);
             if (tblKhachHang.Rows.Count == 0)
             {

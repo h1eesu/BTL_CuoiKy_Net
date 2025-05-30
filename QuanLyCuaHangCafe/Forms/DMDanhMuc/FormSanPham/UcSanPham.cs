@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using System.Data.SqlClient;
 
 namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
 {
@@ -278,8 +279,14 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             }
             string sql;
 
-            sql = "update tblSanpham set TenSP=N'" + txtTensanpham.Text.Trim() + "', MaLoai=N'" + cmbLoai.SelectedValue.ToString() + "', cmbCongdung=N'" + cmbCongdung.SelectedValue.ToString() + "',HinhAnh=N'" + txtAnh.Text.ToString() + "'," +
-               "' where MaSP=N'" + txtMasanpham.Text + "'";
+            //sql = "update tblSanpham set TenSP=N'" + txtTensanpham.Text.Trim() + "', MaLoai=N'" + cmbLoai.SelectedValue.ToString() + "', cmbCongdung=N'" + cmbCongdung.SelectedValue.ToString() + "',HinhAnh=N'" + txtAnh.Text.ToString() + "'," +
+            //   "' where MaSP=N'" + txtMasanpham.Text + "'";
+            sql = "UPDATE tblSanpham SET " +
+            "TenSP = N'" + txtTensanpham.Text.Trim() + "', " +
+            "MaLoai = N'" + cmbLoai.SelectedValue.ToString() + "', " +
+            "MaCongDung = N'" + cmbCongdung.SelectedValue.ToString() + "', " +  // Tên cột phải đúng
+            "HinhAnh = N'" + txtAnh.Text.ToString() + "' " +  // KHÔNG được thêm dấu `,` cuối cùng
+            "WHERE MaSP = N'" + txtMasanpham.Text + "'";
             DAO.RunSql(sql);
             ResetValues();
             Load_dtgSanPham();
@@ -303,15 +310,17 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 MessageBox.Show("Bạn chưa có bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            if (MessageBox.Show("Bạn có muốn xoá không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes)
-            {
-                sql = "delete tblSanpham where MaSP = N'" + txtMasanpham.Text + "'";
-                DAO.RunSql(sql);
-                ResetValues();
-                Load_dtgSanPham();
-                btnBoqua.Enabled = false;
+            
+                if (MessageBox.Show("Bạn có muốn xoá không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes)
+                {
+                    sql = "delete tblSanpham where MaSP = N'" + txtMasanpham.Text + "'";
+                    DAO.RunSql(sql);
+                    ResetValues();
+                    Load_dtgSanPham();
+                    btnBoqua.Enabled = false;
             }
         }
+
         private void btnHienthiDS_Click(object sender, EventArgs e)
         {
             Load_dtgSanPham();

@@ -601,7 +601,15 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 // cập nhập lại giá bán
                 //cập nhập lại giá tiền cho các mặt hàng
                 // Tính lại giá nhập trung bình còn lại
-                string masp = cboMasanphamnhap.SelectedValue.ToString();
+
+                //string masp = cboMasanphamnhap.SelectedValue.ToString();
+                string masp = cboMasanphamnhap?.SelectedValue?.ToString() ?? string.Empty;
+                //if (string.IsNullOrEmpty(masp))
+                //{
+                //    MessageBox.Show("Vui lòng chọn một mã sản phẩm hợp lệ.");
+                //    return;
+                //}
+                //
                 sql = "SELECT SoLuong, DonGia FROM tblChiTietHDN WHERE MaSP = N'" + masp + "' AND MaHDN <> N'" + txtMahoadonnhap.Text + "'";
                 DataTable tblGiaNhap = DAO.LoadDataToTable(sql);
 
