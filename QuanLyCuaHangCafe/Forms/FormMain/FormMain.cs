@@ -70,5 +70,10 @@ namespace QuanLyCuaHangCafe
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
         }
+
+        private void lblTime_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
