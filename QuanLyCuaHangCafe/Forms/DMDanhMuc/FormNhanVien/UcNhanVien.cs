@@ -20,7 +20,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         private void UcNhanVien_Load(object sender, EventArgs e)
         {
             LoadDataGridView();
-            LoadQue();
+            DAO.FillCombo("SELECT MaQue, TenQue FROM tblQue", cmbQue, "MaQue", "TenQue");
+            ResetValues();
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
+            btnLuu.Enabled = false;
         }
         private void LoadQue()
         {
@@ -98,6 +102,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             mskNgaysinh.Text = ngaysinh.ToString("dd/MM/yyyy");
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
+            btnLuu.Enabled = false;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -108,7 +113,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             ResetValues();
             txtMaNV.Enabled = true;
             txtMaNV.Focus();
-            btnThem.Enabled = false;
+            btnBoqua.Enabled = true;
         }
         private void ResetValues()
         {
@@ -141,6 +146,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 DAO.RunSql(sql);
                 LoadDataGridView();
                 ResetValues();
+                btnSua.Enabled = false;
+                btnXoa.Enabled = false;
+                btnLuu.Enabled = false; 
             }
         }
         private void btnSua_Click(object sender, EventArgs e)
@@ -219,6 +227,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             DAO.RunSql(sql);
             LoadDataGridView();
             ResetValues();
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnLuu.Enabled = false;
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
@@ -311,7 +322,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         }
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
-            string sql = "SELECT nv.MaNV, nv.TenNV, nv.NgaySinh, nv.GioiTinh, nv.SDT, q.TenQue, nv.DiaChi " +
+            string sql = "SELECT nv.MaNV, nv.TenNV, nv.DiaChi, nv.GioiTinh, nv.NgaySinh, q.TenQue, nv.SDT " +
                  "FROM tblNhanvien nv " +
                  "JOIN tblQue q ON nv.MaQue = q.MaQue " +
                  "WHERE 1=1";
@@ -343,23 +354,55 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 coDieuKien = true;
             }
 
-            if (!string.IsNullOrWhiteSpace(mskNgaysinh.Text) && mskNgaysinh.Text != "  /  /")
+            string ngaysinhInput = mskNgaysinh.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(ngaysinhInput) && ngaysinhInput != "  /  /")
             {
-                if (DateTime.TryParse(mskNgaysinh.Text, out DateTime ngsinh))
+                string[] parts = ngaysinhInput.Split('/');
+                if (parts.Length == 3)
                 {
-                    sql += " AND CONVERT(date, nv.NgaySinh, 103) = CONVERT(date, '" + ngsinh.ToString("MM/dd/yyyy") + "', 101)";
-                    coDieuKien = true;
-                }
-                else
-                {
-                    MessageBox.Show("Ngày sinh không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    bool hasDay = !string.IsNullOrWhiteSpace(parts[0]);
+                    bool hasMonth = !string.IsNullOrWhiteSpace(parts[1]);
+                    bool hasYear = !string.IsNullOrWhiteSpace(parts[2]);
+
+                    if (hasDay && hasMonth && hasYear)
+                    {
+                        // Tìm đúng ngày sinh
+                        if (DateTime.TryParseExact(ngaysinhInput, "dd/MM/yyyy", null,
+                            System.Globalization.DateTimeStyles.None, out DateTime date))
+                        {
+                            sql += $" AND CONVERT(DATE, nv.NgaySinh) = '{date:yyyy-MM-dd}'";
+                            coDieuKien = true;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Ngày sinh không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        if (hasDay)
+                        {
+                            sql += $" AND DAY(nv.NgaySinh) = {parts[0]}";
+                            coDieuKien = true;
+                        }
+                        if (hasMonth)
+                        {
+                            sql += $" AND MONTH(nv.NgaySinh) = {parts[1]}";
+                            coDieuKien = true;
+                        }
+                        if (hasYear)
+                        {
+                            sql += $" AND YEAR(nv.NgaySinh) = {parts[2]}";
+                            coDieuKien = true;
+                        }
+                    }
                 }
             }
 
             if (cmbQue.SelectedIndex != -1)
             {
-                sql += " AND nv.MaQue = N'" + cmbQue.SelectedValue.ToString() + "'";
+                sql += " AND nv.MaQue LIKE N'%" + cmbQue.SelectedValue.ToString() + "%'";
                 coDieuKien = true;
             }
 
@@ -370,12 +413,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             //    coDieuKien = true;
             //}
 
-            //if (rdNam.Checked || rdNu.Checked)
-            //{
+            if (rdNam.Checked || rdNu.Checked)
+            {
                 string gioiTinh = rdNam.Checked ? "Nam" : "Nữ";
                 sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
                 coDieuKien = true;
-            //}
+            }
             //else
             //{
             //    MessageBox.Show("Vui lòng chọn giới tính");
@@ -394,6 +437,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             {
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 dtgNhanVien.DataSource = null;
+                MessageBox.Show(sql);
             }
             else
             {
@@ -403,9 +447,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
             btnLuu.Enabled = false;
+            btnBoqua.Enabled = false;
+            txtMaNV.Enabled = true;
             ResetValues();
         }
 
@@ -413,6 +459,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         {
             LoadDataGridView();
             ResetValues();
+            btnThem.Enabled = true;
+            btnLuu.Enabled = false;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
+            btnBoqua.Enabled = true;
         }
 
         private void chkNam_CheckedChanged(object sender, EventArgs e)
