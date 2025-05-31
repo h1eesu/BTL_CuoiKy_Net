@@ -155,7 +155,12 @@ namespace Form_HDB_HDN
             exRange.Range["D2:I2"].HorizontalAlignment = COMExcel.XlHAlign.xlHAlignCenter;
             exRange.Range["D2:I2"].Value = "BÁO CÁO KẾT QUẢ KINH DOANH";
 
-
+            // Hiển thị khoảng thời gian báo cáo
+            exRange = exSheet.Range["D3:I3"];
+            exRange.MergeCells = true;
+            exRange.HorizontalAlignment = COMExcel.XlHAlign.xlHAlignCenter;
+            exRange.Font.Italic = true;
+            exRange.Value = $"Từ ngày: {dtpNgaybatdau.Value:dd/MM/yyyy}  đến ngày: {dtpNgayketthuc.Value:dd/MM/yyyy}";
             // biểu  diễn các thông tin của hóa đơn bán
             // Tạo dòng tiêu đề cột chỉ tiêu và giá trị
             exRange = exSheet.Cells[5, 1];

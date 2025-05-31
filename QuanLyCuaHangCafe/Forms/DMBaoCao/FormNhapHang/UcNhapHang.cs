@@ -253,7 +253,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         private string Quenry(string WHERE)
         {
             string sql =
-                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-Khuyenmai)) as TongChiPhi " +
+                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-0.01*Khuyenmai)) as TongChiPhi " +
                 "FROM tblHoadonnhap hdn " +
                 "INNER JOIN tblChitiethdn ct on hdn.MaHDN = ct.MaHDN " +
                 "INNER JOIN tblSanpham sp on sp.MaSP = ct.MaSP " +
@@ -299,6 +299,18 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                     break;
 
             }
+            DataTable dt = dtgNhapHang.DataSource as DataTable;
+            int tongSoLuong = 0;
+            decimal tongDoanhThu = 0;
+            foreach (DataRow row in dt.Rows)
+            {
+                tongSoLuong += row.Field<int?>("TongSoLuong") ?? 0;
+                tongDoanhThu += row.Field<decimal?>("TongChiPhi") ?? 0;
+            }
+            double DT = Convert.ToDouble(tongDoanhThu);
+            lblTongSoLuong.Text = "Tổng số lượng: " + tongSoLuong.ToString();
+            lblTongDT.Text = "Tổng doanh thu: " + tongDoanhThu.ToString("N0") + " VNĐ";
+            lblChu.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(DT);
         }
         private void ExportDataToExcel(DataGridView dgv, string fileName)
         {
@@ -312,6 +324,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 Excel.Application excelApp = new Excel.Application();
                 Excel.Workbook workbook = excelApp.Workbooks.Add(Type.Missing);
                 Excel.Worksheet worksheet = workbook.Sheets[1];
+                worksheet = (Excel.Worksheet)workbook.ActiveSheet;
                 worksheet.Name = "Báo cáo";
                 worksheet.Cells[1, 1] = "Cửa hàng coffee";
                 worksheet.Cells[1, 1].Font.Color = Color.Blue;
@@ -355,8 +368,8 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 worksheet.Cells[9, 2].Interior.Color = Color.LightYellow;
                 worksheet.Cells[9, 2].Font.Bold = true;
                 worksheet.Cells[9, 2].Font.Size = 12;
-
-                for (int i = 1; i <= dgv.Columns.Count; i++)
+                int i, j;
+                for (i = 1; i <= dgv.Columns.Count; i++)
                 {
                     worksheet.Cells[9, i + 2] = dgv.Columns[i - 1].HeaderText;
                     worksheet.Cells[9, i + 2].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
@@ -366,14 +379,17 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                     worksheet.Cells[9, i + 2].Font.Bold = true;
                     worksheet.Cells[9, i + 2].Font.Size = 12;
                 }
-                for (int i = 0; i < dgv.Rows.Count; i++)
+                int tong = 0, tongdt = 0;
+                for (i = 0; i < dgv.Rows.Count; i++)
                 {
                     worksheet.Cells[i + 10, 2].Value = i + 1;
                     worksheet.Cells[i + 10, 2].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
                     worksheet.Cells[i + 10, 2].Borders.Weight = Excel.XlBorderWeight.xlThin;
                     worksheet.Cells[i + 10, 2].HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
                     worksheet.Cells[i + 10, 2].Font.Size = 12;
-                    for (int j = 0; j < dgv.Columns.Count; j++)
+                    tong += Convert.ToInt32(dgv.Rows[i].Cells[2].Value ?? 0);
+                    tongdt += Convert.ToInt32(dgv.Rows[i].Cells[3].Value ?? 0);
+                    for (j = 0; j < dgv.Columns.Count; j++)
                     {
                         worksheet.Cells[i + 10, j + 3] = dgv.Rows[i].Cells[j].Value?.ToString();
                         worksheet.Cells[i + 10, j + 3].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
@@ -383,10 +399,13 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                         worksheet.Cells[i + 10, j + 3].EntireColumn.AutoFit();
                     }
                 }
+                worksheet.Cells[i + 12, 5] = "Tổng số lượng: " + tong.ToString();
+                worksheet.Cells[i + 13, 5] = "Tổng chi phí: " + tongdt.ToString("N0") + " VNĐ";
                 workbook.SaveAs(fileName);
-                workbook.Close();
-                excelApp.Quit();
-                MessageBox.Show("Xuất dữ liệu ra Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //workbook.Close();
+                //excelApp.Quit();
+                excelApp.Visible = true;
+                //MessageBox.Show("Xuất dữ liệu ra Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -396,16 +415,17 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
 
         private void btnIn_Click(object sender, EventArgs e)
         {
-            SaveFileDialog saveFileDialog = new SaveFileDialog
-            {
-                Filter = "Excel Workbook|*.xlsx",
-                Title = "Lưu file báo cáo Excel",
-                FileName = "BaoCaoNhapHang.xlsx"
-            };
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                ExportDataToExcel(dtgNhapHang, saveFileDialog.FileName);
-            }
+            //SaveFileDialog saveFileDialog = new SaveFileDialog
+            //{
+            //    Filter = "Excel Workbook|*.xlsx",
+            //    Title = "Lưu file báo cáo Excel",
+            //    FileName = "BaoCaoNhapHang.xlsx"
+            //};
+            //if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            //{
+            //    ExportDataToExcel(dtgNhapHang, saveFileDialog.FileName);
+            //}
+            ExportDataToExcel(dtgNhapHang, "BaoCaoNhapHang.xlsx");
         }
     }
 }

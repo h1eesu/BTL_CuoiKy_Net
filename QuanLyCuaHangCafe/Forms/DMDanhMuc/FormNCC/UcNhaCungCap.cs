@@ -21,6 +21,10 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
         {
             LoadDataToGridView();
             ResetValues();
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnLuu.Enabled = false;
         }
         private void ButtonState()
         {
@@ -70,6 +74,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
             btnBoqua.Enabled = true;
+            btnThem.Enabled = false;
+            btnLuu.Enabled = false;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -125,16 +131,21 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                 txtMaNCC.Text = "";
                 return;
             }
-            sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + maskedSDT.Text + "');";
+            string sdt = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+            sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + sdt + "');";
             DAO.RunSql(sql);
             LoadDataToGridView();
             ResetValues();
             ButtonState();
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            string sql;
+            string sql, sdt;
             if (dtgNCC.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -165,12 +176,17 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                     maskedSDT.Focus();
                     return;
                 }
-
-                sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + maskedSDT.Text.ToString() + "' where MaNCC=N'" + txtMaNCC.Text + "'";
+                sdt = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+                sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + sdt + "' where MaNCC=N'" + txtMaNCC.Text + "'";
                 DAO.RunSql(sql);
                 LoadDataToGridView();
                 ResetValues();
             }
+            btnXoa.Enabled = false;
+            btnThem.Enabled = true;
+            btnSua.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnLuu.Enabled = false;
         }
         private void btnBoqua_Click(object sender, EventArgs e)
         {
@@ -198,6 +214,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                 LoadDataToGridView();
                 ResetValues();
             }
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
+            btnThem.Enabled = true;
         }
     }
 }
