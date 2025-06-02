@@ -50,7 +50,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DAO.cs" />
+    <Compile Include="Class\DAO.cs" />
     <Compile Include="Forms\DMBaoCao\FormBanHang\UcBanHang.cs">
       <SubType>UserControl</SubType>
     </Compile>

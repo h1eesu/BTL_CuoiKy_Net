@@ -161,7 +161,7 @@
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.panelActivity);
             this.Name = "FormMain";
-            this.Text = "FormMain";
+            this.Text = "Quản lý quán cà phê";
             this.Load += new System.EventHandler(this.FormMain_Load);
             this.panelActivity.ResumeLayout(false);
             this.panelActivity.PerformLayout();
