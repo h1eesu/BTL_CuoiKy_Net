@@ -22,6 +22,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             LoadDataGridView();
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
+            btnLuu.Enabled = false;
             ResetValues();
         }
         DataTable tblKhachHang = new DataTable();
@@ -60,6 +61,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             txtMaKH.Enabled = true;
             btnTimKiem.Enabled = false;
             txtMaKH.Focus();
+            btnBoqua.Enabled = true;
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
@@ -110,6 +112,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             ResetValues();
             btnLuu.Enabled = false;
             btnThem.Enabled = true;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
+            btnBoqua.Enabled = true;
         }
         private void btnXoa_Click(object sender, EventArgs e)
         {
@@ -131,6 +136,10 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 LoadDataGridView();
                 ResetValues();
             }
+            btnBoqua.Enabled = true;
+            btnXoa.Enabled = false;
+            btnLuu.Enabled=false;
+            btnSua.Enabled = false;
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
@@ -168,8 +177,14 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                   + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "',SDT='" 
                   + SDT + "' WHERE MaKH=N'" + txtMaKH.Text + "'";
             DAO.RunSql(sql);
+            
             LoadDataGridView();
             ResetValues();
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnThem.Enabled = true;
         }
         private void dtgKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -226,7 +241,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
 
             if (!string.IsNullOrEmpty(mskDienthoai.Text))
                 sql += " AND SDT LIKE N'%" + SDT.Trim() + "%'";
-            MessageBox.Show(sql);
+            //MessageBox.Show(sql);
             tblKhachHang = DAO.LoadDataToTable(sql);
             if (tblKhachHang.Rows.Count == 0)
             {
@@ -237,15 +252,21 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             {
                 dtgKhachHang.DataSource = tblKhachHang;
             }
+            btnThem.Enabled = false;
+            btnSua.Enabled = true;
+            btnXoa.Enabled = true;
+            btnBoqua.Enabled = true;
+            btnLuu.Enabled = false;
         }
 
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             ResetValues();
             btnSua.Enabled = false;
-            btnXoa.Enabled = true;
+            btnXoa.Enabled = false;
             btnLuu.Enabled = false;
             btnThem.Enabled = true;
+            btnTimKiem.Enabled = true;
         }
     }
 }

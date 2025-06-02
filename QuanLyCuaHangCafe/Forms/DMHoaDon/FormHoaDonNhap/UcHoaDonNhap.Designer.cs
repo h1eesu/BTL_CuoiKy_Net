@@ -51,6 +51,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btnSuahoadonnhap = new System.Windows.Forms.Button();
+            this.btnBoquanhap = new System.Windows.Forms.Button();
             this.btnInhoadonnhap = new System.Windows.Forms.Button();
             this.btnHuyhoadonnhap = new System.Windows.Forms.Button();
             this.btnLuuhoadonnhap = new System.Windows.Forms.Button();
@@ -73,7 +75,6 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
-            this.btnBoquanhap = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -150,7 +151,7 @@
             this.splitContainer1.Panel2.Controls.Add(this.dgvHoadonnhaphang);
             this.splitContainer1.Panel2.Controls.Add(this.groupbox);
             this.splitContainer1.Size = new System.Drawing.Size(1271, 832);
-            this.splitContainer1.SplitterDistance = 262;
+            this.splitContainer1.SplitterDistance = 261;
             this.splitContainer1.TabIndex = 1;
             // 
             // groupBox1
@@ -344,6 +345,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.btnSuahoadonnhap);
             this.panel2.Controls.Add(this.btnBoquanhap);
             this.panel2.Controls.Add(this.btnInhoadonnhap);
             this.panel2.Controls.Add(this.btnHuyhoadonnhap);
@@ -359,17 +361,47 @@
             this.panel2.Size = new System.Drawing.Size(1264, 138);
             this.panel2.TabIndex = 5;
             // 
+            // btnSuahoadonnhap
+            // 
+            this.btnSuahoadonnhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSuahoadonnhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit;
+            this.btnSuahoadonnhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSuahoadonnhap.Location = new System.Drawing.Point(479, 90);
+            this.btnSuahoadonnhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnSuahoadonnhap.Name = "btnSuahoadonnhap";
+            this.btnSuahoadonnhap.Size = new System.Drawing.Size(144, 45);
+            this.btnSuahoadonnhap.TabIndex = 35;
+            this.btnSuahoadonnhap.Text = "&Sửa hóa đơn";
+            this.btnSuahoadonnhap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnSuahoadonnhap.UseVisualStyleBackColor = true;
+            this.btnSuahoadonnhap.Click += new System.EventHandler(this.btnSua_Click);
+            // 
+            // btnBoquanhap
+            // 
+            this.btnBoquanhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBoquanhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.next;
+            this.btnBoquanhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnBoquanhap.Location = new System.Drawing.Point(1019, 90);
+            this.btnBoquanhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnBoquanhap.Name = "btnBoquanhap";
+            this.btnBoquanhap.Size = new System.Drawing.Size(144, 45);
+            this.btnBoquanhap.TabIndex = 34;
+            this.btnBoquanhap.Text = "&Bỏ qua";
+            this.btnBoquanhap.UseVisualStyleBackColor = true;
+            this.btnBoquanhap.Click += new System.EventHandler(this.btnBoquanhap_Click);
+            // 
             // btnInhoadonnhap
             // 
             this.btnInhoadonnhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInhoadonnhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.print;
             this.btnInhoadonnhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInhoadonnhap.Location = new System.Drawing.Point(720, 90);
+            this.btnInhoadonnhap.Location = new System.Drawing.Point(839, 90);
             this.btnInhoadonnhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnInhoadonnhap.Name = "btnInhoadonnhap";
-            this.btnInhoadonnhap.Size = new System.Drawing.Size(186, 45);
+            this.btnInhoadonnhap.Size = new System.Drawing.Size(144, 45);
             this.btnInhoadonnhap.TabIndex = 33;
             this.btnInhoadonnhap.Text = "&In hóa đơn";
+            this.btnInhoadonnhap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnInhoadonnhap.UseVisualStyleBackColor = true;
             this.btnInhoadonnhap.Click += new System.EventHandler(this.btnInhoadonnhap_Click);
             // 
@@ -378,12 +410,13 @@
             this.btnHuyhoadonnhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHuyhoadonnhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.Delete16;
             this.btnHuyhoadonnhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnHuyhoadonnhap.Location = new System.Drawing.Point(504, 90);
+            this.btnHuyhoadonnhap.Location = new System.Drawing.Point(659, 90);
             this.btnHuyhoadonnhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnHuyhoadonnhap.Name = "btnHuyhoadonnhap";
-            this.btnHuyhoadonnhap.Size = new System.Drawing.Size(186, 45);
+            this.btnHuyhoadonnhap.Size = new System.Drawing.Size(144, 45);
             this.btnHuyhoadonnhap.TabIndex = 32;
             this.btnHuyhoadonnhap.Text = "&Hủy hóa đơn";
+            this.btnHuyhoadonnhap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnHuyhoadonnhap.UseVisualStyleBackColor = true;
             this.btnHuyhoadonnhap.Click += new System.EventHandler(this.btnHuyhoadonnhap_Click);
             // 
@@ -392,12 +425,13 @@
             this.btnLuuhoadonnhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLuuhoadonnhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.folder;
             this.btnLuuhoadonnhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLuuhoadonnhap.Location = new System.Drawing.Point(301, 90);
+            this.btnLuuhoadonnhap.Location = new System.Drawing.Point(299, 90);
             this.btnLuuhoadonnhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLuuhoadonnhap.Name = "btnLuuhoadonnhap";
-            this.btnLuuhoadonnhap.Size = new System.Drawing.Size(186, 45);
+            this.btnLuuhoadonnhap.Size = new System.Drawing.Size(144, 45);
             this.btnLuuhoadonnhap.TabIndex = 31;
             this.btnLuuhoadonnhap.Text = "&Lưu hóa đơn";
+            this.btnLuuhoadonnhap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnLuuhoadonnhap.UseVisualStyleBackColor = true;
             this.btnLuuhoadonnhap.Click += new System.EventHandler(this.btnLuuhoadonnhap_Click);
             // 
@@ -406,12 +440,13 @@
             this.btnThemhoadonnhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThemhoadonnhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit_add;
             this.btnThemhoadonnhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnThemhoadonnhap.Location = new System.Drawing.Point(92, 90);
+            this.btnThemhoadonnhap.Location = new System.Drawing.Point(119, 90);
             this.btnThemhoadonnhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnThemhoadonnhap.Name = "btnThemhoadonnhap";
-            this.btnThemhoadonnhap.Size = new System.Drawing.Size(186, 45);
+            this.btnThemhoadonnhap.Size = new System.Drawing.Size(144, 45);
             this.btnThemhoadonnhap.TabIndex = 30;
             this.btnThemhoadonnhap.Text = "&Thêm hóa đơn";
+            this.btnThemhoadonnhap.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnThemhoadonnhap.UseVisualStyleBackColor = true;
             this.btnThemhoadonnhap.Click += new System.EventHandler(this.btnThemhoadonnhap_Click);
             // 
@@ -467,6 +502,7 @@
             this.dgvHoadonnhaphang.RowTemplate.Height = 28;
             this.dgvHoadonnhaphang.Size = new System.Drawing.Size(1228, 230);
             this.dgvHoadonnhaphang.TabIndex = 4;
+            this.dgvHoadonnhaphang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHoadonnhaphang_CellClick);
             this.dgvHoadonnhaphang.DoubleClick += new System.EventHandler(this.dgvHoadonnhaphang_DoubleClick);
             // 
             // groupbox
@@ -615,19 +651,6 @@
             this.label11.TabIndex = 0;
             this.label11.Text = "Mã sản phẩm";
             // 
-            // btnBoquanhap
-            // 
-            this.btnBoquanhap.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBoquanhap.Image = global::QuanLyCuaHangCafe.Properties.Resources.next;
-            this.btnBoquanhap.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnBoquanhap.Location = new System.Drawing.Point(928, 90);
-            this.btnBoquanhap.Name = "btnBoquanhap";
-            this.btnBoquanhap.Size = new System.Drawing.Size(186, 45);
-            this.btnBoquanhap.TabIndex = 34;
-            this.btnBoquanhap.Text = "&Bỏ qua";
-            this.btnBoquanhap.UseVisualStyleBackColor = true;
-            this.btnBoquanhap.Click += new System.EventHandler(this.btnBoquanhap_Click);
-            // 
             // UcHoaDonNhap
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -703,5 +726,6 @@
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TextBox txtGianhap;
         private System.Windows.Forms.Button btnBoquanhap;
+        private System.Windows.Forms.Button btnSuahoadonnhap;
     }
 }

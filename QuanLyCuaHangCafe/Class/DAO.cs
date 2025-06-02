@@ -1,19 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-using System.Drawing;
-using QuanLyCuaHangCafe.Forms.UcUtils;
 
 namespace QuanLyCuaHangCafe
 {
     internal class DAO
     {
-        public static string connectionString = "Data Source=localhost\\SQLEXPRESS;Initial Catalog=CuaHangCoffe;Integrated Security=True;Encrypt=False";
+        public static string connectionString = "Data Source=localhost\\SQLEXPRESS;" +
+            "Initial Catalog=CuaHangCoffe;" +
+            "Integrated Security=True;" +
+            "Encrypt=False";
         public static SqlConnection con = new SqlConnection();
         public static void Connect()
         {
@@ -62,7 +59,6 @@ namespace QuanLyCuaHangCafe
             panel.Controls.Clear();
             uc.Dock = DockStyle.Fill;
             panel.Controls.Add(uc);
-            
         }
         public static void LoadDataToComboBox(ComboBox cmb, string sql)
         {
@@ -122,9 +118,9 @@ namespace QuanLyCuaHangCafe
         }
         public static string CreateKey(string tiento)
         {
-            string datePart = DateTime.Now.ToString("ddMMyy");    // 250523
-            string timePart = DateTime.Now.ToString("HHmm");      // 1350
-            string key = tiento + datePart + timePart;            // HDB2505231350 → 12 ký tự
+            string datePart = DateTime.Now.ToString("ddMMyy");
+            string timePart = DateTime.Now.ToString("HHmm");
+            string key = tiento + datePart + timePart;
             return key;
         }
         static string[] mNumText = "không;một;hai;ba;bốn;năm;sáu;bảy;tám;chín".Split(';');
@@ -174,7 +170,7 @@ namespace QuanLyCuaHangCafe
             Int64 tram = Convert.ToInt64(Math.Floor((double)so / 100));
             //Lấy phần còn lại của hàng trăm 434 % 100 = 34 (dư 34)
             so = so % 100;
-            if (daydu || tram > 0)
+            if (daydu && tram > 0)
             {
                 chuoi = " " + mNumText[tram] + " trăm";
                 chuoi += DocHangChuc(so, true);
@@ -185,32 +181,49 @@ namespace QuanLyCuaHangCafe
             }
             return chuoi;
         }
-        private static string DocHangTrieu(double so, bool daydu)
+        //private static string DocHangTrieu(double so, bool daydu)
+        //{
+        //    string chuoi = "";
+        //    //Lấy số hàng triệu
+        //    Int64 trieu = Convert.ToInt64(Math.Floor((double)so / 1000000));
+        //    //Lấy phần dư sau số hàng triệu ví dụ 2,123,000 => so = 123,000
+        //    so = so % 1000000;
+        //    if (trieu > 0)
+        //    {
+        //        chuoi = DocHangTram(trieu, daydu) + " triệu";
+        //        daydu = true;
+        //    }
+        //    //Lấy số hàng nghìn
+        //    Int64 nghin = Convert.ToInt64(Math.Floor((double)so / 1000));
+        //    //Lấy phần dư sau số hàng nghin 
+        //    so = so % 1000;
+        //    if (nghin > 0)
+        //    {
+        //        chuoi += DocHangTram(nghin, daydu) + " nghìn";
+        //        daydu = true;
+        //    }
+        //    if (so > 0)
+        //    {
+        //        chuoi += DocHangTram(so, daydu);
+        //    }
+        //    return chuoi;
+        //}
+        private static string DocHangChucTrieu(double so, bool daydu)
         {
-            string chuoi = "";
-            //Lấy số hàng triệu
-            Int64 trieu = Convert.ToInt64(Math.Floor((double)so / 1000000));
-            //Lấy phần dư sau số hàng triệu ví dụ 2,123,000 => so = 123,000
-            so = so % 1000000;
-            if (trieu > 0)
-            {
-                chuoi = DocHangTram(trieu, daydu) + " triệu";
-                daydu = true;
-            }
-            //Lấy số hàng nghìn
-            Int64 nghin = Convert.ToInt64(Math.Floor((double)so / 1000));
-            //Lấy phần dư sau số hàng nghin 
-            so = so % 1000;
-            if (nghin > 0)
-            {
-                chuoi += DocHangTram(nghin, daydu) + " nghìn";
-                daydu = true;
-            }
-            if (so > 0)
-            {
-                chuoi += DocHangTram(so, daydu);
-            }
-            return chuoi;
+            Int64 hangChucTrieu = (Int64)(so / 1000000); // 25
+            Int64 hangNghin = ((Int64)so % 1000000) / 1000; // 123
+            Int64 hangDonVi = (Int64)so % 1000; // 456
+
+            string result = "";
+            if (hangChucTrieu > 0)
+                result += DocHangTram(hangChucTrieu, false) + " triệu ";
+
+            if (hangNghin > 0)
+                result += DocHangTram(hangNghin, true) + " nghìn ";
+
+            if (hangDonVi > 0)
+                result += DocHangTram(hangDonVi, true);
+            return result;
         }
         public static string ChuyenSoSangChuoi(double so)
         {
@@ -226,11 +239,11 @@ namespace QuanLyCuaHangCafe
                 so = so % 1000000000;
                 if (ty > 0)
                 {
-                    chuoi = DocHangTrieu(so, true) + hauto + chuoi;
+                    chuoi = DocHangChucTrieu(so, true) + hauto + chuoi;
                 }
                 else
                 {
-                    chuoi = DocHangTrieu(so, false) + hauto + chuoi;
+                    chuoi = DocHangChucTrieu(so, false) + hauto + chuoi;
                 }
                 hauto = " tỷ";
             } while (ty > 0);

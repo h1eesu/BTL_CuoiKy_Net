@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using System.Data.SqlClient;
 
 namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
 {
@@ -48,7 +49,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
         private void UcSanpham_Load(object sender, EventArgs e)
         {
             btnLuu.Enabled = false;
-            btnBoqua.Enabled = false;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
             Load_dtgSanPham();
             DAO.FillCombo("SELECT MaLoai, TenLoai FROM tblLoai", cmbLoai, "MaLoai", "TenLoai");
             cmbLoai.SelectedIndex = -1;
@@ -79,12 +81,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             txtGiaban.Text = dtgSanPham.CurrentRow.Cells["GiaBan"].Value.ToString();
             
             string ma;
-            //ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
-            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbLoai.Text = DAO.GetFieldValues("select TenLoai from tblLoai where MaLoai = N'" + ma + "'");
 
-            //ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
-            ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
+            ma = dtgSanPham.CurrentRow.Cells["MaCongDung"].Value.ToString();
+            //ma = dtgSanPham.CurrentRow.Cells[0].Value.ToString();
             cmbCongdung.Text = DAO.GetFieldValues("select TenCongDung from tblCongdung where MaCongDung = N'" + ma + "'");
 
             //txtAnh.Text = DAO.GetFieldValues("select HinhAnh from tblSanpham where MaSP = N'" + txtMasanpham.Text + "'");
@@ -216,8 +218,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             //MessageBox.Show("Giá trị MaCongDung: " + cmbCongdung.SelectedValue);
             // Reset nút
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
             txtMasanpham.Enabled = false;
@@ -225,12 +227,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             ResetValues();
-            btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
-            txtMasanpham.Enabled = false;
+            btnThem.Enabled = true;
+            txtMasanpham.Enabled = true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -278,8 +280,14 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             }
             string sql;
 
-            sql = "update tblSanpham set TenSP=N'" + txtTensanpham.Text.Trim() + "', MaLoai=N'" + cmbLoai.SelectedValue.ToString() + "', cmbCongdung=N'" + cmbCongdung.SelectedValue.ToString() + "',HinhAnh=N'" + txtAnh.Text.ToString() + "'," +
-               "' where MaSP=N'" + txtMasanpham.Text + "'";
+            //sql = "update tblSanpham set TenSP=N'" + txtTensanpham.Text.Trim() + "', MaLoai=N'" + cmbLoai.SelectedValue.ToString() + "', cmbCongdung=N'" + cmbCongdung.SelectedValue.ToString() + "',HinhAnh=N'" + txtAnh.Text.ToString() + "'," +
+            //   "' where MaSP=N'" + txtMasanpham.Text + "'";
+            sql = "UPDATE tblSanpham SET " +
+            "TenSP = N'" + txtTensanpham.Text.Trim() + "', " +
+            "MaLoai = N'" + cmbLoai.SelectedValue.ToString() + "', " +
+            "MaCongDung = N'" + cmbCongdung.SelectedValue.ToString() + "', " +  // Tên cột phải đúng
+            "HinhAnh = N'" + txtAnh.Text.ToString() + "' " +  // KHÔNG được thêm dấu `,` cuối cùng
+            "WHERE MaSP = N'" + txtMasanpham.Text + "'";
             DAO.RunSql(sql);
             ResetValues();
             Load_dtgSanPham();
@@ -303,15 +311,19 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 MessageBox.Show("Bạn chưa có bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
             if (MessageBox.Show("Bạn có muốn xoá không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes)
             {
                 sql = "delete tblSanpham where MaSP = N'" + txtMasanpham.Text + "'";
                 DAO.RunSql(sql);
                 ResetValues();
                 Load_dtgSanPham();
-                btnBoqua.Enabled = false;
+                btnBoqua.Enabled = true;
+                btnXoa.Enabled = false;
+                btnSua.Enabled = false;
             }
         }
+
         private void btnHienthiDS_Click(object sender, EventArgs e)
         {
             Load_dtgSanPham();
@@ -345,11 +357,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             tblSanpham = DAO.LoadDataToTable(sql);
             if (tblSanpham.Rows.Count == 0)
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            else
-                MessageBox.Show("Có bản ghi thỏa mãn điều kiện!!!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             //" + dtgSanPham.Rows.Count + " 
             dtgSanPham.DataSource = tblSanpham;
             ResetValues();
+            btnXoa.Enabled = false;
+            btnLuu.Enabled = false;
+            btnSua.Enabled = false;
         }
 
         private void btnChonanh_Click(object sender, EventArgs e)

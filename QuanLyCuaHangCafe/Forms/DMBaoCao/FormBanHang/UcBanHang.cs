@@ -1,16 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using sys = System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
+using chart = System.Windows.Forms.DataVisualization.Charting;
+using Microsoft.Office.Interop.Excel;
 using QuanLyCuaHangCafe.Forms.UcUtils;
 using Excel = Microsoft.Office.Interop.Excel;
+using System.Data;
 
 namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
 {
@@ -48,7 +46,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void LoadDataToGridView(string sql)
         {
-            DataTable dt = DAO.LoadDataToTable(sql);
+            sys.DataTable dt = DAO.LoadDataToTable(sql);
             dtgBanHang.DataSource = dt;
             dtgBanHang.RowHeadersWidth = 20;
             dtgBanHang.Columns[0].HeaderText = "Mã SP";
@@ -144,7 +142,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         private string Quenry(string WHERE)
         {
             string sql =
-                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-Khuyenmai)) as TongDoanhThu " +
+                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-0.01*Khuyenmai)) as TongDoanhThu " +
                 "FROM tblHoadonban hdb " +
                 "INNER JOIN tblChitiethdb ct on hdb.MaHDB = ct.MaHDB " +
                 "INNER JOIN tblSanpham sp on sp.MaSP = ct.MaSP " +
@@ -189,6 +187,18 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                     LoadDataToGridView(sql);
                     break;
             }
+            sys.DataTable dt = dtgBanHang.DataSource as sys.DataTable;
+            int tongSoLuong = 0;
+            decimal tongDoanhThu = 0;
+            foreach (DataRow row in dt.Rows)
+            {
+                tongSoLuong += row.Field<int?>("TongSoLuong") ?? 0;
+                tongDoanhThu += row.Field<decimal?>("TongDoanhThu") ?? 0;
+            }
+            double DT = Convert.ToDouble(tongDoanhThu);
+            lblTongSoLuong.Text = "Tổng số lượng: " + tongSoLuong.ToString();
+            lblTongDT.Text = "Tổng doanh thu: " + tongDoanhThu.ToString("N0") + " VNĐ";
+            lblChu.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(DT);
         }
         private void LoadChartDoanhThu()
         {
@@ -202,25 +212,25 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                 chartDoanhThu.Series.Clear();
                 chartDoanhThu.ChartAreas.Clear();
                 chartDoanhThu.Titles.Clear();
-                ChartArea chartArea = new ChartArea();
+                chart.ChartArea chartArea = new chart.ChartArea();
                 chartDoanhThu.ChartAreas.Add(chartArea);
 
-                Series s = new Series
+                chart.Series s = new chart.Series
                 {
                     Name = "Tổng DT",
-                    ChartType = SeriesChartType.Bar,
+                    ChartType = chart.SeriesChartType.Bar,
                     IsValueShownAsLabel = true,
                     XValueMember = "TenSP",
                     YValueMembers = "TongDoanhThu"
                 };
-                DataTable dataTable = dtgBanHang.DataSource as DataTable;
+                sys.DataTable dataTable = dtgBanHang.DataSource as sys.DataTable;
                 if (dataTable != null)
                 {
 
-                    DataView dv = new DataView(dataTable);
+                    sys.DataView dv = new sys.DataView(dataTable);
                     dv.Sort = "TongDoanhThu DESC";
-                    DataTable sortedTable = dv.ToTable();
-                    DataTable top7 = sortedTable.Clone();
+                    sys.DataTable sortedTable = dv.ToTable();
+                    sys.DataTable top7 = sortedTable.Clone();
                     for (int i = 0; i < Math.Min(7, sortedTable.Rows.Count); i++)
                     {
                         top7.ImportRow(sortedTable.Rows[i]);
@@ -234,33 +244,27 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void LoadChartSoLuong()
         {
-            if (dtgBanHang.Rows.Count == 0)
-            {
-                MessageBox.Show("Không có dữ liệu để hiển thị biểu đồ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            else
             {
                 chartSoLuong.Series.Clear();
                 chartSoLuong.ChartAreas.Clear();
                 chartSoLuong.Titles.Clear();
                 chartSoLuong.ChartAreas.Clear();
-                chartSoLuong.ChartAreas.Add(new ChartArea());
-                Series s = new Series
+                chartSoLuong.ChartAreas.Add(new chart.ChartArea());
+                chart.Series s = new chart.Series
                 {
                     Name = "Tổng SL",
-                    ChartType = SeriesChartType.Bar,
+                    ChartType = chart.SeriesChartType.Bar,
                     IsValueShownAsLabel = true,
                     XValueMember = "TenSP",
                     YValueMembers = "TongSoLuong"
                 };
-                DataTable dt = dtgBanHang.DataSource as DataTable;
+                sys.DataTable dt = dtgBanHang.DataSource as sys.DataTable;
                 if(dt != null)
                 {
-                    DataView dv = new DataView(dt);
+                    sys.DataView dv = new sys.DataView(dt);
                     dv.Sort = "TongSoLuong DESC";
-                    DataTable sortedTable = dv.ToTable();
-                    DataTable top7 = sortedTable.Clone();
+                    sys.DataTable sortedTable = dv.ToTable();
+                    sys.DataTable top7 = sortedTable.Clone();
                     for (int i = 0; i < Math.Min(7, sortedTable.Rows.Count); i++)
                     {
                         top7.ImportRow(sortedTable.Rows[i]);
@@ -270,7 +274,6 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                     chartSoLuong.Titles.Add("Biểu đồ top số lượng");
                     chartSoLuong.DataBind();
                 }    
-                
             }
         }
         private void cmbThoiGian_SelectedIndexChanged(object sender, EventArgs e)
@@ -313,6 +316,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                 Excel.Application excelApp = new Excel.Application();
                 Excel.Workbook workbook = excelApp.Workbooks.Add(Type.Missing);
                 Excel.Worksheet worksheet = workbook.Sheets[1];
+                worksheet = (Excel.Worksheet)workbook.ActiveSheet;
                 worksheet.Name = "Báo cáo";
                 worksheet.Cells[1, 1] = "Cửa hàng coffee";
                 worksheet.Cells[1, 1].Font.Color = Color.Blue;
@@ -356,8 +360,8 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                 worksheet.Cells[9, 2].Interior.Color = Color.LightYellow;
                 worksheet.Cells[9, 2].Font.Bold = true;
                 worksheet.Cells[9, 2].Font.Size = 12;
-
-                for (int i = 1; i <= dgv.Columns.Count; i++)
+                int i, j;
+                for (i = 1; i <= dgv.Columns.Count; i++)
                 {
                     worksheet.Cells[9, i + 2] = dgv.Columns[i - 1].HeaderText;
                     worksheet.Cells[9, i + 2].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
@@ -367,14 +371,17 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                     worksheet.Cells[9, i + 2].Font.Bold = true;
                     worksheet.Cells[9, i + 2].Font.Size = 12;
                 }
-                for (int i = 0; i < dgv.Rows.Count; i++)
+                int tong = 0, tongdt = 0;
+                for (i = 0; i < dgv.Rows.Count; i++)
                 {
                     worksheet.Cells[i + 10, 2].Value = i + 1;
                     worksheet.Cells[i + 10, 2].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
                     worksheet.Cells[i + 10, 2].Borders.Weight = Excel.XlBorderWeight.xlThin;
                     worksheet.Cells[i + 10, 2].HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
                     worksheet.Cells[i + 10, 2].Font.Size = 12;
-                    for (int j = 0; j < dgv.Columns.Count; j++)
+                    tong += Convert.ToInt32(dgv.Rows[i].Cells[2].Value ?? 0);
+                    tongdt += Convert.ToInt32(dgv.Rows[i].Cells[3].Value ?? 0);
+                    for (j = 0; j < dgv.Columns.Count; j++)
                     {
                         worksheet.Cells[i + 10, j + 3] = dgv.Rows[i].Cells[j].Value?.ToString();
                         worksheet.Cells[i + 10, j + 3].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
@@ -384,9 +391,12 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                         worksheet.Cells[i + 10, j + 3].EntireColumn.AutoFit();
                     }
                 }
+                worksheet.Cells[i+12, 5] = "Tổng số lượng: " + tong.ToString();
+                worksheet.Cells[i+13, 5] = "Tổng doanh thu: " + tongdt.ToString("N0") + " VNĐ";
                 workbook.SaveAs(fileName);
-                workbook.Close();
-                excelApp.Quit();
+                //workbook.Close();
+                //excelApp.Quit();
+                excelApp.Visible = true;
                 MessageBox.Show("Xuất dữ liệu ra Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -396,16 +406,17 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void btnIn_Click(object sender, EventArgs e)
         {
-            SaveFileDialog saveFileDialog = new SaveFileDialog
-            {
-                Filter = "Excel Workbook|*.xlsx",
-                Title = "Lưu file báo cáo Excel",
-                FileName = "BaoCaoBanHang.xlsx"
-            };
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                ExportDataToExcel(dtgBanHang, saveFileDialog.FileName);
-            }
+            //SaveFileDialog saveFileDialog = new SaveFileDialog
+            //{
+            //    Filter = "Excel Workbook|*.xlsx",
+            //    Title = "Lưu file báo cáo Excel",
+            //    FileName = "BaoCaoBanHang.xlsx"
+            //};
+            //if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            //{
+            //    ExportDataToExcel(dtgBanHang, saveFileDialog.FileName);
+            //}
+            ExportDataToExcel(dtgBanHang, "BaoCaoBanHang.xlsx");
         }
     }
 }

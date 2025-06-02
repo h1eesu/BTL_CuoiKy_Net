@@ -52,6 +52,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.dgvHoadonbanhang = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btnSuahoadon = new System.Windows.Forms.Button();
+            this.btnBoqua = new System.Windows.Forms.Button();
             this.btnInhoadon = new System.Windows.Forms.Button();
             this.btnHuyhoadon = new System.Windows.Forms.Button();
             this.btnLuuhoadon = new System.Windows.Forms.Button();
@@ -73,7 +75,6 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
-            this.btnBoqua = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -151,7 +152,7 @@
             this.splitContainer1.Panel2.Controls.Add(this.panel2);
             this.splitContainer1.Panel2.Controls.Add(this.groupbox);
             this.splitContainer1.Size = new System.Drawing.Size(1271, 839);
-            this.splitContainer1.SplitterDistance = 270;
+            this.splitContainer1.SplitterDistance = 268;
             this.splitContainer1.TabIndex = 1;
             // 
             // groupBox1
@@ -358,6 +359,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.btnSuahoadon);
             this.panel2.Controls.Add(this.btnBoqua);
             this.panel2.Controls.Add(this.btnInhoadon);
             this.panel2.Controls.Add(this.btnHuyhoadon);
@@ -368,23 +370,53 @@
             this.panel2.Controls.Add(this.lblBangchu);
             this.panel2.Controls.Add(this.label17);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 419);
+            this.panel2.Location = new System.Drawing.Point(0, 421);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1271, 146);
             this.panel2.TabIndex = 1;
+            // 
+            // btnSuahoadon
+            // 
+            this.btnSuahoadon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSuahoadon.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit;
+            this.btnSuahoadon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSuahoadon.Location = new System.Drawing.Point(488, 95);
+            this.btnSuahoadon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnSuahoadon.Name = "btnSuahoadon";
+            this.btnSuahoadon.Size = new System.Drawing.Size(148, 45);
+            this.btnSuahoadon.TabIndex = 26;
+            this.btnSuahoadon.Text = "&Sửa hóa đơn";
+            this.btnSuahoadon.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnSuahoadon.UseVisualStyleBackColor = true;
+            this.btnSuahoadon.Click += new System.EventHandler(this.btnSuahoadon_Click);
+            // 
+            // btnBoqua
+            // 
+            this.btnBoqua.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBoqua.Image = global::QuanLyCuaHangCafe.Properties.Resources.next;
+            this.btnBoqua.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnBoqua.Location = new System.Drawing.Point(1050, 96);
+            this.btnBoqua.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnBoqua.Name = "btnBoqua";
+            this.btnBoqua.Size = new System.Drawing.Size(148, 45);
+            this.btnBoqua.TabIndex = 25;
+            this.btnBoqua.Text = "&Bỏ qua";
+            this.btnBoqua.UseVisualStyleBackColor = true;
+            this.btnBoqua.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // btnInhoadon
             // 
             this.btnInhoadon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInhoadon.Image = global::QuanLyCuaHangCafe.Properties.Resources.print;
             this.btnInhoadon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInhoadon.Location = new System.Drawing.Point(691, 96);
+            this.btnInhoadon.Location = new System.Drawing.Point(865, 95);
             this.btnInhoadon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnInhoadon.Name = "btnInhoadon";
-            this.btnInhoadon.Size = new System.Drawing.Size(178, 45);
+            this.btnInhoadon.Size = new System.Drawing.Size(148, 45);
             this.btnInhoadon.TabIndex = 24;
             this.btnInhoadon.Text = "&In hóa đơn";
+            this.btnInhoadon.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnInhoadon.UseVisualStyleBackColor = true;
             this.btnInhoadon.Click += new System.EventHandler(this.btnInhoadon_Click);
             // 
@@ -393,12 +425,13 @@
             this.btnHuyhoadon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHuyhoadon.Image = global::QuanLyCuaHangCafe.Properties.Resources.Delete16;
             this.btnHuyhoadon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnHuyhoadon.Location = new System.Drawing.Point(494, 97);
+            this.btnHuyhoadon.Location = new System.Drawing.Point(680, 95);
             this.btnHuyhoadon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnHuyhoadon.Name = "btnHuyhoadon";
-            this.btnHuyhoadon.Size = new System.Drawing.Size(178, 45);
+            this.btnHuyhoadon.Size = new System.Drawing.Size(148, 45);
             this.btnHuyhoadon.TabIndex = 23;
             this.btnHuyhoadon.Text = "&Hủy hóa đơn";
+            this.btnHuyhoadon.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnHuyhoadon.UseVisualStyleBackColor = true;
             this.btnHuyhoadon.Click += new System.EventHandler(this.btnHuyhoadon_Click);
             // 
@@ -407,12 +440,13 @@
             this.btnLuuhoadon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLuuhoadon.Image = global::QuanLyCuaHangCafe.Properties.Resources.folder;
             this.btnLuuhoadon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLuuhoadon.Location = new System.Drawing.Point(297, 97);
+            this.btnLuuhoadon.Location = new System.Drawing.Point(305, 96);
             this.btnLuuhoadon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLuuhoadon.Name = "btnLuuhoadon";
-            this.btnLuuhoadon.Size = new System.Drawing.Size(178, 45);
+            this.btnLuuhoadon.Size = new System.Drawing.Size(148, 45);
             this.btnLuuhoadon.TabIndex = 22;
             this.btnLuuhoadon.Text = "&Lưu hóa đơn";
+            this.btnLuuhoadon.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnLuuhoadon.UseVisualStyleBackColor = true;
             this.btnLuuhoadon.Click += new System.EventHandler(this.btnLuuhoadon_Click);
             // 
@@ -421,12 +455,13 @@
             this.btnThemhoadon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThemhoadon.Image = global::QuanLyCuaHangCafe.Properties.Resources.edit_add;
             this.btnThemhoadon.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnThemhoadon.Location = new System.Drawing.Point(102, 97);
+            this.btnThemhoadon.Location = new System.Drawing.Point(124, 96);
             this.btnThemhoadon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnThemhoadon.Name = "btnThemhoadon";
-            this.btnThemhoadon.Size = new System.Drawing.Size(178, 45);
+            this.btnThemhoadon.Size = new System.Drawing.Size(148, 45);
             this.btnThemhoadon.TabIndex = 21;
             this.btnThemhoadon.Text = "&Thêm hóa đơn";
+            this.btnThemhoadon.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnThemhoadon.UseVisualStyleBackColor = true;
             this.btnThemhoadon.Click += new System.EventHandler(this.btnThemhoadon_Click);
             // 
@@ -502,7 +537,6 @@
             this.txtThanhtien.Name = "txtThanhtien";
             this.txtThanhtien.Size = new System.Drawing.Size(275, 31);
             this.txtThanhtien.TabIndex = 18;
-            this.txtThanhtien.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
             // 
             // txtKhuyenmai
             // 
@@ -617,19 +651,6 @@
             this.label11.TabIndex = 0;
             this.label11.Text = "Mã sản phẩm";
             // 
-            // btnBoqua
-            // 
-            this.btnBoqua.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBoqua.Image = global::QuanLyCuaHangCafe.Properties.Resources.next;
-            this.btnBoqua.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnBoqua.Location = new System.Drawing.Point(897, 96);
-            this.btnBoqua.Name = "btnBoqua";
-            this.btnBoqua.Size = new System.Drawing.Size(178, 45);
-            this.btnBoqua.TabIndex = 25;
-            this.btnBoqua.Text = "&Bỏ qua";
-            this.btnBoqua.UseVisualStyleBackColor = true;
-            this.btnBoqua.Click += new System.EventHandler(this.button1_Click_1);
-            // 
             // UcHoaDonBan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -705,5 +726,6 @@
         private System.Windows.Forms.Button btnHuyhoadon;
         private System.Windows.Forms.Button btnLuuhoadon;
         private System.Windows.Forms.Button btnBoqua;
+        private System.Windows.Forms.Button btnSuahoadon;
     }
 }

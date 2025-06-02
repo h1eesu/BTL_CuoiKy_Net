@@ -21,7 +21,8 @@ namespace QuanLyCuaHangCafe
             PanelContent = panelContent;
         }
         private void FormMain_Load(object sender, EventArgs e)
-        {
+        { 
+            //DAO.Connect();
         }
         private void btnThoat_Click(object sender, EventArgs e)
         {
@@ -69,6 +70,11 @@ namespace QuanLyCuaHangCafe
             var uc = new UcMenuStripHoaDon();
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
+        }
+
+        private void lblTime_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

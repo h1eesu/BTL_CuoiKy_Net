@@ -21,7 +21,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
         private void UcCongDung_Load(object sender, EventArgs e)
         {
             btnLuu.Enabled = false;
-            btnBoqua.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
             Load_DataGridView();
             ResetValues();
         }
@@ -99,20 +101,22 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
                 DAO.RunSql(sql);
                 Load_DataGridView();
                 ResetValues();
-                btnBoqua.Enabled = false;
+                btnBoqua.Enabled = true;
                 btnThem.Enabled = true;
+                btnLuu.Enabled = false;
+                btnXoa.Enabled = false;
+                btnSua.Enabled = false;
             }
-
         }
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             ResetValues();
-            btnXoa.Enabled = true;
+            btnXoa.Enabled = false;
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
+            btnSua.Enabled = false;
             btnBoqua.Enabled = false;
             btnLuu.Enabled = false;
-            txtMacongdung.Enabled = false;
+            txtMacongdung.Enabled = true;
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
@@ -141,10 +145,10 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
             MessageBox.Show("Lưu thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Load_DataGridView();
             ResetValues();
-            btnXoa.Enabled = true;
+            btnXoa.Enabled = false;
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnBoqua.Enabled = false;
+            btnSua.Enabled = false;
+            btnBoqua.Enabled = true;
             btnLuu.Enabled = false;
             txtMacongdung.Enabled = false;
         }

@@ -59,7 +59,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(360, 50);
+            this.label1.Location = new System.Drawing.Point(363, 108);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(606, 37);
             this.label1.TabIndex = 0;
@@ -383,7 +383,6 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnTimkiemHDKD;
         private System.Windows.Forms.Button btnInhoadonHDKD;
         private System.Windows.Forms.DateTimePicker dtpNgaybatdau;
         private System.Windows.Forms.DateTimePicker dtpNgayketthuc;
@@ -405,5 +404,6 @@
         private System.Windows.Forms.TextBox txtLNST;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Button btnTimkiemHDKD;
     }
 }
