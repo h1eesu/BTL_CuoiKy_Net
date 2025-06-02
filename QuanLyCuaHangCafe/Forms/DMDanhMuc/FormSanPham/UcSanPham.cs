@@ -30,8 +30,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             dtgSanPham.Columns[0].HeaderText = "Mã sản phẩm";
             dtgSanPham.Columns[1].HeaderText = "Tên sản phẩm";
             dtgSanPham.Columns[2].HeaderText = "Loại";
-            dtgSanPham.Columns[3].HeaderText = "Giá bán";
-            dtgSanPham.Columns[4].HeaderText = "Giá nhập";
+            dtgSanPham.Columns[3].HeaderText = "Giá nhập";
+            dtgSanPham.Columns[4].HeaderText = "Giá bán";
             dtgSanPham.Columns[5].HeaderText = "Số lượng";
             dtgSanPham.Columns[6].HeaderText = "Công dụng";
             dtgSanPham.Columns[7].HeaderText = "Hình ảnh";
@@ -378,6 +378,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 picAnh.Image = Image.FromFile(a.FileName);
                 txtAnh.Text = a.FileName;
             }
+        }
+
+        private void dtgSanPham_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 

@@ -72,6 +72,7 @@
             this.dtgSanPham.Size = new System.Drawing.Size(1238, 416);
             this.dtgSanPham.TabIndex = 1;
             this.dtgSanPham.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgSanPham_CellClick);
+            this.dtgSanPham.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgSanPham_CellContentClick);
             // 
             // grbThongtin
             // 

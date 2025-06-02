@@ -619,7 +619,8 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
             }
 
             string sql;
-            double sl, SLcon, Tongmoi;
+            double sl, Tongmoi;
+            decimal SLcon;
             sql = "SELECT MaHDB FROM tblHoaDonBan WHERE MaHDB=N'" + txtMahoadon.Text + "'";
             if (!DAO.CheckKey(sql))
             {
@@ -692,12 +693,18 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
                 MessageBox.Show("Không lấy được số lượng sản phẩm từ database hoặc dữ liệu không đúng định dạng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            //
+            // 2. Lấy số lượng đã bán của sản phẩm này trong hóa đơn hiện tại (số lượng cũ)
+            string slCuStr = DAO.GetFieldValues("SELECT SoLuong FROM tblChiTietHDB WHERE MaHDB = N'" + txtMahoadon.Text + "' AND MaSP = N'" + cboMasanpham.SelectedValue + "'");
+            double slCu = 0;
+            double.TryParse(slCuStr, out slCu); // nếu null thì mặc định là 0
+            //
+            double slmoi = sl + slCu;
             if (double.TryParse(txtSoluong.Text, out double soLuongNhap))
             {
-                if (soLuongNhap > sl)
+                if (soLuongNhap > slmoi)
                 {
-                    MessageBox.Show("Số lượng mặt hàng này chỉ còn " + sl, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Số lượng mặt hàng này chỉ còn " + slmoi, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     txtSoluong.Text = "";
                     txtSoluong.Focus();
                     return;
@@ -722,9 +729,27 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
             LoadDataGridView();
 
             // Cập nhật lại số lượng của mặt hàng vào bảng tblHang
-            SLcon = sl - Convert.ToDouble(txtSoluong.Text);
-            sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanpham.SelectedValue + "'";
+            // Lấy số lượng từ chi tiết hóa đơn nhập 
+            string soluongCuStr = DAO.GetFieldValues(
+                "SELECT sum(SoLuong) FROM tblChiTietHDN WHERE MaSP = N'" + cboMasanpham.SelectedValue + "'");
+
+            SLcon = 0;
+            decimal.TryParse(soluongCuStr, out SLcon);
+
+            // Lấy số lượng từ chi tiết hóa đơn bán 
+            string soluongCuStrban = DAO.GetFieldValues(
+                "SELECT sum(SoLuong) FROM tblChiTietHDB WHERE MaSP = N'" + cboMasanpham.SelectedValue + "'");
+
+            decimal SLconban = 0;
+            decimal.TryParse(soluongCuStrban, out SLconban);
+
+            decimal SLmoi = SLcon - SLconban;
+            // Cập nhật lại số lượng trong bảng sản phẩm
+            sql = "UPDATE tblSanpham SET SoLuong =" + SLmoi + " WHERE MaSP= N'" + cboMasanpham.SelectedValue + "'";
             DAO.RunSql(sql);
+            //SLcon = sl - Convert.ToDouble(txtSoluong.Text); //
+            //sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanpham.SelectedValue + "'";
+            //DAO.RunSql(sql);
             // Cập nhật lại tổng tiền cho hóa đơn bán
             //tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonBan WHERE MaHDB = N'" + txtMahoadon.Text + "'"));
             Tongmoi = Convert.ToDouble(txtThanhtien.Text);

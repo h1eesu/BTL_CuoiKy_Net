@@ -727,7 +727,8 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             }
 
             string sql;
-            double sl, SLcon, Tongmoi;
+            double sl, Tongmoi;
+            decimal SLcon;
             sql = "SELECT MaHDN FROM tblHoaDonNhap WHERE MaHDN=N'" + txtMahoadonnhap.Text + "'";
             if (!DAO.CheckKey(sql))
             {
@@ -751,13 +752,20 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                     cboManhacungcap.Focus();
                     return;
                 }
-                // hình như lỗi
+                // cập nhập tổng tiền chuẩn 
+                sql = "SELECT SUM(ThanhTien) FROM tblChiTietHDN WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
+                object tongTienObj = DAO.GetFieldValues(sql);
+                Tongmoi = 0;
+                double.TryParse(tongTienObj.ToString(), out Tongmoi);
+                //
                 sql = "UPDATE tblHoaDonNhap SET " +
                  " NgayNhap = '" + DAO.ConvertDateTime(txtNgaynhap.Value.ToString()) + "', " +
                  " MaNV = N'" + cboManhanviennhap.SelectedValue + "', " +
                  " MaNCC = N'" + cboManhacungcap.SelectedValue + "', " +
-                 " TongTien = " + txtTongtiennhap.Text +
+                 " TongTien = " + Tongmoi +
                  " WHERE MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'"; DAO.RunSql(sql);
+
+             
             }
             // Lưu thông tin của các mặt hàng
             if (cboMasanphamnhap.Text.Trim().Length == 0)
@@ -842,13 +850,33 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             DAO.RunSql(sql);
             LoadDataGridView();
 
-            // Cập nhật lại số lượng của mặt hàng vào bảng tblHang
-            SLcon = sl + Convert.ToDouble(txtSoluongnhap.Text);
+            
+
+            // Lấy số lượng từ chi tiết hóa đơn
+            string soluongCuStr = DAO.GetFieldValues(
+                "SELECT sum(SoLuong) FROM tblChiTietHDN WHERE MaSP = N'" + masp + "'");
+            
+            SLcon = 0;
+            decimal.TryParse(soluongCuStr, out SLcon);
+
+         
+            // Cập nhật lại số lượng trong bảng sản phẩm
             sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
+            DAO.RunSql(sql);
+            //SLcon = sl + (Convert.ToDouble(txtSoluongnhap.Text); 
+            //sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
             DAO.RunSql(sql);
             // Cập nhật lại tổng tiền cho hóa đơn nhập
             //tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonNhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'"));
-            Tongmoi = Convert.ToDouble(txtThanhtiennhap.Text);
+            //Tongmoi = Convert.ToDouble(txtThanhtiennhap.Text);
+            //sql = "UPDATE tblHoaDonNhap SET TongTien =" + Tongmoi + " WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
+            //DAO.RunSql(sql);
+            //
+            sql = "SELECT SUM(ThanhTien) FROM tblChiTietHDN WHERE MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'";
+            object tongTienObj1 = DAO.GetFieldValues(sql);
+            Tongmoi = 0;
+            double.TryParse(tongTienObj1.ToString(), out Tongmoi);
+
             sql = "UPDATE tblHoaDonNhap SET TongTien =" + Tongmoi + " WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
             DAO.RunSql(sql);
             txtTongtiennhap.Text = Tongmoi.ToString();
