@@ -191,6 +191,9 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void btnThemhoadonnhap_Click(object sender, EventArgs e)
         {
+            cboManhacungcap.Enabled = true;
+            cboManhanviennhap.Enabled = true;
+            cboMasanphamnhap.Enabled = true;
             ResetValues();
             btnHuyhoadonnhap.Enabled = false;
             btnLuuhoadonnhap.Enabled = true;
@@ -705,6 +708,11 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void btnBoquanhap_Click(object sender, EventArgs e)
         {
+            cboManhacungcap.Enabled = true;
+            cboManhanviennhap.Enabled = true;
+            cboMasanphamnhap.Enabled = true;
+            btnLuuhoadonnhap.Enabled = true;
+            btnSuahoadonnhap.Enabled = true;
             btnThemhoadonnhap.Enabled = true;
             ResetValues();
         }

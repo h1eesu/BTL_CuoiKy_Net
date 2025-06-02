@@ -601,8 +601,12 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
 
         private void button1_Click_1(object sender, EventArgs e)
         {
+            cboMakhachhang.Enabled = true;
+            cboMasanpham.Enabled = true;
+            cboManhanvien.Enabled = true;
             btnThemhoadon.Enabled = true;
             ResetValues();
+            
         }
 
         private void btnSuahoadon_Click(object sender, EventArgs e)
