@@ -752,8 +752,16 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
             //DAO.RunSql(sql);
             // Cập nhật lại tổng tiền cho hóa đơn bán
             //tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonBan WHERE MaHDB = N'" + txtMahoadon.Text + "'"));
-            Tongmoi = Convert.ToDouble(txtThanhtien.Text);
-            sql = "UPDATE tblHoaDonBan SET TongTien =" + Tongmoi + " WHERE MaHDB = N'" + txtMahoadon.Text + "'";
+            ///Tongmoi = Convert.ToDouble(txtThanhtien.Text);
+            ///sql = "UPDATE tblHoaDonBan SET TongTien =" + Tongmoi + " WHERE MaHDB = N'" + txtMahoadon.Text + "'";
+            // Lấy tổng tiền của hóa đơn bằng tổng các ThanhTien trong chi tiết hóa đơn bán
+            string tongTienStr = DAO.GetFieldValues("SELECT SUM(ThanhTien) FROM tblChiTietHDB WHERE MaHDB = N'" + txtMahoadon.Text.Trim() + "'");
+
+            Tongmoi = 0;
+            double.TryParse(tongTienStr, out Tongmoi);
+
+            // Cập nhật lại tổng tiền cho hóa đơn bán
+            sql = "UPDATE tblHoaDonBan SET TongTien = " + Tongmoi + " WHERE MaHDB = N'" + txtMahoadon.Text.Trim() + "'";
             DAO.RunSql(sql);
             txtTongtien.Text = Tongmoi.ToString();
             lblBangchu.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(Double.Parse(Tongmoi.ToString()));
