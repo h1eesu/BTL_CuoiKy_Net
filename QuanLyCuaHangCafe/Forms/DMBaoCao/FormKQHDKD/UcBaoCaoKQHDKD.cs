@@ -31,14 +31,10 @@ namespace Form_HDB_HDN
                 MessageBox.Show("Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc.");
                 return;
             }
-
-
-            decimal doanhthu = TinhTongDoanhthu(Ngaybdau, Ngaykthuc);
+            decimal doanhthuthuan = TinhTongDoanhthu(Ngaybdau, Ngaykthuc);
             decimal khuyenmai = TinhTongKhuyenMai(Ngaybdau, Ngaykthuc);
             decimal chiphi = TinhTongGiaVon(Ngaybdau, Ngaykthuc);
-
-            // tính toán một số khoản
-            decimal doanhthuthuan = doanhthu - khuyenmai;
+            decimal doanhthu = doanhthuthuan + khuyenmai;
             decimal loinhuantruocthue = doanhthuthuan - chiphi;
             decimal chiphithue = loinhuantruocthue * 0.2m;
             decimal loinhuansauthue = loinhuantruocthue - chiphithue;
@@ -71,15 +67,14 @@ namespace Form_HDB_HDN
                 if (result != DBNull.Value)
                     tong = Convert.ToDecimal(result);
             }
-
             return tong;
         }
 
         public static decimal TinhTongKhuyenMai(DateTime Ngaybdau, DateTime Ngaykthuc)
         {
             decimal tong = 0;
-            string query = @"SELECT SUM(a.KhuyenMai) FROM tblChiTietHDB as a 
-             JOIN tblHoaDonBan as b ON a.MaHDB = b.MaHDB
+            string query = @"SELECT SUM(a.KhuyenMai*a.ThanhTien*0.01) FROM tblChiTietHDB a 
+             JOIN tblHoaDonBan b ON a.MaHDB = b.MaHDB
              WHERE b.NgayBan >= @Ngaybdau AND b.NgayBan <= @Ngaykthuc";
 
             using (SqlConnection con = new SqlConnection(DAO.connectionString))
@@ -166,7 +161,6 @@ namespace Form_HDB_HDN
             exRange = exSheet.Cells[5, 1];
             exRange.Value = "Chỉ tiêu";
             exRange.Font.Bold = true;
-
             exRange = exSheet.Cells[5, 2];
             exRange.Value = "Số tiền";
             exRange.Font.Bold = true;
@@ -174,22 +168,16 @@ namespace Form_HDB_HDN
             // Ghi dữ liệu từ các textbox
             exSheet.Cells[6, 1].Value = "Doanh thu bán hàng:";
             exSheet.Cells[6, 2].Value = txtDTBH.Text;
-
             exSheet.Cells[7, 1].Value = "Chiết khấu / Khuyến mãi:";
             exSheet.Cells[7, 2].Value = txtCKGTDT.Text;
-
             exSheet.Cells[8, 1].Value = "Doanh thu thuần:";
             exSheet.Cells[8, 2].Value = txtDTTVBH.Text;
-
             exSheet.Cells[9, 1].Value = "Giá vốn hàng bán:";
             exSheet.Cells[9, 2].Value = txtGVHB.Text;
-
             exSheet.Cells[10, 1].Value = "Lợi nhuận trước thuế:";
             exSheet.Cells[10, 2].Value = txtLNTT.Text;
-
             exSheet.Cells[11, 1].Value = "Chi phí thuế TNDN (20%):";
             exSheet.Cells[11, 2].Value = txtCPTTNDN.Text;
-
             exSheet.Cells[12, 1].Value = "Lợi nhuận sau thuế:";
             exSheet.Cells[12, 2].Value = txtLNST.Text;
 
