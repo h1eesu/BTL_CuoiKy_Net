@@ -97,7 +97,7 @@ namespace Form_HDB_HDN
         public static decimal TinhTongGiaVon(DateTime Ngaybdau, DateTime Ngaykthuc)
         {
             decimal tong = 0;
-            string query = @"SELECT SUM(a.TongTien)-SUM(b.KhuyenMai) FROM tblHoaDonNhap as a 
+            string query = @"SELECT SUM(a.TongTien) FROM tblHoaDonNhap as a 
              JOIN tblChiTietHDN as b ON a.MaHDN = b.MaHDN
              WHERE a.NgayNhap >= @Ngaybdau AND a.NgayNhap <= @Ngaykthuc";
 

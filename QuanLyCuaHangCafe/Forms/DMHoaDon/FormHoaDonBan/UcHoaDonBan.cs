@@ -607,6 +607,7 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
             cboMasanpham.Enabled = true;
             cboManhanvien.Enabled = true;
             btnThemhoadon.Enabled = true;
+            btnLuuhoadon.Enabled = true;
             ResetValues();
             
         }

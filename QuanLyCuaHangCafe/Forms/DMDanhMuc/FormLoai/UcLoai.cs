@@ -116,9 +116,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormLoai
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             ResetValues();
-            btnXoa.Enabled = true;
+            btnXoa.Enabled = false;
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
+            btnSua.Enabled = false;
             btnBoqua.Enabled = false;
             btnLuu.Enabled = false;
             txtMaloai.Enabled = true;

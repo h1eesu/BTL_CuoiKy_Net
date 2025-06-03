@@ -157,9 +157,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
-            string sql, sdt;
-            sdt = new string(mskDienthoai.Text.Where(char.IsDigit).ToArray());
-
+            string sql;
             if (dtgKhachHang.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -188,24 +186,19 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 mskDienthoai.Focus();
                 return;
             }
-            int length = sdt.Length;
-            if (length < 10)
-            {
-                MessageBox.Show("Số điện thoại phải có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                mskDienthoai.Focus();
-                return;
-            }
             string SDT = new string(mskDienthoai.Text.Where(char.IsDigit).ToArray());
             sql = "UPDATE tblKhachhang SET  TenKH=N'" + txtTenKH.Text.Trim().ToString()
                   + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "',SDT='" 
                   + SDT + "' WHERE MaKH=N'" + txtMaKH.Text + "'";
-            int length = SDT.Length;
-            if (length < 10)
+            if (SDT.Length < 10)
             {
                 MessageBox.Show("Số điện thoại phải có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 mskDienthoai.Focus();
                 return;
             }
+=======
+            
+>>>>>>> 7c0902adefe4fabc0b429e30487f56390719ee36
             DAO.RunSql(sql);
             
             LoadDataGridView();
