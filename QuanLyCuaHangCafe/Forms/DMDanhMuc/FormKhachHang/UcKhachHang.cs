@@ -199,6 +199,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             sql = "UPDATE tblKhachhang SET  TenKH=N'" + txtTenKH.Text.Trim().ToString()
                   + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "',SDT='" 
                   + SDT + "' WHERE MaKH=N'" + txtMaKH.Text + "'";
+            int length = SDT.Length;
+            if (length < 10)
+            {
+                MessageBox.Show("Số điện thoại phải có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                mskDienthoai.Focus();
+                return;
+            }
             DAO.RunSql(sql);
             
             LoadDataGridView();

@@ -118,6 +118,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                 return;
             }
             string sdt = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+            if (sdt.Length < 10)
+            {
+                MessageBox.Show("Số điện thoại phải có 10 chữ số", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                maskedSDT.Focus();
+                return;
+            }    
             sql = "Insert into tblNhacungcap(MaNCC,TenNCC,Diachi,SDT) Values (N'" + txtMaNCC.Text.Trim() + "',N'" + txtTenNCC.Text.Trim() + "',N'" + txtDiachi.Text.Trim() + "','" + sdt + "');";
             DAO.RunSql(sql);
             LoadDataToGridView();
@@ -163,6 +169,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
                     return;
                 }
                 sdt = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+                if (sdt.Length < 10)
+                {
+                    MessageBox.Show("Số điện thoại phải có 10 chữ số", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    maskedSDT.Focus();
+                    return;
+                }
                 sql = "Update tblNhacungcap set TenNCC=N'" + txtTenNCC.Text.Trim().ToString() + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "', SDT='" + sdt + "' where MaNCC=N'" + txtMaNCC.Text + "'";
                 DAO.RunSql(sql);
                 LoadDataToGridView();
