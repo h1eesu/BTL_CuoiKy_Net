@@ -868,17 +868,52 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             //}
 
             // khai báo mã sp
+            //string masp = cboMasanphamnhap.SelectedValue.ToString();
+            //decimal soluongMoi = Convert.ToDecimal(txtSoluongnhap.Text);
+            //decimal gianhapMoi = Convert.ToDecimal(txtGianhap.Text);
+            // Gọi hàm lấy số lượng tồn và giá nhập cũ
+            //var (soluongTon, gianhapCu) = LaySoLuongVaGiaNhap(masp);
+
+
+            //decimal tongGiaTri = soluongTon * gianhapCu + soluongMoi * gianhapMoi;
+            //decimal tongSoLuong = soluongTon + soluongMoi;
+            //decimal gianhapTrungBinh = tongGiaTri / tongSoLuong;
+            //decimal giaban = gianhapTrungBinh * 1.1m;
             string masp = cboMasanphamnhap.SelectedValue.ToString();
+            string mahdn = txtMahoadonnhap.Text;
+
             decimal soluongMoi = Convert.ToDecimal(txtSoluongnhap.Text);
             decimal gianhapMoi = Convert.ToDecimal(txtGianhap.Text);
-            // Gọi hàm lấy số lượng tồn và giá nhập cũ
-            var (soluongTon, gianhapCu) = LaySoLuongVaGiaNhap(masp);
 
+            // 1. Lấy số lượng tồn hiện tại và giá nhập trung bình
+            string sqlSLTon = $"SELECT SoLuong FROM tblSanPham WHERE MaSP = N'{masp}'";
+            decimal soluongTon = Convert.ToDecimal(DAO.GetFieldValues(sqlSLTon));
 
-            decimal tongGiaTri = soluongTon * gianhapCu + soluongMoi * gianhapMoi;
-            decimal tongSoLuong = soluongTon + soluongMoi;
-            decimal gianhapTrungBinh = tongGiaTri / tongSoLuong;
+            string sqlGiaNhapCu = $"SELECT GiaNhap FROM tblSanPham WHERE MaSP = N'{masp}'";
+            decimal gianhapTrungBinhCu = Convert.ToDecimal(DAO.GetFieldValues(sqlGiaNhapCu));
+
+            // 2. Tính tổng giá trị tồn hiện tại
+            decimal tongGiaTriCu = soluongTon * gianhapTrungBinhCu;
+
+            // 3. Lấy số lượng và giá nhập cũ của dòng hóa đơn đang sửa
+            string sqlSLNhapCu = $"SELECT SoLuong FROM tblChiTietHDN WHERE MaHDN = N'{mahdn}' AND MaSP = N'{masp}'";
+            decimal soluongNhapCu = Convert.ToDecimal(DAO.GetFieldValues(sqlSLNhapCu));
+
+            string sqlGiaNhapDongCu = $"SELECT DonGia FROM tblChiTietHDN WHERE MaHDN = N'{mahdn}' AND MaSP = N'{masp}'";
+            decimal gianhapDongCu = Convert.ToDecimal(DAO.GetFieldValues(sqlGiaNhapDongCu));
+
+            // 4. Trừ phần giá trị và số lượng cũ ra
+            decimal tongGiaTriSauTru = tongGiaTriCu - soluongNhapCu * gianhapDongCu;
+            decimal tongSoLuongSauTru = soluongTon - soluongNhapCu;
+
+            // 5. Cộng thêm dòng mới
+            decimal tongGiaTriMoi = tongGiaTriSauTru + soluongMoi * gianhapMoi;
+            decimal tongSoLuong = tongSoLuongSauTru + soluongMoi;
+
+            // 6. Tính giá nhập trung bình mới
+            decimal gianhapTrungBinh = tongGiaTriMoi / tongSoLuong;
             decimal giaban = gianhapTrungBinh * 1.1m;
+
 
             sql = "UPDATE tblChiTietHDN SET " +
             " SoLuong = " + txtSoluongnhap.Text + ", " +
