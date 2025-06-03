@@ -458,7 +458,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             {
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 dtgNhanVien.DataSource = null;
-                MessageBox.Show(sql);
+                //MessageBox.Show(sql);
             }
             else
             {
