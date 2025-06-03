@@ -196,9 +196,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 mskDienthoai.Focus();
                 return;
             }
-=======
-            
->>>>>>> 7c0902adefe4fabc0b429e30487f56390719ee36
             DAO.RunSql(sql);
             
             LoadDataGridView();
