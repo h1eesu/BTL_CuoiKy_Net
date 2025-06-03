@@ -87,7 +87,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             {
                 NgayBd = startdate.ToString("yyyy-MM-dd");
                 NgayKt = enddate.ToString("yyyy-MM-dd");
-                WHERE += $" AND NgayNhap >= '{NgayBd}' AND NgayNhap <= '{NgayKt}' ";
+                WHERE += $" AND NgayBan >= '{NgayBd}' AND NgayBan <= '{NgayKt}' ";
             }
             else
             {
@@ -126,7 +126,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                 DateTime endOfMonth = new DateTime(enddate.Year, enddate.Month, DateTime.DaysInMonth(enddate.Year, enddate.Month));
                 string NgayBd = startOfMonth.ToString("yyyy-MM-dd");
                 string NgayKt = endOfMonth.ToString("yyyy-MM-dd");
-                WHERE += $" AND hdn.NgayNhap BETWEEN '{NgayBd}' AND '{NgayKt}' ";
+                WHERE += $" AND hdb.NgayBan BETWEEN '{NgayBd}' AND '{NgayKt}' ";
             }
             return WHERE;
         }
@@ -157,7 +157,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             {
                 string NgayBd = startdate.ToString("yyyy-01-01");
                 string NgayKt = enddate.ToString("yyyy-12-31");
-                WHERE += $" AND hdn.NgayNhap BETWEEN '{NgayBd}' AND '{NgayKt}' ";
+                WHERE += $" AND hdb.NgayBan BETWEEN '{NgayBd}' AND '{NgayKt}' ";
                 return WHERE;
             }
             else
@@ -219,34 +219,43 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             string ngaybd = "";
             string ngaykt = "";
             string sql = "";
+            string where = "";
             switch (cmbThoiGian.SelectedItem.ToString())
             {
                 case "Hôm nay":
                     ngaybd = DateTime.Now.Date.ToString("dd/MM/yyyy");
                     ngaykt = DateTime.Now.Date.ToString("dd/MM/yyyy");
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNgay(tenSP, ngaybd, ngaykt), "ngay");
+                    where = QuenryTheoNgay(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "ngay");
                     LoadDataToGridView(sql);
                     break;
                 case "Ngày":
                     ngaybd = ((UcNgay)panel1.Controls["panelThoiGian"].Controls["ucNgay"]).maskedNgaybd.Text.Trim();
                     ngaykt = ((UcNgay)panel1.Controls["panelThoiGian"].Controls["ucNgay"]).maskedNgaykt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNgay(tenSP, ngaybd, ngaykt), "ngay");
+                    where = QuenryTheoNgay(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "ngay");
                     LoadDataToGridView(sql);
                     break;
                 case "Tháng":
                     ngaybd = ((UcThang)panel1.Controls["panelThoiGian"].Controls["ucThang"]).maskedThangbd.Text.Trim();
                     ngaykt = ((UcThang)panel1.Controls["panelThoiGian"].Controls["ucThang"]).maskedThangkt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoThang(tenSP, ngaybd, ngaykt), "thang");
+                    where = QuenryTheoThang(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "thang");
                     LoadDataToGridView(sql);
                     break;
                 case "Năm":
                     ngaybd = ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNambd.Text.Trim();
                     ngaykt = ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNamkt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNam(tenSP, ngaybd, ngaykt), "nam");
+                    where = QuenryTheoNam(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "nam");
                     LoadDataToGridView(sql);
                     break;
             }
@@ -306,6 +315,10 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void LoadChartSoLuong()
         {
+            if (dtgBanHang.Rows.Count == 0)
+            {
+                return;
+            }
             {
                 chartSoLuong.Series.Clear();
                 chartSoLuong.ChartAreas.Clear();

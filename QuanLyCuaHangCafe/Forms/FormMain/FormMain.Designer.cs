@@ -66,7 +66,6 @@
             this.lblTime.Size = new System.Drawing.Size(50, 22);
             this.lblTime.TabIndex = 5;
             this.lblTime.Text = "Time";
-            this.lblTime.Click += new System.EventHandler(this.lblTime_Click);
             // 
             // btnThoat
             // 

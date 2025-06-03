@@ -16,8 +16,8 @@ namespace QuanLyCuaHangCafe
         }
         private void btnThoat_Click(object sender, EventArgs e)
         {
-            DialogResult = MessageBox.Show("Bạn có muốn thoát không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (DialogResult == DialogResult.Yes)
+            var result =  MessageBox.Show("Bạn có muốn thoát không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
             {
                 DAO.Disconnect();
                 Application.Exit();
@@ -60,12 +60,6 @@ namespace QuanLyCuaHangCafe
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
         }
-
-        private void lblTime_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void FormMain_Load(object sender, EventArgs e)
         {
             //DAO.Connect();
