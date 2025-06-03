@@ -157,7 +157,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
-            string sql;
+            string sql, sdt;
+            sdt = new string(mskDienthoai.Text.Where(char.IsDigit).ToArray());
+
             if (dtgKhachHang.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -183,6 +185,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             if (mskDienthoai.Text == "(   )    -")
             {
                 MessageBox.Show("Bạn phải nhập số điện thoại! ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                mskDienthoai.Focus();
+                return;
+            }
+            int length = sdt.Length;
+            if (length < 10)
+            {
+                MessageBox.Show("Số điện thoại phải có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 mskDienthoai.Focus();
                 return;
             }
