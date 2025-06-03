@@ -265,6 +265,12 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 txtKhuyenmainhap.Focus();
                 return;
             }
+            if (txtGianhap.Text.Trim().Length == 0 || Convert.ToDecimal(txtGianhap.Text) == 0)
+            {
+                MessageBox.Show("Bạn phải nhập giá", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtKhuyenmainhap.Focus();
+                return;
+            }
             sql = "SELECT MaSP FROM tblChiTietHDN WHERE MaSP=N'" + cboMasanphamnhap.SelectedValue + "' AND MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'";
             if (DAO.CheckKey(sql))
             {
