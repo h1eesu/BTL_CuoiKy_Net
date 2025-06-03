@@ -1,15 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using sys = System.Data;
+using chart = System.Windows.Forms.DataVisualization.Charting;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using Microsoft.Office.Interop.Excel;
 using QuanLyCuaHangCafe.Forms.UcUtils;
 using Excel = Microsoft.Office.Interop.Excel;
+using System.Data;
 
 namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
 {
@@ -46,7 +45,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         }
         private void LoadDataToGridView(string sql)
         {
-            DataTable dt = DAO.LoadDataToTable(sql);
+            sys.DataTable dt = DAO.LoadDataToTable(sql);
             dtgNhapHang.DataSource = dt;
             dtgNhapHang.RowHeadersWidth = 20;
             dtgNhapHang.Columns[0].HeaderText = "Thời gian";
@@ -73,65 +72,82 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 chartChiPhi.Series.Clear();
                 chartChiPhi.ChartAreas.Clear();
                 chartChiPhi.Titles.Clear();
-                ChartArea chartArea = new ChartArea();
+
+                chart.ChartArea chartArea = new chart.ChartArea();
                 chartChiPhi.ChartAreas.Add(chartArea);
-                Series s = new Series
-                {
-                    Name = "Tổng CP",
-                    ChartType = SeriesChartType.Bar,
-                    IsValueShownAsLabel = true,
-                    XValueMember = "Ngay",
-                    YValueMembers = "TongChiPhi"
-                };
-                DataTable dataTable = dtgNhapHang.DataSource as DataTable;
+
+                sys.DataTable dataTable = dtgNhapHang.DataSource as sys.DataTable;
                 if (dataTable != null)
                 {
                     DataView dv = new DataView(dataTable);
                     dv.Sort = "TongChiPhi DESC";
-                    DataTable sortedTable = dv.ToTable();
-                    DataTable top7 = sortedTable.Clone();
+                    sys.DataTable sortedTable = dv.ToTable();
+
+                    sys.DataTable top7 = sortedTable.Clone();
                     for (int i = 0; i < Math.Min(7, sortedTable.Rows.Count); i++)
                     {
                         top7.ImportRow(sortedTable.Rows[i]);
                     }
-                    chartChiPhi.DataSource = top7;
+                    chart.Series s = new chart.Series
+                    {
+                        Name = "Tổng CP",
+                        ChartType = SeriesChartType.Bar,
+                        IsValueShownAsLabel = true,
+                    };
+                    foreach (DataRow row in top7.Rows)
+                    {
+                        string ngay = row["Ngay"].ToString();
+                        decimal doanhThu = Convert.ToDecimal(row["TongChiPhi"]);
+                        s.Points.AddXY(ngay, doanhThu);
+                    }
                     chartChiPhi.Series.Add(s);
                     chartChiPhi.Titles.Add("Biểu đồ top chi phí");
-                    chartChiPhi.DataBind();
                 }
             }
         }
         private void LoadChartSoLuong()
-        { 
+        {
+            if (dtgNhapHang.Rows.Count == 0)
+            {
+                return;
+            }
+            else
+            {
                 chartSoLuong.Series.Clear();
                 chartSoLuong.ChartAreas.Clear();
                 chartSoLuong.Titles.Clear();
-                chartSoLuong.ChartAreas.Clear();
-                chartSoLuong.ChartAreas.Add(new ChartArea());
-                Series s = new Series
+
+                chart.ChartArea chartArea = new chart.ChartArea();
+                chartSoLuong.ChartAreas.Add(chartArea);
+
+                sys.DataTable dataTable = dtgNhapHang.DataSource as sys.DataTable;
+                if (dataTable != null)
                 {
-                    Name = "Tổng SL",
-                    ChartType = SeriesChartType.Bar,
-                    IsValueShownAsLabel = true,
-                    XValueMember = "Ngay",
-                    YValueMembers = "TongSoLuong"
-                };
-                DataTable dt = dtgNhapHang.DataSource as DataTable;
-                if (dt != null)
-                {
-                    DataView dv = new DataView(dt);
+                    sys.DataView dv = new sys.DataView(dataTable);
                     dv.Sort = "TongSoLuong DESC";
-                    DataTable sortedTable = dv.ToTable();
-                    DataTable top7 = sortedTable.Clone();
+                    sys.DataTable sortedTable = dv.ToTable();
+
+                    sys.DataTable top7 = sortedTable.Clone();
                     for (int i = 0; i < Math.Min(7, sortedTable.Rows.Count); i++)
                     {
                         top7.ImportRow(sortedTable.Rows[i]);
                     }
-                    chartSoLuong.DataSource = top7;
+                    chart.Series s = new chart.Series
+                    {
+                        Name = "Tổng SL",
+                        ChartType = chart.SeriesChartType.Bar,
+                        IsValueShownAsLabel = true,
+                    };
+                    foreach (sys.DataRow row in top7.Rows)
+                    {
+                        string ngay = row["Ngay"].ToString();
+                        int soluong = Convert.ToInt32(row["TongSoLuong"]);
+                        s.Points.AddXY(ngay, soluong);
+                    }
                     chartSoLuong.Series.Add(s);
                     chartSoLuong.Titles.Add("Biểu đồ top số lượng");
-                    chartSoLuong.DataBind();
                 }
+            }
         }
         private void cmbThoiGian_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -162,11 +178,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         private string QuenryTheoNgay(string TenSP, string NgayBd, string NgayKt)
         {
             string WHERE = "";
-            if (TenSP == "Tất cả")
-            {
-                WHERE += "";
-            }
-            else if (TenSP != "Tất cả")
+            if (TenSP != "Tất cả")
             {
                 WHERE += $" AND sp.TenSP = N'{TenSP}' ";
             }
@@ -199,11 +211,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         private string QuenryTheoThang(string TenSP, string ThangBd, string ThangKt)
         {
             string WHERE = "";
-            if (TenSP == "Tất cả")
-            {
-                WHERE += "";
-            }
-            else if (!string.IsNullOrWhiteSpace(TenSP) && TenSP != "Tất cả")
+            if (TenSP != "Tất cả")
             {
                 WHERE += $" AND sp.TenSP = N'{TenSP}' ";
             }
@@ -233,11 +241,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
         private string QuenryTheoNam(string TenSP, string NamBd, string NamKt)
         {
             string WHERE = "";
-            if (TenSP == "Tất cả")
-            {
-                WHERE += "";
-            }
-            else if (!string.IsNullOrWhiteSpace(TenSP) && TenSP != "Tất cả")
+            if (TenSP != "Tất cả")
             {
                 WHERE += $" AND sp.TenSP = N'{TenSP}' ";
             }
@@ -360,7 +364,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                     LoadDataToGridView(sql);
                     break;
             }
-            DataTable dt = dtgNhapHang.DataSource as DataTable;
+            sys.DataTable dt = dtgNhapHang.DataSource as sys.DataTable;
             int tongSoLuong = 0;
             decimal tongDoanhThu = 0;
             foreach (DataRow row in dt.Rows)
