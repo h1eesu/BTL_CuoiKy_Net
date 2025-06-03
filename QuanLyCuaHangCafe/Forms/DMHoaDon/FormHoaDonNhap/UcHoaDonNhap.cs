@@ -524,6 +524,8 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             txtMahoadonnhap.Text = cboMahoadonnhap.Text;
             LoadInfoHoaDonNhap();
             LoadDataGridView();
+            cboManhanviennhap.Enabled = false;
+            cboManhacungcap.Enabled = false;
             btnHuyhoadonnhap.Enabled = true;
             btnLuuhoadonnhap.Enabled = true;
             btnInhoadonnhap.Enabled = true;
@@ -932,16 +934,25 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
             
 
-            // Lấy số lượng từ chi tiết hóa đơn
+            // Lấy số lượng từ chi tiết hóa đơn nhập 
             string soluongCuStr = DAO.GetFieldValues(
                 "SELECT sum(SoLuong) FROM tblChiTietHDN WHERE MaSP = N'" + masp + "'");
             
             SLcon = 0;
             decimal.TryParse(soluongCuStr, out SLcon);
 
-         
+            // Lấy số lượng từ chi tiết hóa đơn bán 
+            string soluongCuStrban = DAO.GetFieldValues(
+                "SELECT sum(SoLuong) FROM tblChiTietHDB WHERE MaSP = N'" + masp + "'");
+
+            decimal SLconban = 0;
+            decimal.TryParse(soluongCuStrban, out SLconban);
+
+            // tính tổng số lượng sản phẩm còn lại 
+            decimal SLmoi = SLcon - SLconban;
+
             // Cập nhật lại số lượng trong bảng sản phẩm
-            sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
+            sql = "UPDATE tblSanpham SET SoLuong =" + SLmoi + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
             DAO.RunSql(sql);
             //SLcon = sl + (Convert.ToDouble(txtSoluongnhap.Text); 
             //sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";

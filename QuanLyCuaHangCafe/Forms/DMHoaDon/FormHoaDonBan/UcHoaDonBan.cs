@@ -35,6 +35,8 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
             txtMahoadon.Text = cboMahoadon.Text;
             LoadInfoHoaDon();
             LoadDataGridView();
+            cboManhanvien.Enabled = false;
+            cboMakhachhang.Enabled = false;
             btnHuyhoadon.Enabled = true;
             btnLuuhoadon.Enabled = true;
             btnInhoadon.Enabled = true;
