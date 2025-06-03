@@ -1,10 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using QuanLyCuaHangCafe.Forms.DMBaoCao;
 using QuanLyCuaHangCafe.Forms.DMDanhMuc;
@@ -19,10 +13,6 @@ namespace QuanLyCuaHangCafe
         {
             InitializeComponent();
             PanelContent = panelContent;
-        }
-        private void FormMain_Load(object sender, EventArgs e)
-        { 
-            //DAO.Connect();
         }
         private void btnThoat_Click(object sender, EventArgs e)
         {
@@ -59,7 +49,6 @@ namespace QuanLyCuaHangCafe
             Panel panel = panelMenuStrip;
             DAO.LoadPanel(uc, panel);
         }
-
         private void btnHoaDon_Click(object sender, EventArgs e)
         {
             Panel panelcontent = panelContent;
@@ -75,6 +64,11 @@ namespace QuanLyCuaHangCafe
         private void lblTime_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void FormMain_Load(object sender, EventArgs e)
+        {
+            //DAO.Connect();
         }
     }
 }

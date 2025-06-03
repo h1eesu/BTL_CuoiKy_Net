@@ -93,6 +93,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 mskDienthoai.Focus();
                 return;
             }
+            int length = soDienThoai.Length;
+            if (length < 10)
+            {
+                MessageBox.Show("Số điện thoại phải có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                mskDienthoai.Focus();
+                return;
+            }
             //Kiểm tra đã tồn tại mã khách chưa
             string sqlCheck = "select * from tblKhachhang where MaKH=N'" + makh + "'";
             if (!DAO.CheckKey(sqlCheck))
@@ -119,6 +126,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string checksql = "SELECT MaKH FROM tblHoaDonBan WHERE MaKH=N'" + txtMaKH.Text + "'";
+            if (DAO.CheckKey(checksql))
+            {
+                MessageBox.Show("Không thể xóa khách hàng này vì đã có hóa đơn liên quan!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (dtgKhachHang.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -140,6 +153,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             btnXoa.Enabled = false;
             btnLuu.Enabled=false;
             btnSua.Enabled = false;
+            btnThem.Enabled = true;
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
@@ -188,12 +202,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
         }
         private void dtgKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (btnThem.Enabled == false)
-            {
-                MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtMaKH.Focus();
-                return;
-            }
             if (dtgKhachHang.Rows.Count == 0)
             {
                 MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -203,8 +211,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             txtTenKH.Text = dtgKhachHang.CurrentRow.Cells["TenKH"].Value.ToString();
             txtDiachi.Text = dtgKhachHang.CurrentRow.Cells["DiaChi"].Value.ToString();
             mskDienthoai.Text = dtgKhachHang.CurrentRow.Cells["SDT"].Value.ToString();
+            txtMaKH.Enabled = false;
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
+            btnThem.Enabled = false;
+            btnLuu.Enabled = false;
+            btnTimKiem.Enabled = true;
+            btnBoqua.Enabled = true;
         }
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
@@ -252,9 +265,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             {
                 dtgKhachHang.DataSource = tblKhachHang;
             }
-            btnThem.Enabled = false;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
+            btnThem.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
             btnBoqua.Enabled = true;
             btnLuu.Enabled = false;
         }
@@ -267,6 +280,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             btnLuu.Enabled = false;
             btnThem.Enabled = true;
             btnTimKiem.Enabled = true;
+            txtMaKH.Enabled = true;
         }
     }
 }

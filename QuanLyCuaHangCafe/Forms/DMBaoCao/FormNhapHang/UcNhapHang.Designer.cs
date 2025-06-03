@@ -48,7 +48,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.btnIn = new System.Windows.Forms.Button();
             this.dtgNhapHang = new System.Windows.Forms.DataGridView();
-            this.lblChu = new System.Windows.Forms.Label();
             this.lblTongDT = new System.Windows.Forms.Label();
             this.lblTongSoLuong = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.chartSoLuong)).BeginInit();
@@ -236,33 +235,23 @@
             this.dtgNhapHang.Size = new System.Drawing.Size(582, 446);
             this.dtgNhapHang.TabIndex = 23;
             // 
-            // lblChu
-            // 
-            this.lblChu.AutoSize = true;
-            this.lblChu.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChu.Location = new System.Drawing.Point(614, 635);
-            this.lblChu.Name = "lblChu";
-            this.lblChu.Size = new System.Drawing.Size(69, 16);
-            this.lblChu.TabIndex = 31;
-            this.lblChu.Text = "Bằng chữ: ";
-            // 
             // lblTongDT
             // 
             this.lblTongDT.AutoSize = true;
-            this.lblTongDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongDT.Location = new System.Drawing.Point(614, 603);
+            this.lblTongDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongDT.Location = new System.Drawing.Point(629, 618);
             this.lblTongDT.Name = "lblTongDT";
-            this.lblTongDT.Size = new System.Drawing.Size(106, 16);
+            this.lblTongDT.Size = new System.Drawing.Size(110, 20);
             this.lblTongDT.TabIndex = 30;
-            this.lblTongDT.Text = "Tổng doanh thu: ";
+            this.lblTongDT.Text = "Tổng chi phí: ";
             // 
             // lblTongSoLuong
             // 
             this.lblTongSoLuong.AutoSize = true;
-            this.lblTongSoLuong.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongSoLuong.Location = new System.Drawing.Point(614, 571);
+            this.lblTongSoLuong.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongSoLuong.Location = new System.Drawing.Point(629, 586);
             this.lblTongSoLuong.Name = "lblTongSoLuong";
-            this.lblTongSoLuong.Size = new System.Drawing.Size(99, 16);
+            this.lblTongSoLuong.Size = new System.Drawing.Size(124, 20);
             this.lblTongSoLuong.TabIndex = 29;
             this.lblTongSoLuong.Text = "Tổng số lượng: ";
             // 
@@ -270,7 +259,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.lblChu);
             this.Controls.Add(this.lblTongDT);
             this.Controls.Add(this.lblTongSoLuong);
             this.Controls.Add(this.chartSoLuong);
@@ -308,7 +296,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnIn;
         private System.Windows.Forms.DataGridView dtgNhapHang;
-        private System.Windows.Forms.Label lblChu;
         private System.Windows.Forms.Label lblTongDT;
         private System.Windows.Forms.Label lblTongSoLuong;
     }

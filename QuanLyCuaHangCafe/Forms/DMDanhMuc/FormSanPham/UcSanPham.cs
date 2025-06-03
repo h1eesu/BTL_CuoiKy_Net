@@ -60,12 +60,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
         }
         private void dtgSanPham_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (btnThem.Enabled == false)
-            {
-                MessageBox.Show("Bạn đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtMasanpham.Focus();
-                return;
-            }
             if (tblSanpham.Rows.Count == 0)
             {
                 MessageBox.Show("Không có dữ liệu", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -109,10 +103,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
             btnBoqua.Enabled = true;
+            btnThem.Enabled = false;
+            txtMasanpham.Enabled = false;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
-
             btnLuu.Enabled = true;
             btnBoqua.Enabled = true;
             btnThem.Enabled = false;
@@ -301,6 +296,18 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string check1 = "SELECT MaSP FROM tblChiTietHDB WHERE MaSP = N'" + txtMasanpham.Text + "'";
+            if (DAO.CheckKey(check1))
+            {
+                MessageBox.Show("Không thể xoá sản phẩm này vì đã có trong chi tiết hoá đơn", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            string check2 = "SELECT MaSP FROM tblChiTietHDN WHERE MaSP = N'" + txtMasanpham.Text + "'";
+            if (DAO.CheckKey(check2))
+            {
+                MessageBox.Show("Không thể xoá sản phẩm này vì đã có trong chi tiết hoá đơn", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             if (dtgSanPham.Rows.Count == 0)
             {
                 MessageBox.Show("Không có dữ liệu", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -378,11 +385,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormSanPham
                 picAnh.Image = Image.FromFile(a.FileName);
                 txtAnh.Text = a.FileName;
             }
-        }
-
-        private void dtgSanPham_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
     }
 

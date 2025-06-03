@@ -79,12 +79,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
             txtMaNV.Text = dtgNhanVien.CurrentRow.Cells["MaNV"].Value.ToString();
             txtTenNV.Text = dtgNhanVien.CurrentRow.Cells["TenNV"].Value.ToString();
-            //if (dtgNhanVien.CurrentRow.Cells["GioiTinh"].Value.ToString() == "Nam")
-            //    chkNam.Checked = true;
-            //else
-            //    chkNam.Checked = false;
-
-            //
             if (dtgNhanVien.CurrentRow.Cells["GioiTinh"].Value.ToString() == "Nam")
             {
                 rdNam.Checked = true;
@@ -93,7 +87,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             {
                 rdNu.Checked = true;
             }
-            //
 
             txtDiachi.Text = dtgNhanVien.CurrentRow.Cells["DiaChi"].Value.ToString();
             cmbQue.SelectedValue = dtgNhanVien.CurrentRow.Cells["MaQue"].Value.ToString();
@@ -103,6 +96,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
             btnLuu.Enabled = false;
+            txtMaNV.Enabled = false;
+            btnThem.Enabled = false;
+            btnBoqua.Enabled = true;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -130,6 +126,18 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string checksql = "SELECT MaNV FROM tblHoaDonBan WHERE MaNV=N'" + txtMaNV.Text + "'";
+            if (DAO.CheckKey(checksql))
+            {
+                MessageBox.Show("Không thể xóa nhân viên này vì đã có hóa đơn liên quan!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string checkSql = "SELECT MaNV FROM tblHoaDonNhap WHERE MaNV=N'" + txtMaNV.Text + "'";
+            if (DAO.CheckKey(checkSql))
+            {
+                MessageBox.Show("Không thể xóa nhân viên này vì đã có hóa đơn liên quan!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (dtgNhanVien.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -149,11 +157,14 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 btnSua.Enabled = false;
                 btnXoa.Enabled = false;
                 btnLuu.Enabled = false; 
+                btnThem.Enabled = true;
+                txtMaNV.Enabled = true;
             }
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
             string sql, gt, sdt;
+            sdt = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
             if (dtgNhanVien.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -189,10 +200,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 mskNgaysinh.Focus();
                 return;
             }
-            //if (chkNam.Checked == true)
-            //    gt = "Nam";
-            //else
-            //    gt = "Nữ";
+            int lengthStrSDT = sdt.Length;
+            if (lengthStrSDT < 10)
+            {
+                MessageBox.Show("Bạn phải nhập SDT có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                mskSDT.Focus();
+                return;
+            }
             if (rdNam.Checked)
             {
                 gt = "Nam";
@@ -216,7 +230,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 return;
             }
             string Ngaysinh = ngaysinh.ToString("yyyy-MM-dd");
-            sdt = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
             sql = "UPDATE tblNhanvien SET  TenNV=N'" + txtTenNV.Text.Trim().ToString() +
                     "',DiaChi=N'" + txtDiachi.Text.Trim().ToString() +
                     "',MaQue=N'" + cmbQue.SelectedValue.ToString() +
@@ -230,10 +243,14 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
             btnLuu.Enabled = false;
+            btnThem.Enabled = true;
+            txtMaNV.Enabled = true;
+            btnTimKiem.Enabled = true;
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            string sql, gt;
+            string sql, gt,SDT;
+            SDT = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
             if (txtMaNV.Text.Trim().Length == 0)
             {
                 MessageBox.Show("Bạn phải nhập mã nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -263,6 +280,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
                 mskSDT.Focus();
                 return;
             }
+            int lengthStrSDT = SDT.Length;
+            if ( lengthStrSDT < 10 )
+            {
+                MessageBox.Show("Bạn phải nhập SDT có 10 chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }    
             if (mskNgaysinh.Text == "  /  /")
             {
                 MessageBox.Show("Bạn phải nhập ngày sinh", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -292,9 +315,8 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             else
             {
                 MessageBox.Show("Vui lòng chọn giới tính");
-                return; // Dừng tại đây nếu chưa chọn => tránh việc dùng gt chưa gán
+                return;
             }
-
 
             sql = "SELECT MaNV FROM tblNhanvien WHERE MaNV=N'" + txtMaNV.Text.Trim() + "'";
             if (DAO.CheckKey(sql))
@@ -306,7 +328,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
             string maQue = cmbQue.SelectedValue.ToString();
             string Ngaysinh = ngaysinh.ToString("yyyy-MM-dd");
-            string SDT = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
             sql = "INSERT INTO tblNhanvien(MaNV,TenNV,GioiTinh, DiaChi, MaQue, SDT, NgaySinh) VALUES(N'" +
                   txtMaNV.Text.Trim() + "', N'" + txtTenNV.Text.Trim() + "', N'" + gt + "', N'" +
                   txtDiachi.Text.Trim() + "', N'" + maQue + "', N'" + SDT + "', '" +

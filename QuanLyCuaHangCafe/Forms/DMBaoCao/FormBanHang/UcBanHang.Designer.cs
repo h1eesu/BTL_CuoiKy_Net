@@ -52,7 +52,6 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             this.btnIn = new System.Windows.Forms.Button();
             this.lblTongSoLuong = new System.Windows.Forms.Label();
             this.lblTongDT = new System.Windows.Forms.Label();
-            this.lblChu = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dtgBanHang)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartDoanhThu)).BeginInit();
@@ -241,38 +240,27 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
             // lblTongSoLuong
             // 
             this.lblTongSoLuong.AutoSize = true;
-            this.lblTongSoLuong.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongSoLuong.Location = new System.Drawing.Point(618, 569);
+            this.lblTongSoLuong.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongSoLuong.Location = new System.Drawing.Point(630, 585);
             this.lblTongSoLuong.Name = "lblTongSoLuong";
-            this.lblTongSoLuong.Size = new System.Drawing.Size(99, 16);
+            this.lblTongSoLuong.Size = new System.Drawing.Size(124, 20);
             this.lblTongSoLuong.TabIndex = 23;
             this.lblTongSoLuong.Text = "Tổng số lượng: ";
             // 
             // lblTongDT
             // 
             this.lblTongDT.AutoSize = true;
-            this.lblTongDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongDT.Location = new System.Drawing.Point(618, 601);
+            this.lblTongDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongDT.Location = new System.Drawing.Point(630, 617);
             this.lblTongDT.Name = "lblTongDT";
-            this.lblTongDT.Size = new System.Drawing.Size(106, 16);
+            this.lblTongDT.Size = new System.Drawing.Size(134, 20);
             this.lblTongDT.TabIndex = 24;
             this.lblTongDT.Text = "Tổng doanh thu: ";
-            // 
-            // lblChu
-            // 
-            this.lblChu.AutoSize = true;
-            this.lblChu.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChu.Location = new System.Drawing.Point(618, 633);
-            this.lblChu.Name = "lblChu";
-            this.lblChu.Size = new System.Drawing.Size(69, 16);
-            this.lblChu.TabIndex = 25;
-            this.lblChu.Text = "Bằng chữ: ";
             // 
             // UcBanHang
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.lblChu);
             this.Controls.Add(this.lblTongDT);
             this.Controls.Add(this.lblTongSoLuong);
             this.Controls.Add(this.chartSoLuong);
@@ -312,6 +300,5 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         private System.Windows.Forms.DataVisualization.Charting.Chart chartSoLuong;
         private System.Windows.Forms.Label lblTongSoLuong;
         private System.Windows.Forms.Label lblTongDT;
-        private System.Windows.Forms.Label lblChu;
     }
 }

@@ -61,7 +61,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc
             panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
-
         private void itemKhachHang_Click(object sender, EventArgs e)
         {
             var uc = new FormKhachHang.UcKhachHang();
@@ -69,7 +68,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc
             panel.Controls.Clear();
             DAO.LoadPanel(uc, panel);
         }
-
         private void nhânViênToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var uc = new FormNhanVien.UcNhanVien();

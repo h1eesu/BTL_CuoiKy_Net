@@ -49,13 +49,13 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             DataTable dt = DAO.LoadDataToTable(sql);
             dtgNhapHang.DataSource = dt;
             dtgNhapHang.RowHeadersWidth = 20;
-            dtgNhapHang.Columns[0].HeaderText = "Mã SP";
-            dtgNhapHang.Columns[0].Width = 70;
-            dtgNhapHang.Columns[1].HeaderText = "Tên SP";
-            dtgNhapHang.Columns[1].Width = 150;
-            dtgNhapHang.Columns[2].HeaderText = "Đã nhập";
-            dtgNhapHang.Columns[2].Width = 80;
-            dtgNhapHang.Columns[3].HeaderText = "Chi phí";
+            dtgNhapHang.Columns[0].HeaderText = "Thời gian";
+            dtgNhapHang.Columns[0].Width = 120;
+            dtgNhapHang.Columns[1].HeaderText = "Tổng hóa đơn";
+            dtgNhapHang.Columns[1].Width = 100;
+            dtgNhapHang.Columns[2].HeaderText = "Tổng số lượng";
+            dtgNhapHang.Columns[2].Width = 100;
+            dtgNhapHang.Columns[3].HeaderText = "Tổng chi phí";
             dtgNhapHang.Columns[3].Width = 100;
             dtgNhapHang.AllowUserToAddRows = false;
             LoadChartChiPhi();
@@ -75,19 +75,17 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 chartChiPhi.Titles.Clear();
                 ChartArea chartArea = new ChartArea();
                 chartChiPhi.ChartAreas.Add(chartArea);
-
                 Series s = new Series
                 {
                     Name = "Tổng CP",
                     ChartType = SeriesChartType.Bar,
                     IsValueShownAsLabel = true,
-                    XValueMember = "TenSP",
+                    XValueMember = "Ngay",
                     YValueMembers = "TongChiPhi"
                 };
                 DataTable dataTable = dtgNhapHang.DataSource as DataTable;
                 if (dataTable != null)
                 {
-
                     DataView dv = new DataView(dataTable);
                     dv.Sort = "TongChiPhi DESC";
                     DataTable sortedTable = dv.ToTable();
@@ -104,14 +102,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             }
         }
         private void LoadChartSoLuong()
-        {
-            if (dtgNhapHang.Rows.Count == 0)
-            {
-                MessageBox.Show("Không có dữ liệu để hiển thị biểu đồ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            else
-            {
+        { 
                 chartSoLuong.Series.Clear();
                 chartSoLuong.ChartAreas.Clear();
                 chartSoLuong.Titles.Clear();
@@ -122,7 +113,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                     Name = "Tổng SL",
                     ChartType = SeriesChartType.Bar,
                     IsValueShownAsLabel = true,
-                    XValueMember = "TenSP",
+                    XValueMember = "Ngay",
                     YValueMembers = "TongSoLuong"
                 };
                 DataTable dt = dtgNhapHang.DataSource as DataTable;
@@ -141,8 +132,6 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                     chartSoLuong.Titles.Add("Biểu đồ top số lượng");
                     chartSoLuong.DataBind();
                 }
-
-            }
         }
         private void cmbThoiGian_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -156,8 +145,6 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 case "Ngày":
                     uc = new UcNgay();
                     DAO.LoadPanel(uc, panel);
-                    break;
-                case "Tuần":
                     break;
                 case "Tháng":
                     uc = new UcThang();
@@ -186,6 +173,16 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             DateTime startdate, enddate;
             bool start = DateTime.TryParseExact(NgayBd, "dd/MM/yyyy", null, System.Globalization.DateTimeStyles.None, out startdate);
             bool end = DateTime.TryParseExact(NgayKt, "dd/MM/yyyy", null, System.Globalization.DateTimeStyles.None, out enddate);
+            if (startdate > enddate)
+            {
+                MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+            if(enddate > DateTime.Now.Date || startdate > DateTime.Now.Date)
+            {
+                MessageBox.Show("Ngày kết thúc không được lớn hơn ngày hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
             if (start && end)
             {
                 NgayBd = startdate.ToString("yyyy-MM-dd");
@@ -210,9 +207,19 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             {
                 WHERE += $" AND sp.TenSP = N'{TenSP}' ";
             }
-            DateTime startdate, enddate;
-            bool start = DateTime.TryParseExact(ThangBd, "MM/yyyy", null, System.Globalization.DateTimeStyles.None, out startdate);
-            bool end = DateTime.TryParseExact(ThangKt, "MM/yyyy", null, System.Globalization.DateTimeStyles.None, out enddate);
+            bool start = DateTime.TryParseExact(ThangBd, "MM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime startdate);
+            bool end = DateTime.TryParseExact(ThangKt, "MM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime enddate);
+            if (startdate > enddate)
+            {
+                MessageBox.Show("Tháng bắt đầu không được lớn hơn tháng kết thúc", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+            DateTime Thanghientai = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+            if (enddate > Thanghientai || startdate > Thanghientai)
+            {
+                MessageBox.Show("Tháng không được lớn hơn tháng hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
             if (start && end)
             {
                 DateTime startOfMonth = new DateTime(startdate.Year, startdate.Month, 1);
@@ -237,6 +244,16 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             DateTime startdate, enddate;
             bool start = DateTime.TryParseExact(NamBd, "yyyy", null, System.Globalization.DateTimeStyles.None, out startdate);
             bool end = DateTime.TryParseExact(NamKt, "yyyy", null, System.Globalization.DateTimeStyles.None, out enddate);
+            if (startdate > enddate)
+            {
+                MessageBox.Show("Năm bắt đầu không được lớn hơn năm kết thúc", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+            if (enddate.Year > DateTime.Now.Year || startdate.Year > DateTime.Now.Year)
+            {
+                MessageBox.Show("Năm không được lớn hơn năm hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
             if (start && end)
             {
                 string NgayBd = startdate.ToString("yyyy-01-01");
@@ -250,15 +267,51 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                 return null;
             }
         }
-        private string Quenry(string WHERE)
+        private string Quenry(string WHERE, string loaiThongKe)
         {
+            string group = "", select = "", join = "";
+
+            if (loaiThongKe == "ngay")
+            {
+                select = "hdn.NgayNhap";
+                group = "hdn.NgayNhap";
+                if (cmbTenSP.Text != "Tất cả")
+                {
+                    group += ", sp.TenSP, sp.MaSP";
+                    join = "INNER JOIN tblSanpham sp ON sp.MaSP = ct.MaSP";
+                }
+            }
+            else if (loaiThongKe == "thang")
+            {
+                select = "FORMAT(hdn.NgayNhap, 'yyyy-MM')";
+                group = "FORMAT(hdn.NgayNhap, 'yyyy-MM')";
+                if (cmbTenSP.Text != "Tất cả")
+                {
+                    group += ", sp.TenSP, sp.MaSP";
+                    join = "INNER JOIN tblSanpham sp ON sp.MaSP = ct.MaSP";
+                }
+            }
+            else if (loaiThongKe == "nam")
+            {
+                select = "YEAR(hdn.NgayNhap)";
+                group = "YEAR(hdn.NgayNhap)";
+                if (cmbTenSP.Text != "Tất cả")
+                {
+                    group += ", sp.TenSP, sp.MaSP";
+                    join = "INNER JOIN tblSanpham sp ON sp.MaSP = ct.MaSP";
+                }
+            }
             string sql =
-                "SELECT ct.MaSP, sp.TenSP, SUM(ct.Soluong) as TongSoLuong, SUM(ct.Thanhtien*(1-0.01*Khuyenmai)) as TongChiPhi " +
+                $"SELECT {select} as Ngay, " +
+                "COUNT(DISTINCT(hdn.MaHDN)) as TongHoaDon, " +
+                "SUM(ct.Soluong) AS TongSoLuong, " +
+                "SUM(ct.Thanhtien*(1-0.01*Khuyenmai)) AS TongChiPhi " +
                 "FROM tblHoadonnhap hdn " +
-                "INNER JOIN tblChitiethdn ct on hdn.MaHDN = ct.MaHDN " +
-                "INNER JOIN tblSanpham sp on sp.MaSP = ct.MaSP " +
+                $"INNER JOIN tblChitiethdn ct ON hdn.MaHDN = ct.MaHDN " +
+                $"{join} " +
                 $"WHERE 1 = 1 {WHERE} " +
-                $"GROUP BY ct.MaSP, sp.TenSP";
+                $"GROUP BY {group} " +
+                $"ORDER BY {group}";
             return sql;
         }
         private void btnTimKiem_Click(object sender, EventArgs e)
@@ -267,37 +320,45 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             string ngaybd = "";
             string ngaykt = "";
             string sql = "";
+            string where = "";
             switch (cmbThoiGian.SelectedItem.ToString())
             {
                 case "Hôm nay":
                     ngaybd = DateTime.Now.Date.ToString("dd/MM/yyyy");
                     ngaykt = DateTime.Now.Date.ToString("dd/MM/yyyy");
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNgay(tenSP, ngaybd, ngaykt));
+                    where = QuenryTheoNgay(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "ngay");
                     LoadDataToGridView(sql);
                     break;
                 case "Ngày":
                     ngaybd = ((UcNgay)panel1.Controls["panelThoiGian"].Controls["ucNgay"]).maskedNgaybd.Text.Trim();
                     ngaykt = ((UcNgay)panel1.Controls["panelThoiGian"].Controls["ucNgay"]).maskedNgaykt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNgay(tenSP, ngaybd, ngaykt));
+                    where = QuenryTheoNgay(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "ngay");
                     LoadDataToGridView(sql);
                     break;
                 case "Tháng":
                     ngaybd = ((UcThang)panel1.Controls["panelThoiGian"].Controls["ucThang"]).maskedThangbd.Text.Trim();
                     ngaykt = ((UcThang)panel1.Controls["panelThoiGian"].Controls["ucThang"]).maskedThangkt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoThang(tenSP, ngaybd, ngaykt));
+                    where = QuenryTheoThang(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "thang");
                     LoadDataToGridView(sql);
                     break;
                 case "Năm":
                     ngaybd = ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNambd.Text.Trim();
                     ngaykt = ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNamkt.Text.Trim();
                     tenSP = cmbTenSP.Text;
-                    sql = Quenry(QuenryTheoNam(tenSP, ngaybd, ngaykt));
+                    where = QuenryTheoNam(tenSP, ngaybd, ngaykt);
+                    if (string.IsNullOrEmpty(where)) return;
+                    sql = Quenry(where, "nam");
                     LoadDataToGridView(sql);
                     break;
-
             }
             DataTable dt = dtgNhapHang.DataSource as DataTable;
             int tongSoLuong = 0;
@@ -309,8 +370,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
             }
             double DT = Convert.ToDouble(tongDoanhThu);
             lblTongSoLuong.Text = "Tổng số lượng: " + tongSoLuong.ToString();
-            lblTongDT.Text = "Tổng doanh thu: " + tongDoanhThu.ToString("N0") + " VNĐ";
-            lblChu.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(DT);
+            lblTongDT.Text = "Tổng chi phí: " + tongDoanhThu.ToString("N0") + " VNĐ";
         }
         private void ExportDataToExcel(DataGridView dgv, string fileName)
         {
@@ -359,7 +419,8 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                         worksheet.Cells[6, 1] = baseText + " - Từ " + ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNambd.Text.Trim() + " đến " + ((UcNam)panel1.Controls["panelThoiGian"].Controls["ucNam"]).maskedNamkt.Text.Trim();
                         break;
                 }
-                worksheet.Cells[7, 1] = "Ngày tạo báo cáo: " + DateTime.Now.ToString("HH:mm:ss - dd/MM/yyyy");
+                worksheet.Cells[6, 6] = "Sản phẩm: " + cmbTenSP.Text;
+                worksheet.Cells[7, 1] = "Thời gian tạo báo cáo: " + DateTime.Now.ToString("HH:mm:ss - dd/MM/yyyy");
 
                 worksheet.Cells[9, 2] = "STT";
                 worksheet.Cells[9, 2].Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
@@ -399,13 +460,15 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
                         worksheet.Cells[i + 10, j + 3].EntireColumn.AutoFit();
                     }
                 }
-                worksheet.Cells[i + 12, 5] = "Tổng số lượng: " + tong.ToString();
-                worksheet.Cells[i + 13, 5] = "Tổng chi phí: " + tongdt.ToString("N0") + " VNĐ";
+                //worksheet.Cells[i + 12, 5] = "Tổng số lượng: " + tong.ToString();
+                //worksheet.Cells[i + 13, 5] = "Tổng chi phí: " + tongdt.ToString("N0") + " VNĐ";
+                worksheet.Cells[i + 12, 5] = lblTongSoLuong.Text;
+                worksheet.Cells[i + 13, 5] = lblTongDT.Text;
                 workbook.SaveAs(fileName);
                 //workbook.Close();
                 //excelApp.Quit();
                 excelApp.Visible = true;
-                //MessageBox.Show("Xuất dữ liệu ra Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Xuất dữ liệu ra Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -415,17 +478,16 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormNhapHang
 
         private void btnIn_Click(object sender, EventArgs e)
         {
-            //SaveFileDialog saveFileDialog = new SaveFileDialog
-            //{
-            //    Filter = "Excel Workbook|*.xlsx",
-            //    Title = "Lưu file báo cáo Excel",
-            //    FileName = "BaoCaoNhapHang.xlsx"
-            //};
-            //if (saveFileDialog.ShowDialog() == DialogResult.OK)
-            //{
-            //    ExportDataToExcel(dtgNhapHang, saveFileDialog.FileName);
-            //}
-            ExportDataToExcel(dtgNhapHang, "BaoCaoNhapHang.xlsx");
+            SaveFileDialog saveFileDialog = new SaveFileDialog
+            {
+                Filter = "Excel Workbook|*.xlsx",
+                Title = "Lưu file báo cáo Excel",
+                FileName = "BaoCaoNhapHang.xlsx"
+            };
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                ExportDataToExcel(dtgNhapHang, saveFileDialog.FileName);
+            }
         }
     }
 }

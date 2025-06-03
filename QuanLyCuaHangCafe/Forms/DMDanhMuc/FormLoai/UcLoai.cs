@@ -23,6 +23,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormLoai
         {
             Load_DataGridView();
             ResetValues();
+            btnLuu.Enabled = false;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
         }
         private void Load_DataGridView()
         {
@@ -84,6 +87,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormLoai
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string checksql = "SELECT MaLoai FROM tblSanPham WHERE MaLoai=N'" + txtMaloai.Text + "'";
+            if (DAO.CheckKey(checksql))
+            {
+                MessageBox.Show("Không thể xóa loại này vì đã có sản phẩm sử dụng loại này", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             if (tblLoai.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -112,7 +121,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormLoai
             btnSua.Enabled = true;
             btnBoqua.Enabled = false;
             btnLuu.Enabled = false;
-            txtMaloai.Enabled = false;
+            txtMaloai.Enabled = true;
         }
         private void dtgLoai_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -133,6 +142,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormLoai
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
             btnBoqua.Enabled = true;
+            btnThem.Enabled = false;
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {

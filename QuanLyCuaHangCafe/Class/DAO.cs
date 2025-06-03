@@ -33,9 +33,7 @@ namespace QuanLyCuaHangCafe
             try
             {
                 if (con.State == System.Data.ConnectionState.Open)
-                {
-                    con.Close();
-                }
+                     con.Close();
             }
             catch (Exception ex)
             {

@@ -26,15 +26,6 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             btnBoqua.Enabled = true;
             btnLuu.Enabled = false;
         }
-        private void ButtonState()
-        {
-            btnXoa.Enabled = true;
-            btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnBoqua.Enabled = false;
-            btnLuu.Enabled = false;
-            txtMaNCC.Enabled = false;
-        }
         private void LoadDataToGridView()
         {
             string sql;
@@ -56,13 +47,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
         }
         private void dtgNCC_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (btnThem.Enabled == false)
-            {
-                MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtMaNCC.Focus();
-                return;
-            }
-            if (dtgNCC.Rows.Count == 0)//
+            if (dtgNCC.Rows.Count == 0)
             {
                 MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -76,6 +61,7 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             btnBoqua.Enabled = true;
             btnThem.Enabled = false;
             btnLuu.Enabled = false;
+            txtMaNCC.Enabled = false;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -136,11 +122,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             DAO.RunSql(sql);
             LoadDataToGridView();
             ResetValues();
-            ButtonState();
             btnLuu.Enabled = false;
             btnBoqua.Enabled = true;
             btnXoa.Enabled = false;
             btnSua.Enabled = false;
+            btnThem.Enabled = true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -187,16 +173,27 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             btnSua.Enabled = false;
             btnBoqua.Enabled = true;
             btnLuu.Enabled = false;
+            btnTimKiem.Enabled = true;
         }
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             ResetValues();
-            ButtonState();
+            btnThem.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnLuu.Enabled = false;
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string checksql = "SELECT MaNCC FROM tblHoaDonNhap WHERE MaNCC = N'" + txtMaNCC.Text + "'";
+            if (DAO.CheckKey(checksql))
+            {
+                MessageBox.Show("Nhà cung cấp này đang có dữ liệu, bạn không thể xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (dtgNCC.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -216,6 +213,45 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNCC
             }
             btnLuu.Enabled = false;
             btnBoqua.Enabled = true;
+            btnXoa.Enabled = false;
+            btnSua.Enabled = false;
+            btnThem.Enabled = true;
+        }
+
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            string sdt = new string(maskedSDT.Text.Where(char.IsDigit).ToArray());
+            if (string.IsNullOrEmpty(txtMaNCC.Text) && string.IsNullOrEmpty(txtTenNCC.Text) && string.IsNullOrEmpty(txtDiachi.Text) && string.IsNullOrEmpty(sdt))
+            {
+                MessageBox.Show("Bạn phải nhập ít nhất một thông tin để tìm kiếm!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string sql = "SELECT MaNCC, TenNCC, Diachi, SDT FROM tblNhacungcap WHERE 1=1";
+            if (!string.IsNullOrEmpty(txtMaNCC.Text))
+            {
+                sql += " AND MaNCC LIKE N'%" + txtMaNCC.Text.Trim() + "%'";
+            }
+            if (!string.IsNullOrEmpty(txtTenNCC.Text))
+            {
+                sql += " AND TenNCC LIKE N'%" + txtTenNCC.Text.Trim() + "%'";
+            }
+            if (!string.IsNullOrEmpty(txtDiachi.Text))
+            {
+                sql += " AND Diachi LIKE N'%" + txtDiachi.Text.Trim() + "%'";
+            }
+            if (!string.IsNullOrEmpty(sdt))
+            {
+                sql += " AND SDT LIKE '%" + sdt + "%'";
+            }
+            tblNhacungcap = DAO.LoadDataToTable(sql);
+            if (tblNhacungcap.Rows.Count == 0)
+            {
+                MessageBox.Show("Không tìm thấy nhà cung cấp nào phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            dtgNCC.DataSource = tblNhacungcap;
+            btnBoqua.Enabled = true;
+            btnLuu.Enabled = false;
             btnXoa.Enabled = false;
             btnSua.Enabled = false;
             btnThem.Enabled = true;

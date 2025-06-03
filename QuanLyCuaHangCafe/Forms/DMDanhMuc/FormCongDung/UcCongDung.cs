@@ -85,6 +85,12 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
         private void btnXoa_Click(object sender, EventArgs e)
         {
             string sql;
+            string checksql = "SELECT MaCongDung FROM tblSanPham WHERE MaCongDung=N'" + txtMacongdung.Text + "'";
+            if (DAO.CheckKey(checksql))
+            {
+                MessageBox.Show("Công dụng này đang được sử dụng trong sản phẩm, không thể xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             if (tblCongDung.Rows.Count == 0)
             {
                 MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
