@@ -24,7 +24,7 @@ namespace QuanLyCuaHangCafe
         }
         public bool KiemTraDangNhap(string tenDangNhap, string matKhau)
         {
-            string stored = DAO.GetFieldValues("SELECT MatKhau FROM dbo.tblTaiKhoan WHERE TenTaiKhoan=@user", DAO.P("@user", tenDangNhap));
+            string stored = DAO.GetAccountPasswordHash(tenDangNhap);
             if (string.IsNullOrEmpty(stored)) return false;
             string[] parts = stored.Split(':');
             if (parts.Length != 3) return false;

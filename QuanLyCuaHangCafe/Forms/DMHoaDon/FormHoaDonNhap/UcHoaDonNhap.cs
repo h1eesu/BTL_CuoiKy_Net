@@ -47,7 +47,7 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 cboManhacungcap.SelectedIndex = -1;
                 DAO.FillCombo("SELECT MaNV, TenNV FROM tblNhanVien", cboManhanviennhap, "MaNV", "MaNV"); //TenNV
                 cboManhanviennhap.SelectedIndex = -1;
-                DAO.FillCombo("SELECT MaSP, TenSP FROM tblSanpham", cboMasanphamnhap, "MaSP", "MaSP"); //TenSP
+                DAO.FillCombo(DAO.GetProductList(), cboMasanphamnhap, "MaSP", "MaSP"); //TenSP
                 cboMasanphamnhap.SelectedIndex = -1;
                 //Hiển thị thông tin của một hóa đơn được gọi từ form tìm kiếm
                 if (txtMahoadonnhap.Text != "")
@@ -107,51 +107,23 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void cboManhanviennhap_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboManhanviennhap.Text == "")
-                txtTennhanviennhap.Text = "";
-            // Khi chọn Mã nhân viên thì tên nhân viên tự động hiện ra
-            str = "Select TenNV from tblNhanvien where MaNV =@v0";
-            var params5164 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhanviennhap.SelectedValue)) };
-            txtTennhanviennhap.Text = DAO.GetFieldValues(str, params5164);
+            var employee = DAO.GetEmployeeById(Convert.ToString(cboManhanviennhap.SelectedValue));
+            txtTennhanviennhap.Text = DAO.GetFieldText(employee, "TenNV");
         }
 
         private void cboManhacungcap_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboManhacungcap.Text == "")
-            {
-                txtTennhacungcap.Text = "";
-                txtDiachicungcap.Text = "";
-                mskSodienthoaicungcap.Text = "";
-            }
-            //Khi chọn Mã khách hàng thì các thông tin của khách hàng sẽ hiện ra
-            str = "Select TenNCC from tblNhacungcap where MaNCC = @v0";
-            var params5754 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
-            txtTennhacungcap.Text = DAO.GetFieldValues(str, params5754);
-            str = "Select DiaChi from tblNhacungcap where MaNCC = @v0";
-            var params5924 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
-            txtDiachicungcap.Text = DAO.GetFieldValues(str, params5924);
-            str = "Select SDT from tblNhacungcap where MaNCC = @v0";
-            var params6094 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
-            mskSodienthoaicungcap.Text = DAO.GetFieldValues(str, params6094);
+            var supplier = DAO.GetSupplierById(Convert.ToString(cboManhacungcap.SelectedValue));
+            txtTennhacungcap.Text = DAO.GetFieldText(supplier, "TenNCC");
+            txtDiachicungcap.Text = DAO.GetFieldText(supplier, "DiaChi");
+            mskSodienthoaicungcap.Text = DAO.GetFieldText(supplier, "SDT");
         }
 
         private void cboMasanphamnhap_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboMasanphamnhap.Text == "")
-            {
-                txtTensanphamnhap.Text = "";
-                txtGianhap.Text = "";
-            }
-            // Khi chọn mã hàng thì các thông tin về hàng hiện ra
-            str = "SELECT TenSP FROM tblSanpham WHERE MaSP =@v0";
-            var params6620 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanphamnhap.SelectedValue)) };
-            txtTensanphamnhap.Text = DAO.GetFieldValues(str, params6620);
-            str = "SELECT GiaNhap FROM tblSanpham WHERE MaSP =@v0";
-            var params6786 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanphamnhap.SelectedValue)) };
-            txtGianhap.Text = DAO.GetFieldValues(str, params6786);
+            var product = DAO.GetProductById(Convert.ToString(cboMasanphamnhap.SelectedValue));
+            txtTensanphamnhap.Text = DAO.GetFieldText(product, "TenSP");
+            txtGianhap.Text = DAO.GetFieldText(product, "GiaNhap");
         }
 
         // nạp các giá trị control về mặc định
@@ -393,29 +365,11 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
         // hàm gọi số lượng và giá nhập hiện tại
         public (decimal soluongTon, decimal gianhapCu) LaySoLuongVaGiaNhap(string masp)
         {
-            decimal soluongTon = 0;
-            decimal gianhapCu = 0;
-
-            string connectionString = DAO.connectionString; // giả sử bạn lưu chuỗi kết nối ở đây
-            string sql = "SELECT SoLuong, GiaNhap FROM tblSanPham WHERE MaSP = @masp";
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.AddWithValue("@masp", masp);
-                conn.Open();
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        soluongTon = reader["SoLuong"] != DBNull.Value ? Convert.ToDecimal(reader["SoLuong"]) : 0;
-                        gianhapCu = reader["GiaNhap"] != DBNull.Value ? Convert.ToDecimal(reader["GiaNhap"]) : 0;
-                    }
-                }
-            }
-
-            return (soluongTon, gianhapCu);
+            var product = DAO.GetProductById(masp);
+            if (product == null) return (0, 0);
+            decimal quantity = product.IsNull("SoLuong") ? 0 : Convert.ToDecimal(product["SoLuong"]);
+            decimal price = product.IsNull("GiaNhap") ? 0 : Convert.ToDecimal(product["GiaNhap"]);
+            return (quantity, price);
         }
         private void txtSoluongnhap_KeyPress(object sender, KeyPressEventArgs e)
         {

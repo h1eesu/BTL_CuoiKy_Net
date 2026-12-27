@@ -65,7 +65,7 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
                 cboMakhachhang.SelectedIndex = -1;
                 DAO.FillCombo("SELECT MaNV, TenNV FROM tblNhanVien", cboManhanvien, "MaNV", "MaNV"); //TenNV
                 cboManhanvien.SelectedIndex = -1;
-                DAO.FillCombo("SELECT MaSP, TenSP FROM tblSanpham", cboMasanpham, "MaSP", "MaSP"); //TenSP
+                DAO.FillCombo(DAO.GetProductList(), cboMasanpham, "MaSP", "MaSP"); //TenSP
                 cboMasanpham.SelectedIndex = -1;
                 //Hiển thị thông tin của một hóa đơn được gọi từ form tìm kiếm
                 if (txtMahoadon.Text != "")
@@ -126,13 +126,8 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
         }
         private void cmbManhanvien_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboManhanvien.Text == "")
-                txtTennhanvien.Text = "";
-            // Khi chọn Mã nhân viên thì tên nhân viên tự động hiện ra
-            str = "Select TenNV from tblNhanvien where MaNV =@v0";
-            var params5651 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhanvien.SelectedValue)) };
-            txtTennhanvien.Text = DAO.GetFieldValues(str, params5651);
+            var employee = DAO.GetEmployeeById(Convert.ToString(cboManhanvien.SelectedValue));
+            txtTennhanvien.Text = DAO.GetFieldText(employee, "TenNV");
         }
         private void btnThemhoadon_Click(object sender, EventArgs e)
         {
@@ -185,40 +180,17 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonBan
 
         private void cboMasanpham_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboMasanpham.Text == "")
-            {
-                txtTensanpham.Text = "";
-                txtGiaban.Text = "";
-            }
-            // Khi chọn mã hàng thì các thông tin về hàng hiện ra
-            str = "SELECT TenSP FROM tblSanpham WHERE MaSP =@v0";
-            var params7739 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanpham.SelectedValue)) };
-            txtTensanpham.Text = DAO.GetFieldValues(str, params7739);
-            str = "SELECT GiaBan FROM tblSanpham WHERE MaSP =@v0";
-            var params7897 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanpham.SelectedValue)) };
-            txtGiaban.Text = DAO.GetFieldValues(str, params7897);
+            var product = DAO.GetProductById(Convert.ToString(cboMasanpham.SelectedValue));
+            txtTensanpham.Text = DAO.GetFieldText(product, "TenSP");
+            txtGiaban.Text = DAO.GetFieldText(product, "GiaBan");
         }
 
         private void cboMakhachhang_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string str;
-            if (cboMakhachhang.Text == "")
-            {
-                txtTenkhachhang.Text = "";
-                txtDiachi.Text = "";
-                mskSodienthoai.Text = "";
-            }
-            //Khi chọn Mã khách hàng thì các thông tin của khách hàng sẽ hiện ra
-            str = "Select TenKH from tblKhachhang where MaKH = @v0";
-            var params8456 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMakhachhang.SelectedValue)) };
-            txtTenkhachhang.Text = DAO.GetFieldValues(str, params8456);
-            str = "Select DiaChi from tblKhachhang where MaKH = @v0";
-            var params8621 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMakhachhang.SelectedValue)) };
-            txtDiachi.Text = DAO.GetFieldValues(str, params8621);
-            str = "Select SDT from tblKhachhang where MaKH = @v0";
-            var params8781 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMakhachhang.SelectedValue)) };
-            mskSodienthoai.Text = DAO.GetFieldValues(str, params8781);
+            var customer = DAO.GetCustomerById(Convert.ToString(cboMakhachhang.SelectedValue));
+            txtTenkhachhang.Text = DAO.GetFieldText(customer, "TenKH");
+            txtDiachi.Text = DAO.GetFieldText(customer, "DiaChi");
+            mskSodienthoai.Text = DAO.GetFieldText(customer, "SDT");
         }
 
         private void txtSoluong_TextChanged(object sender, EventArgs e)

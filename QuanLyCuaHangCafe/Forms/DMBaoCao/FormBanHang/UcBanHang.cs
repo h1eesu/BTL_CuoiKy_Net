@@ -43,16 +43,15 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
         }
         private void LoadDataToCmbTenSP()
         {
-            DAO.LoadDataToComboBox(cmbTenSP,"SELECT N'Tất cả' AS TenSP, CAST('' AS varchar(10)) AS MaSP UNION ALL SELECT TenSP,MaSP FROM dbo.tblSanpham");
+            DAO.FillCombo(DAO.GetProductList(true), cmbTenSP, "MaSP", "TenSP");
             cmbTenSP.DropDownStyle=ComboBoxStyle.DropDownList;
         }
         private void btnTimLai_Click(object sender, EventArgs e)
         {
             clear();
         }
-        private void LoadDataToGridView(string sql, params SqlParameter[] parameters)
+        private void LoadDataToGridView(sys.DataTable dt)
         {
-            sys.DataTable dt = DAO.LoadDataToTable(sql,parameters);
             dtgBanHang.DataSource = dt;
             dtgBanHang.RowHeadersWidth = 20;
             dtgBanHang.Columns[0].HeaderText = "Mã SP";
@@ -100,10 +99,7 @@ namespace QuanLyCuaHangCafe.Forms.DMBaoCao.FormBanHang
                 }
                 if(begin>=end) throw new InvalidOperationException("Invalid date range.");
                 string product=Convert.ToString(cmbTenSP.SelectedValue);
-                LoadDataToGridView(@"SELECT ct.MaSP,sp.TenSP,SUM(CONVERT(bigint,ct.SoLuong)) AS TongSoLuong,SUM(ct.ThanhTien) AS TongDoanhThu
-                  FROM dbo.tblHoaDonBan h JOIN dbo.tblChiTietHDB ct ON h.MaHDB=ct.MaHDB JOIN dbo.tblSanpham sp ON sp.MaSP=ct.MaSP
-                  WHERE h.NgayBan>=@begin AND h.NgayBan<@end AND (@sp='' OR ct.MaSP=@sp)
-                  GROUP BY ct.MaSP,sp.TenSP",DAO.P("@begin",begin),DAO.P("@end",end),DAO.P("@sp",product));
+                LoadDataToGridView(DAO.GetSalesReport(begin, end, product));
                 var dt=(System.Data.DataTable)dtgBanHang.DataSource;
                 long qty=0; decimal amount=0;
                 foreach(System.Data.DataRow row in dt.Rows) {qty+=Convert.ToInt64(row["TongSoLuong"]); amount+=Convert.ToDecimal(row["TongDoanhThu"]);}

@@ -26,11 +26,7 @@ namespace Form_HDB_HDN
             DateTime begin=dtpNgaybatdau.Value.Date, end=dtpNgayketthuc.Value.Date.AddDays(1);
             if (begin>=end) { MessageBox.Show("Invalid date range."); return; }
             try {
-                var data=DAO.LoadDataToTable(@"SELECT COALESCE(SUM(CONVERT(decimal(38,2),d.SoLuong*d.DonGia)),0) AS Gross,
-                    COALESCE(SUM(d.ThanhTien),0) AS Net,
-                    COALESCE(SUM(CONVERT(decimal(38,2),d.SoLuong*d.GiaVon)),0) AS Cost
-                    FROM dbo.tblChiTietHDB d JOIN dbo.tblHoaDonBan h ON d.MaHDB=h.MaHDB
-                    WHERE h.NgayBan>=@begin AND h.NgayBan<@end",DAO.P("@begin",begin),DAO.P("@end",end));
+                var data=DAO.GetBusinessReport(begin, end);
                 var row=data.Rows[0];
                 decimal gross=Convert.ToDecimal(row["Gross"]), net=Convert.ToDecimal(row["Net"]),cost=Convert.ToDecimal(row["Cost"]);
                 txtDTBH.Text=gross.ToString("N0");

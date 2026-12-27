@@ -1,5 +1,4 @@
-﻿-- SQL Server | reconstructed from report section 2.4 (12 tables)
--- Run using SSMS. Creates a new database; does not drop or overwrite existing tables.
+﻿
 IF DB_ID(N'CoffeeStoreManagementSystem') IS NULL
     CREATE DATABASE CoffeeStoreManagementSystem;
 GO
