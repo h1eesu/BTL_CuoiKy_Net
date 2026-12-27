@@ -12,6 +12,7 @@ using System.Windows.Forms;
 using COMExcel = Microsoft.Office.Interop.Excel;
 using System.Data.SqlTypes;
 using Microsoft.Office.Interop.Excel;
+using System.Collections;
 
 namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 {
@@ -61,16 +62,17 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void LoadInfoHoaDonNhap()
         {
-            string str;
-            str = "SELECT NgayNhap FROM tblHoadonnhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            txtNgaynhap.Value = DateTime.Parse(DAO.GetFieldValues(str));
-            str = "SELECT MaNV FROM tblHoadonnhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            cboManhanviennhap.Text = DAO.GetFieldValues(str);
-            str = "SELECT MaNCC FROM tblHoadonnhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            cboManhacungcap.Text = DAO.GetFieldValues(str);
-            str = "SELECT TongTien FROM tblHoadonnhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            txtTongtiennhap.Text = DAO.GetFieldValues(str);
-            lblBangchunhap.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(Double.Parse(txtTongtiennhap.Text));
+            var data=DAO.LoadDataToTable("SELECT NgayNhap,MaNV,MaNCC,TongTien FROM dbo.tblHoaDonNhap WHERE MaHDN=@id",DAO.P("@id",txtMahoadonnhap.Text));
+            if (data.Rows.Count!=1) throw new InvalidOperationException("Invoice not found.");
+            var row=data.Rows[0];
+            txtNgaynhap.Value=Convert.ToDateTime(row[0]);
+            txtNgaynhap.Enabled=false;
+            cboManhanviennhap.Enabled=false;
+            cboManhacungcap.Enabled=false;
+            cboManhanviennhap.SelectedValue=Convert.ToString(row[1]);
+            cboManhacungcap.SelectedValue=Convert.ToString(row[2]);
+            txtTongtiennhap.Text=Convert.ToDecimal(row[3]).ToString();
+            lblBangchunhap.Text=DAO.ChuyenSoSangChuoi(Convert.ToDouble(row[3]));
         }
 
         // nạp dữ liệu vào gridview
@@ -83,21 +85,7 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             //    return;
             //}
 
-            string sql;
-            sql = "SELECT a.MaSP, b.TenSP, a.SoLuong, a.DonGia, a.KhuyenMai, a.ThanhTien FROM tblChiTietHDN AS a, tblSanpham AS b WHERE a.MaHDN = N'" + txtMahoadonnhap.Text + "' AND a.MaSP=b.MaSP";
-            //sql = "SELECT a.MaSP, b.TenSP, a.SoLuong, b.GiaNhap, a.KhuyenMai, a.ThanhTien FROM tblChiTietHDN AS a, tblSanpham AS b WHERE a.MaHDN = N'" + txtMahoadonnhap.Text + "' AND a.MaSP=b.MaSP";
-
-            // KIỂM TRA 2: In câu SQL ra xem
-            //MessageBox.Show("SQL: " + sql);
-
-            SqlDataAdapter mydata = new SqlDataAdapter(sql, DAO.con);
-            DataTable table = new DataTable();
-
-            // KIỂM TRA 3: Có bao nhiêu dòng dữ liệu?
-            //MessageBox.Show("Tìm thấy " + table.Rows.Count + " dòng");
-
-            mydata.Fill(table);
-            dgvHoadonnhaphang.DataSource = table;
+            dgvHoadonnhaphang.DataSource = DAO.LoadDataToTable("SELECT a.MaSP,b.TenSP,a.SoLuong,a.DonGia,a.KhuyenMai,a.ThanhTien FROM dbo.tblChiTietHDN a JOIN dbo.tblSanpham b ON a.MaSP=b.MaSP WHERE a.MaHDN=@id",DAO.P("@id",txtMahoadonnhap.Text));
             dgvHoadonnhaphang.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9);
             dgvHoadonnhaphang.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9, FontStyle.Bold);
             dgvHoadonnhaphang.RowHeadersWidth = 20;
@@ -123,8 +111,9 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             if (cboManhanviennhap.Text == "")
                 txtTennhanviennhap.Text = "";
             // Khi chọn Mã nhân viên thì tên nhân viên tự động hiện ra
-            str = "Select TenNV from tblNhanvien where MaNV =N'" + cboManhanviennhap.SelectedValue + "'";
-            txtTennhanviennhap.Text = DAO.GetFieldValues(str);
+            str = "Select TenNV from tblNhanvien where MaNV =@v0";
+            var params5164 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhanviennhap.SelectedValue)) };
+            txtTennhanviennhap.Text = DAO.GetFieldValues(str, params5164);
         }
 
         private void cboManhacungcap_SelectedIndexChanged(object sender, EventArgs e)
@@ -137,12 +126,15 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 mskSodienthoaicungcap.Text = "";
             }
             //Khi chọn Mã khách hàng thì các thông tin của khách hàng sẽ hiện ra
-            str = "Select TenNCC from tblNhacungcap where MaNCC = N'" + cboManhacungcap.SelectedValue + "'";
-            txtTennhacungcap.Text = DAO.GetFieldValues(str);
-            str = "Select DiaChi from tblNhacungcap where MaNCC = N'" + cboManhacungcap.SelectedValue + "'";
-            txtDiachicungcap.Text = DAO.GetFieldValues(str);
-            str = "Select SDT from tblNhacungcap where MaNCC = N'" + cboManhacungcap.SelectedValue + "'";
-            mskSodienthoaicungcap.Text = DAO.GetFieldValues(str);
+            str = "Select TenNCC from tblNhacungcap where MaNCC = @v0";
+            var params5754 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
+            txtTennhacungcap.Text = DAO.GetFieldValues(str, params5754);
+            str = "Select DiaChi from tblNhacungcap where MaNCC = @v0";
+            var params5924 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
+            txtDiachicungcap.Text = DAO.GetFieldValues(str, params5924);
+            str = "Select SDT from tblNhacungcap where MaNCC = @v0";
+            var params6094 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboManhacungcap.SelectedValue)) };
+            mskSodienthoaicungcap.Text = DAO.GetFieldValues(str, params6094);
         }
 
         private void cboMasanphamnhap_SelectedIndexChanged(object sender, EventArgs e)
@@ -154,10 +146,12 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 txtGianhap.Text = "";
             }
             // Khi chọn mã hàng thì các thông tin về hàng hiện ra
-            str = "SELECT TenSP FROM tblSanpham WHERE MaSP =N'" + cboMasanphamnhap.SelectedValue + "'";
-            txtTensanphamnhap.Text = DAO.GetFieldValues(str);
-            str = "SELECT GiaNhap FROM tblSanpham WHERE MaSP =N'" + cboMasanphamnhap.SelectedValue + "'";
-            txtGianhap.Text = DAO.GetFieldValues(str);
+            str = "SELECT TenSP FROM tblSanpham WHERE MaSP =@v0";
+            var params6620 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanphamnhap.SelectedValue)) };
+            txtTensanphamnhap.Text = DAO.GetFieldValues(str, params6620);
+            str = "SELECT GiaNhap FROM tblSanpham WHERE MaSP =@v0";
+            var params6786 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",Convert.ToString(cboMasanphamnhap.SelectedValue)) };
+            txtGianhap.Text = DAO.GetFieldValues(str, params6786);
         }
 
         // nạp các giá trị control về mặc định
@@ -165,15 +159,15 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
         {
             //txtMahoadon.Text = "";
             txtNgaynhap.Text = DateTime.Now.ToShortDateString();
-            cboManhanviennhap.Text = "";
+            cboManhanviennhap.SelectedIndex = -1;
             txtTennhanviennhap.Text = "";
-            cboManhacungcap.Text = "";
+            cboManhacungcap.SelectedIndex = -1;
             txtTennhacungcap.Text = "";
             txtDiachicungcap.Text = "";
             mskSodienthoaicungcap.Text = "";
             txtTongtiennhap.Text = "0";
             lblBangchunhap.Text = "Bằng chữ: ";
-            cboMasanphamnhap.Text = "";
+            cboMasanphamnhap.SelectedIndex = -1;
             txtTensanphamnhap.Text = "";
             txtGianhap.Text = "0";
             txtSoluongnhap.Text = "";
@@ -183,7 +177,7 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void ResetValuesHang()
         {
-            cboMasanphamnhap.Text = "";
+            cboMasanphamnhap.SelectedIndex = -1;
             txtSoluongnhap.Text = "";
             txtKhuyenmainhap.Text = "0";
             txtThanhtiennhap.Text = "0";
@@ -200,188 +194,36 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             btnInhoadonnhap.Enabled = false;
             btnThemhoadonnhap.Enabled = false;
             btnSuahoadonnhap.Enabled = false;
+            txtNgaynhap.Enabled=true;
             txtMahoadonnhap.Text = DAO.CreateKey("HDN");
             LoadDataGridView();
         }
 
         private void btnLuuhoadonnhap_Click(object sender, EventArgs e)
         {
-            // ✅ Đảm bảo mã không bị rỗng
-            if (string.IsNullOrEmpty(txtMahoadonnhap.Text))
-            {
-                MessageBox.Show("Mã hóa đơn đang bị trống!");
-                return;
-            }
-
-            string sql;
-            double sl, SLcon, tong, Tongmoi;
-            sql = "SELECT MaHDN FROM tblHoaDonNhap WHERE MaHDN=N'" + txtMahoadonnhap.Text + "'";
-            if (!DAO.CheckKey(sql))
-            {
-                // Mã hóa đơn chưa có, tiến hành lưu các thông tin chung
-                // Mã HDBan được sinh tự động do đó không có trường hợp trùng khóa
-                //if (txtNgayban.Text.Length == 0)
-                //{
-                //   MessageBox.Show("Bạn phải nhập ngày bán", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    txtNgayban.Focus();
-                //    return;
-                //}
-                if (cboManhanviennhap.Text.Length == 0)
-                {
-                    MessageBox.Show("Bạn phải nhập nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    cboManhanviennhap.Focus();
-                    return;
-                }
-                if (cboManhacungcap.Text.Length == 0)
-                {
-                    MessageBox.Show("Bạn phải nhập khách hàng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    cboManhacungcap.Focus();
-                    return;
-                }
-                // hình như lỗi
-                sql = "INSERT INTO tblHoaDonNhap(MaHDN, NgayNhap, MaNV, MaNCC, TongTien) VALUES (N'" + txtMahoadonnhap.Text.Trim() + "','" +
-                        DAO.ConvertDateTime(txtNgaynhap.Value.ToString()) + "',N'" + cboManhanviennhap.SelectedValue + "',N'" +
-                        cboManhacungcap.SelectedValue + "'," + txtTongtiennhap.Text + ")";
-                DAO.RunSql(sql);
-            }
-            // Lưu thông tin của các mặt hàng
-            if (cboMasanphamnhap.Text.Trim().Length == 0)
-            {
-                MessageBox.Show("Bạn phải nhập mã hàng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                cboMasanphamnhap.Focus();
-                return;
-            }
-            if ((txtSoluongnhap.Text.Trim().Length == 0) || (txtSoluongnhap.Text == "0"))
-            {
-                MessageBox.Show("Bạn phải nhập số lượng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtSoluongnhap.Text = "";
-                txtSoluongnhap.Focus();
-                return;
-            }
-            if (txtKhuyenmainhap.Text.Trim().Length == 0)
-            {
-                MessageBox.Show("Bạn phải nhập giảm giá", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtKhuyenmainhap.Focus();
-                return;
-            }
-            sql = "SELECT MaSP FROM tblChiTietHDN WHERE MaSP=N'" + cboMasanphamnhap.SelectedValue + "' AND MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'";
-            if (DAO.CheckKey(sql))
-            {
-                MessageBox.Show("Mã hàng này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ResetValuesHang();
-                cboMasanphamnhap.Focus();
-                return;
-            }
-            // Kiểm tra xem số lượng hàng trong kho còn đủ để cung cấp không?
-            string slStr = DAO.GetFieldValues("SELECT SoLuong FROM tblSanpham WHERE MaSP = N'" + cboMasanphamnhap.SelectedValue + "'");
-
-            sl = 0;
-            if (!double.TryParse(slStr, out sl))
-            {
-                MessageBox.Show("Không lấy được số lượng sản phẩm từ database hoặc dữ liệu không đúng định dạng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            //if (double.TryParse(txtSoluongnhap.Text, out double soLuongNhap))
-            //{
-            //    if (soLuongNhap > sl)
-            //    {
-            //        MessageBox.Show("Số lượng mặt hàng này chỉ còn " + sl, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        txtSoluongnhap.Text = "";
-            //        txtSoluongnhap.Focus();
-            //        return;
-            //    }
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Vui lòng nhập đúng định dạng số cho số lượng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    txtSoluongnhap.Focus();
-            //    return;
-            //}
-
-            // khai báo mã sp
-            string masp = cboMasanphamnhap.SelectedValue.ToString();
-            decimal soluongMoi = Convert.ToDecimal(txtSoluongnhap.Text);
-            decimal gianhapMoi = Convert.ToDecimal(txtGianhap.Text);
-            // Gọi hàm lấy số lượng tồn và giá nhập cũ
-            var (soluongTon, gianhapCu) = LaySoLuongVaGiaNhap(masp);
-
-
-            decimal tongGiaTri = soluongTon * gianhapCu + soluongMoi * gianhapMoi;
-            decimal tongSoLuong = soluongTon + soluongMoi;
-            decimal gianhapTrungBinh = tongGiaTri / tongSoLuong;
-            decimal giaban = gianhapTrungBinh * 1.1m;
-
-            sql = "INSERT INTO tblChiTietHDN(MaHDN, MaSP, SoLuong, DonGia, KhuyenMai, ThanhTien) " +
-                  "VALUES(N'" + txtMahoadonnhap.Text.Trim() + "', N'" + cboMasanphamnhap.SelectedValue + "', " +
-                  txtSoluongnhap.Text + ", " + txtGianhap.Text + ", " + txtKhuyenmainhap.Text + ", " + txtThanhtiennhap.Text + ")";
-            DAO.RunSql(sql);
-
-            sql = "UPDATE tblSanPham SET SoLuong = " + tongSoLuong + ", " +
-                  "GiaNhap = " + gianhapTrungBinh + ", " +
-                  "GiaBan = " + giaban + " WHERE MaSP = N'" + masp + "'";
-            DAO.RunSql(sql);
-            LoadDataGridView();
-
-            // Cập nhật lại số lượng của mặt hàng vào bảng tblHang
-            SLcon = sl + Convert.ToDouble(txtSoluongnhap.Text);
-            sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
-            DAO.RunSql(sql);
-            // Cập nhật lại tổng tiền cho hóa đơn nhập
-            tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonNhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'"));
-            Tongmoi = tong + Convert.ToDouble(txtThanhtiennhap.Text);
-            sql = "UPDATE tblHoaDonNhap SET TongTien =" + Tongmoi + " WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            DAO.RunSql(sql);
-            txtTongtiennhap.Text = Tongmoi.ToString();
-            lblBangchunhap.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(Double.Parse(Tongmoi.ToString()));
-            ResetValuesHang();
-            btnHuyhoadonnhap.Enabled = true;
-            btnThemhoadonnhap.Enabled = true;
-            btnInhoadonnhap.Enabled = true;
+            SaveInvoiceLine(false);
         }
 
 
         // cập nhập lại số lượng khi số lượng nhập thay đổi
         private void txtSoluongnhap_TextChanged(object sender, EventArgs e)
         {
-            //Khi thay đổi số lượng thì thực hiện tính lại thành tiền
-            double tt, sl, dg, gg;
-            if (txtSoluongnhap.Text == "")
-                sl = 0;
-            else
-                sl = Convert.ToDouble(txtSoluongnhap.Text); // báo lỗi nếu nhập sai và yêu cầu nhập lại
-            if (txtKhuyenmainhap.Text == "")
-                gg = 0;
-            else
-                gg = Convert.ToDouble(txtKhuyenmainhap.Text);
-            if (txtGianhap.Text == "")
-                dg = 0;
-            else
-                dg = Convert.ToDouble(txtGianhap.Text);
-            tt = sl * dg - sl * dg * gg / 100;
-            txtThanhtiennhap.Text = tt.ToString();
+            decimal qty, unit, discount;
+            decimal.TryParse(txtSoluongnhap.Text,out qty);
+            decimal.TryParse(txtGianhap.Text,out unit);
+            decimal.TryParse(txtKhuyenmainhap.Text,out discount);
+            txtThanhtiennhap.Text=Math.Round(qty*unit*(1-discount/100m),2).ToString();
         }
 
 
         // cập nhập giá tiền khi giá khuyến mại thay đổi
         private void txtKhuyenmainhap_TextChanged(object sender, EventArgs e)
         {
-            //Khi thay đổi giảm giá thì tính lại thành tiền
-            double tt, sl, dg, gg;
-            if (txtSoluongnhap.Text == "")
-                sl = 0;
-            else
-                sl = Convert.ToDouble(txtSoluongnhap.Text);
-            if (txtKhuyenmainhap.Text == "")
-                gg = 0;
-            else
-                gg = Convert.ToDouble(txtKhuyenmainhap.Text); // lỗi luôn
-            if (txtGianhap.Text == "")
-                dg = 0;
-            else
-                dg = Convert.ToDouble(txtGianhap.Text);
-            tt = sl * dg - sl * dg * gg / 100;
-            txtThanhtiennhap.Text = tt.ToString();
+            decimal qty, unit, discount;
+            decimal.TryParse(txtSoluongnhap.Text,out qty);
+            decimal.TryParse(txtGianhap.Text,out unit);
+            decimal.TryParse(txtKhuyenmainhap.Text,out discount);
+            txtThanhtiennhap.Text=Math.Round(qty*unit*(1-discount/100m),2).ToString();
         }
 
         private void btnInhoadonnhap_Click(object sender, EventArgs e)
@@ -420,8 +262,9 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             exRange.Range["C2:E2"].HorizontalAlignment = COMExcel.XlHAlign.xlHAlignCenter;
             exRange.Range["C2:E2"].Value = "HÓA ĐƠN NHẬP HÀNG";
             // Biểu diễn thông tin chung của hóa đơn bán
-            sql = "SELECT a.MaHDN, a.NgayNhap, a.TongTien, b.TenNCC, b.DiaChi, b.SDT, c.TenNV FROM tblHoaDonNhap AS a, tblNhacungcap AS b, tblNhanvien AS c WHERE a.MaHDN = N'" + txtMahoadonnhap.Text + "' AND a.MaNCC = b.MaNCC AND a.MaNV = c.MaNV";
-            tblThongtinHD = DAO.LoadDataToTable(sql);
+            sql = "SELECT a.MaHDN, a.NgayNhap, a.TongTien, b.TenNCC, b.DiaChi, b.SDT, c.TenNV FROM tblHoaDonNhap AS a, tblNhacungcap AS b, tblNhanvien AS c WHERE a.MaHDN = @v0 AND a.MaNCC = b.MaNCC AND a.MaNV = c.MaNV";
+            var params11730 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMahoadonnhap.Text) };
+            tblThongtinHD = DAO.LoadDataToTable(sql, params11730);
             exRange.Range["B6:C9"].Font.Size = 12;
             exRange.Range["B6:B6"].Value = "Mã hóa đơn:";
             exRange.Range["C6:E6"].MergeCells = true;
@@ -436,13 +279,12 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
             exRange.Range["C9:E9"].MergeCells = true;
             exRange.Range["C9:E9"].Value = tblThongtinHD.Rows[0][5].ToString();
             //Lấy thông tin các mặt hàng
-            sql = "SELECT b.TenSP, a.SoLuong, a.Dongia, a.KhuyenMai, a.ThanhTien " +
-                  "FROM tblChiTietHDN AS a , tblSanpham AS b WHERE a.MaHDN = N'" +
-                  txtMahoadonnhap.Text + "' AND a.MaSP = b.MaSP";
+            sql = "SELECT b.TenSP, a.SoLuong, a.Dongia, a.KhuyenMai, a.ThanhTien FROM tblChiTietHDN AS a , tblSanpham AS b WHERE a.MaHDN = @v0 AND a.MaSP = b.MaSP";
+            var params12891 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMahoadonnhap.Text) };
             //sql = "SELECT b.TenSP, a.SoLuong, b.GiaNhap, a.KhuyenMai, a.ThanhTien " +
             //      "FROM tblChiTietHDN AS a , tblSanpham AS b WHERE a.MaHDN = N'" +
             //      txtMahoadonnhap.Text + "' AND a.MaSP = b.MaSP";
-            tblThongtinHang = DAO.LoadDataToTable(sql);
+            tblThongtinHang = DAO.LoadDataToTable(sql, params12891);
             //Tạo dòng tiêu đề bảng
             exRange.Range["A11:F11"].Font.Bold = true;
             exRange.Range["A11:F11"].HorizontalAlignment = COMExcel.XlHAlign.xlHAlignCenter;
@@ -519,124 +361,33 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void btnHuyhoadonnhap_Click(object sender, EventArgs e)
         {
-            double sl, slcon, slxoa;
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                string sql = "SELECT MaSP,SoLuong FROM tblChiTietHDN WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-                DataTable tblHang = DAO.LoadDataToTable(sql);
-                for (int hang = 0; hang <= tblHang.Rows.Count - 1; hang++)
-                {
-                    // Cập nhật lại số lượng cho các mặt hàng
-                    sl = Convert.ToDouble(DAO.GetFieldValues("SELECT SoLuong FROM tblSanpham WHERE MaSP = N'" + tblHang.Rows[hang][0].ToString() + "'"));
-                    slxoa = Convert.ToDouble(tblHang.Rows[hang][1].ToString());
-                    slcon = sl - slxoa;
-                    sql = "UPDATE tblSanpham SET SoLuong =" + slcon + " WHERE MaSP= N'" + tblHang.Rows[hang][0].ToString() + "'";
-                    DAO.RunSql(sql);
-
-                    //cập nhập lại giá tiền cho các mặt hàng
-                    // Tính lại giá nhập trung bình còn lại
-                    string masp = cboMasanphamnhap.SelectedValue.ToString();
-                    sql = "SELECT SoLuong, DonGia FROM tblChiTietHDN WHERE MaSP = N'" + masp + "' AND MaHDN <> N'" + txtMahoadonnhap.Text + "'";
-                    DataTable tblGiaNhap = DAO.LoadDataToTable(sql);
-
-                    decimal tongSL = 0, tongGiaTri = 0;
-                    foreach (System.Data.DataRow row in tblGiaNhap.Rows)
-                    {
-                        decimal soluong = Convert.ToDecimal(row["SoLuong"]);
-                        decimal dongia = Convert.ToDecimal(row["DonGia"]);
-                        tongSL += soluong;
-                        tongGiaTri += soluong * dongia;
-                    }
-
-                    decimal giaNhapMoi = (tongSL > 0) ? (tongGiaTri / tongSL) : 0;
-                    decimal giaBanMoi = giaNhapMoi * 1.1m;
-
-                    // Cập nhật lại giá nhập và giá bán
-                    sql = "UPDATE tblSanPham SET GiaNhap = " + giaNhapMoi +
-                          ", GiaBan = " + giaBanMoi +
-                          " WHERE MaSP = N'" + masp + "'";
-                    DAO.RunSql(sql);
-                }
-
-                //Xóa chi tiết hóa đơn
-                sql = "DELETE tblChiTietHDN WHERE MaHDN=N'" + txtMahoadonnhap.Text + "'";
-                DAO.RunSql(sql);
-
-                //Xóa hóa đơn
-                sql = "DELETE tblHoaDonNhap WHERE MaHDN=N'" + txtMahoadonnhap.Text + "'";
-                DAO.RunSql(sql);
+            if (MessageBox.Show("Cancel this invoice?", "Confirm", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            try {
+                InvoiceService.Delete(true,txtMahoadonnhap.Text);
+                txtMahoadonnhap.Text = "";
                 ResetValues();
                 LoadDataGridView();
                 btnHuyhoadonnhap.Enabled = false;
                 btnInhoadonnhap.Enabled = false;
-            }
+                btnLuuhoadonnhap.Enabled = false;
+                btnSuahoadonnhap.Enabled = false;
+                btnThemhoadonnhap.Enabled = true;
+            } catch(Exception ex) { MessageBox.Show(ex.Message,"Database",MessageBoxButtons.OK,MessageBoxIcon.Error); }
         }
 
         private void dgvHoadonnhaphang_DoubleClick(object sender, EventArgs e)
         {
-            string MaHangxoa, sql;
-            Double ThanhTienxoa, SoLuongxoa, sl, slcon, tong, tongmoi;
-            if (dgvHoadonnhaphang.Rows.Count == 0)
-            {
-                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            if ((MessageBox.Show("Bạn có chắc chắn muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes))
-            {
-                //Xóa hàng và cập nhật lại số lượng hàng 
-                MaHangxoa = dgvHoadonnhaphang.CurrentRow.Cells[0].Value.ToString();
-                SoLuongxoa = Convert.ToDouble(dgvHoadonnhaphang.CurrentRow.Cells[2].Value.ToString());
-                ThanhTienxoa = Convert.ToDouble(dgvHoadonnhaphang.CurrentRow.Cells[5].Value.ToString());
-                sql = "DELETE tblChiTietHDN WHERE MaHDN=N'" + txtMahoadonnhap.Text + "' AND MaSP = N'" + MaHangxoa + "'";
-                DAO.RunSql(sql);
-                // Cập nhật lại số lượng cho các mặt hàng
-                sl = Convert.ToDouble(DAO.GetFieldValues("SELECT SoLuong FROM tblSanpham WHERE MaSP = N'" + MaHangxoa + "'"));
-                slcon = sl - SoLuongxoa;
-                sql = "UPDATE tblSanpham SET SoLuong =" + slcon + " WHERE MaSP= N'" + MaHangxoa + "'";
-                DAO.RunSql(sql);
-                // Cập nhật lại tổng tiền cho hóa đơn bán
-                tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonNhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'"));
-                tongmoi = tong - ThanhTienxoa;
-                sql = "UPDATE tblHoaDonNhap SET TongTien =" + tongmoi + " WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-                DAO.RunSql(sql);
-                txtTongtiennhap.Text = tongmoi.ToString();
-                lblBangchunhap.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(tongmoi);
+            if (dgvHoadonnhaphang.CurrentRow == null || dgvHoadonnhaphang.CurrentRow.IsNewRow) return;
+            if (MessageBox.Show("Remove this item?", "Confirm", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            try {
+                InvoiceService.Delete(true,txtMahoadonnhap.Text,Convert.ToString(dgvHoadonnhaphang.CurrentRow.Cells[0].Value));
+                LoadInfoHoaDonNhap();
                 LoadDataGridView();
-
-
-                // cập nhập lại giá bán
-                //cập nhập lại giá tiền cho các mặt hàng
-                // Tính lại giá nhập trung bình còn lại
-
-                //string masp = cboMasanphamnhap.SelectedValue.ToString();
-                string masp = cboMasanphamnhap?.SelectedValue?.ToString() ?? string.Empty;
-                //if (string.IsNullOrEmpty(masp))
-                //{
-                //    MessageBox.Show("Vui lòng chọn một mã sản phẩm hợp lệ.");
-                //    return;
-                //}
-                //
-                sql = "SELECT SoLuong, DonGia FROM tblChiTietHDN WHERE MaSP = N'" + masp + "' AND MaHDN <> N'" + txtMahoadonnhap.Text + "'";
-                DataTable tblGiaNhap = DAO.LoadDataToTable(sql);
-
-                decimal tongSL = 0, tongGiaTri = 0;
-                foreach (System.Data.DataRow row in tblGiaNhap.Rows)
-                {
-                    decimal soluong = Convert.ToDecimal(row["SoLuong"]);
-                    decimal dongia = Convert.ToDecimal(row["DonGia"]);
-                    tongSL += soluong;
-                    tongGiaTri += soluong * dongia;
-                }
-
-                decimal giaNhapMoi = (tongSL > 0) ? (tongGiaTri / tongSL) : 0;
-                decimal giaBanMoi = giaNhapMoi * 1.1m;
-
-                // Cập nhật lại giá nhập và giá bán
-                sql = "UPDATE tblSanPham SET GiaNhap = " + giaNhapMoi +
-                      ", GiaBan = " + giaBanMoi +
-                      " WHERE MaSP = N'" + masp + "'";
-                DAO.RunSql(sql);
-            }
+                ResetValuesHang();
+                cboMasanphamnhap.Enabled = true;
+                btnLuuhoadonnhap.Enabled = true;
+                btnSuahoadonnhap.Enabled = false;
+            } catch(Exception ex) { MessageBox.Show(ex.Message,"Database",MessageBoxButtons.OK,MessageBoxIcon.Error); }
         }
 
         // hàm gọi số lượng và giá nhập hiện tại
@@ -688,182 +439,33 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
 
         private void txtGianhap_TextChanged(object sender, EventArgs e)
         {
-            //Khi thay đổi số lượng thì thực hiện tính lại thành tiền
-            double tt, sl, dg, gg;
-            if (txtSoluongnhap.Text == "")
-                sl = 0;
-            else
-                sl = Convert.ToDouble(txtSoluongnhap.Text); // báo lỗi nếu nhập sai và yêu cầu nhập lại
-            if (txtKhuyenmainhap.Text == "")
-                gg = 0;
-            else
-                gg = Convert.ToDouble(txtKhuyenmainhap.Text);
-            if (txtGianhap.Text == "")
-                dg = 0;
-            else
-                dg = Convert.ToDouble(txtGianhap.Text);
-            tt = sl * dg - sl * dg * gg / 100;
-            txtThanhtiennhap.Text = tt.ToString();
+            decimal qty, unit, discount;
+            decimal.TryParse(txtSoluongnhap.Text,out qty);
+            decimal.TryParse(txtGianhap.Text,out unit);
+            decimal.TryParse(txtKhuyenmainhap.Text,out discount);
+            txtThanhtiennhap.Text=Math.Round(qty*unit*(1-discount/100m),2).ToString();
         }
 
         private void btnBoquanhap_Click(object sender, EventArgs e)
         {
-            cboManhacungcap.Enabled = true;
-            cboManhanviennhap.Enabled = true;
-            cboMasanphamnhap.Enabled = true;
-            btnLuuhoadonnhap.Enabled = true;
-            btnSuahoadonnhap.Enabled = true;
-            btnThemhoadonnhap.Enabled = true;
-            ResetValues();
+            ResetValuesHang();
+            cboMasanphamnhap.Enabled=true;
+            btnSuahoadonnhap.Enabled=false;
+            btnLuuhoadonnhap.Enabled=!string.IsNullOrWhiteSpace(txtMahoadonnhap.Text);
+            btnThemhoadonnhap.Enabled=true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            // ✅ Đảm bảo mã không bị rỗngAdd commentMore actions
-            if (string.IsNullOrEmpty(txtMahoadonnhap.Text))
-            {
-                MessageBox.Show("Mã hóa đơn đang bị trống!");
-                return;
-            }
-
-            string sql;
-            double sl, SLcon, Tongmoi;
-            sql = "SELECT MaHDN FROM tblHoaDonNhap WHERE MaHDN=N'" + txtMahoadonnhap.Text + "'";
-            if (!DAO.CheckKey(sql))
-            {
-                // Mã hóa đơn chưa có, tiến hành lưu các thông tin chung
-                // Mã HDBan được sinh tự động do đó không có trường hợp trùng khóa
-                //if (txtNgayban.Text.Length == 0)
-                //{
-                //   MessageBox.Show("Bạn phải nhập ngày bán", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    txtNgayban.Focus();
-                //    return;
-                //}
-                if (cboManhanviennhap.Text.Length == 0)
-                {
-                    MessageBox.Show("Bạn phải nhập nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    cboManhanviennhap.Focus();
-                    return;
-                }
-                if (cboManhacungcap.Text.Length == 0)
-                {
-                    MessageBox.Show("Bạn phải nhập khách hàng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    cboManhacungcap.Focus();
-                    return;
-                }
-                // hình như lỗi
-                sql = "UPDATE tblHoaDonNhap SET " +
-                 " NgayNhap = '" + DAO.ConvertDateTime(txtNgaynhap.Value.ToString()) + "', " +
-                 " MaNV = N'" + cboManhanviennhap.SelectedValue + "', " +
-                 " MaNCC = N'" + cboManhacungcap.SelectedValue + "', " +
-                 " TongTien = " + txtTongtiennhap.Text +
-                 " WHERE MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'"; DAO.RunSql(sql);
-            }
-            // Lưu thông tin của các mặt hàng
-            if (cboMasanphamnhap.Text.Trim().Length == 0)
-            {
-                MessageBox.Show("Bạn phải nhập mã hàng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                cboMasanphamnhap.Focus();
-                return;
-            }
-            if ((txtSoluongnhap.Text.Trim().Length == 0) || (txtSoluongnhap.Text == "0"))
-            {
-                MessageBox.Show("Bạn phải nhập số lượng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtSoluongnhap.Text = "";
-                txtSoluongnhap.Focus();
-                return;
-            }
-            if (txtKhuyenmainhap.Text.Trim().Length == 0)
-            {
-                MessageBox.Show("Bạn phải nhập giảm giá", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtKhuyenmainhap.Focus();
-                return;
-            }
-            //sql = "SELECT MaSP FROM tblChiTietHDN WHERE MaSP=N'" + cboMasanphamnhap.SelectedValue + "' AND MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'";
-            //if (DAO.CheckKey(sql))
-            //{
-            //    MessageBox.Show("Mã hàng này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    ResetValuesHang();
-            //    cboMasanphamnhap.Focus();
-            //    return;
-            //}
-            // Kiểm tra xem số lượng hàng trong kho còn đủ để cung cấp không?
-            string slStr = DAO.GetFieldValues("SELECT SoLuong FROM tblSanpham WHERE MaSP = N'" + cboMasanphamnhap.SelectedValue + "'");
-
-            sl = 0;
-            if (!double.TryParse(slStr, out sl))
-            {
-                MessageBox.Show("Không lấy được số lượng sản phẩm từ database hoặc dữ liệu không đúng định dạng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            //if (double.TryParse(txtSoluongnhap.Text, out double soLuongNhap))
-            //{
-            //    if (soLuongNhap > sl)
-            //    {
-            //        MessageBox.Show("Số lượng mặt hàng này chỉ còn " + sl, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        txtSoluongnhap.Text = "";
-            //        txtSoluongnhap.Focus();
-            //        return;
-            //    }
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Vui lòng nhập đúng định dạng số cho số lượng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    txtSoluongnhap.Focus();
-            //    return;
-            //}
-
-            // khai báo mã sp
-            string masp = cboMasanphamnhap.SelectedValue.ToString();
-            decimal soluongMoi = Convert.ToDecimal(txtSoluongnhap.Text);
-            decimal gianhapMoi = Convert.ToDecimal(txtGianhap.Text);
-            // Gọi hàm lấy số lượng tồn và giá nhập cũ
-            var (soluongTon, gianhapCu) = LaySoLuongVaGiaNhap(masp);
-
-
-            decimal tongGiaTri = soluongTon * gianhapCu + soluongMoi * gianhapMoi;
-            decimal tongSoLuong = soluongTon + soluongMoi;
-            decimal gianhapTrungBinh = tongGiaTri / tongSoLuong;
-            decimal giaban = gianhapTrungBinh * 1.1m;
-
-            sql = "UPDATE tblChiTietHDN SET " +
-            " SoLuong = " + txtSoluongnhap.Text + ", " +
-            " DonGia = " + txtGianhap.Text + ", " +
-            " KhuyenMai = " + txtKhuyenmainhap.Text + ", " +
-            " ThanhTien = " + txtThanhtiennhap.Text +
-            " WHERE MaHDN = N'" + txtMahoadonnhap.Text.Trim() + "'" +
-            " AND MaSP = N'" + cboMasanphamnhap.SelectedValue + "'";
-            DAO.RunSql(sql);
-
-            sql = "UPDATE tblSanPham SET SoLuong = " + tongSoLuong + ", " +
-                  "GiaNhap = " + gianhapTrungBinh + ", " +
-                  "GiaBan = " + giaban + " WHERE MaSP = N'" + masp + "'";
-            DAO.RunSql(sql);
-            LoadDataGridView();
-
-            // Cập nhật lại số lượng của mặt hàng vào bảng tblHang
-            SLcon = sl + Convert.ToDouble(txtSoluongnhap.Text);
-            sql = "UPDATE tblSanpham SET SoLuong =" + SLcon + " WHERE MaSP= N'" + cboMasanphamnhap.SelectedValue + "'";
-            DAO.RunSql(sql);
-            // Cập nhật lại tổng tiền cho hóa đơn nhập
-            //tong = Convert.ToDouble(DAO.GetFieldValues("SELECT TongTien FROM tblHoaDonNhap WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'"));
-            Tongmoi = Convert.ToDouble(txtThanhtiennhap.Text);
-            sql = "UPDATE tblHoaDonNhap SET TongTien =" + Tongmoi + " WHERE MaHDN = N'" + txtMahoadonnhap.Text + "'";
-            DAO.RunSql(sql);
-            txtTongtiennhap.Text = Tongmoi.ToString();
-            lblBangchunhap.Text = "Bằng chữ: " + DAO.ChuyenSoSangChuoi(Double.Parse(Tongmoi.ToString()));
-            ResetValuesHang();
-            btnHuyhoadonnhap.Enabled = true;
-            btnThemhoadonnhap.Enabled = true;
-            btnInhoadonnhap.Enabled = true;
+            SaveInvoiceLine(true);
         }
 
         private void dgvHoadonnhaphang_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvHoadonnhaphang.Rows.Count > 0)
+            if (e.RowIndex >= 0 && dgvHoadonnhaphang.CurrentRow != null && !dgvHoadonnhaphang.CurrentRow.IsNewRow)
             {
-                cboMasanphamnhap.Text = dgvHoadonnhaphang.CurrentRow.Cells[0].Value.ToString();
+                cboMasanphamnhap.SelectedValue = dgvHoadonnhaphang.CurrentRow.Cells[0].Value.ToString();
+                txtGianhap.Text = dgvHoadonnhaphang.CurrentRow.Cells[3].Value.ToString();
                 txtSoluongnhap.Text = dgvHoadonnhaphang.CurrentRow.Cells[2].Value.ToString();
                 txtKhuyenmainhap.Text = dgvHoadonnhaphang.CurrentRow.Cells[4].Value.ToString();
 
@@ -874,6 +476,33 @@ namespace QuanLyCuaHangCafe.Forms.DMHoaDon.FormHoaDonNhap
                 btnLuuhoadonnhap.Enabled = false;
                 btnSuahoadonnhap.Enabled = true;
             }
+        }
+
+        private void SaveInvoiceLine(bool edit)
+        {
+            try
+            {
+                int qty;
+                decimal price, discount;
+                if (!int.TryParse(txtSoluongnhap.Text, out qty) || !decimal.TryParse(txtGianhap.Text, out price) ||
+                    !decimal.TryParse(txtKhuyenmainhap.Text, out discount))
+                    throw new InvalidOperationException("Invalid quantity, price or discount.");
+                InvoiceService.Save(true,edit,txtMahoadonnhap.Text,txtNgaynhap.Value,
+                    Convert.ToString(cboManhanviennhap.SelectedValue),Convert.ToString(cboManhacungcap.SelectedValue),
+                    Convert.ToString(cboMasanphamnhap.SelectedValue),qty,price,discount);
+                LoadInfoHoaDonNhap();
+                LoadDataGridView();
+                ResetValuesHang();
+                cboMasanphamnhap.Enabled = true;
+                cboManhanviennhap.Enabled = false;
+                cboManhacungcap.Enabled = false;
+                btnLuuhoadonnhap.Enabled = true;
+                btnSuahoadonnhap.Enabled = false;
+                btnThemhoadonnhap.Enabled = true;
+                btnHuyhoadonnhap.Enabled = true;
+                btnInhoadonnhap.Enabled = true;
+            }
+            catch(Exception ex) { MessageBox.Show(ex.Message,"Database",MessageBoxButtons.OK,MessageBoxIcon.Error); }
         }
     }
 }

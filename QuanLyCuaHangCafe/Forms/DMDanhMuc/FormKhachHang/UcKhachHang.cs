@@ -94,18 +94,13 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 return;
             }
             //Kiểm tra đã tồn tại mã khách chưa
-            string sqlCheck = "select * from tblKhachhang where MaKH=N'" + makh + "'";
-            if (!DAO.CheckKey(sqlCheck))
+            string sqlCheck = "select * from tblKhachhang where MaKH=@v0";
+            var params3707 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",makh) };
+            if (!DAO.CheckKey(sqlCheck, params3707))
             {
-                string Sql = "insert into tblKhachhang values " +
-                     "(N'" + makh + "', N'" + tenkh + "', N'" + diachi + "', N'" + soDienThoai + "'" +
-                    ")";
-                SqlCommand cmd = new SqlCommand(Sql, DAO.con);
-                try
-                {
-                    cmd.ExecuteNonQuery();
-                }
-                catch (Exception ex) { MessageBox.Show(ex.Message); return; }
+                string Sql = "insert into tblKhachhang values (@v0, @v1, @v2, @v3)";
+                var params3849 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",makh), DAO.P("@v1",tenkh), DAO.P("@v2",diachi), DAO.P("@v3",soDienThoai) };
+                DAO.RunSql(Sql, params3849);
                 LoadDataGridView();
             }
             else { MessageBox.Show("Bị trùng mã khách hàng"); return; }
@@ -131,8 +126,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
             }
             if (MessageBox.Show("Bạn có muốn xóa không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
             {
-                sql = "DELETE FROM tblKhachhang WHERE MaKH = N'" + txtMaKH.Text + "'";
-                DAO.RunSql(sql);
+                sql = "DELETE FROM tblKhachhang WHERE MaKH = @v0";
+                var params5099 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMaKH.Text) };
+                DAO.RunSql(sql, params5099);
                 LoadDataGridView();
                 ResetValues();
             }
@@ -173,10 +169,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                 return;
             }
             string SDT = new string(mskDienthoai.Text.Where(char.IsDigit).ToArray());
-            sql = "UPDATE tblKhachhang SET  TenKH=N'" + txtTenKH.Text.Trim().ToString()
-                  + "',Diachi=N'" + txtDiachi.Text.Trim().ToString() + "',SDT='" 
-                  + SDT + "' WHERE MaKH=N'" + txtMaKH.Text + "'";
-            DAO.RunSql(sql);
+            sql = "UPDATE tblKhachhang SET  TenKH=@v0,Diachi=@v1,SDT=@v2 WHERE MaKH=@v3";
+            var params6840 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtTenKH.Text.Trim().ToString()), DAO.P("@v1",txtDiachi.Text.Trim().ToString()), DAO.P("@v2",SDT), DAO.P("@v3",txtMaKH.Text) };
+            DAO.RunSql(sql, params6840);
             
             LoadDataGridView();
             ResetValues();
@@ -228,21 +223,10 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormKhachHang
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            string sql = "SELECT * FROM tblKhachhang WHERE 1=1";
-            
-            if (!string.IsNullOrWhiteSpace(txtMaKH.Text))
-                sql += " AND MaKH LIKE N'%" + txtMaKH.Text.Trim() + "%'";
-
-            if (!string.IsNullOrWhiteSpace(txtTenKH.Text))
-                sql += " AND TenKH LIKE N'%" + txtTenKH.Text.Trim() + "%'";
-
-            if (!string.IsNullOrWhiteSpace(txtDiachi.Text))
-                sql += " AND DiaChi LIKE N'%" + txtDiachi.Text.Trim() + "%'";
-
-            if (!string.IsNullOrEmpty(mskDienthoai.Text))
-                sql += " AND SDT LIKE N'%" + SDT.Trim() + "%'";
-            //MessageBox.Show(sql);
-            tblKhachHang = DAO.LoadDataToTable(sql);
+            tblKhachHang = DAO.LoadDataToTable(@"SELECT MaKH,TenKH,DiaChi,SDT FROM dbo.tblKhachhang
+                WHERE MaKH LIKE @id AND TenKH LIKE @name AND DiaChi LIKE @address AND SDT LIKE @phone",
+                DAO.P("@id","%"+txtMaKH.Text.Trim()+"%"),DAO.P("@name","%"+txtTenKH.Text.Trim()+"%"),
+                DAO.P("@address","%"+txtDiachi.Text.Trim()+"%"),DAO.P("@phone","%"+SDT.Trim()+"%"));
             if (tblKhachHang.Rows.Count == 0)
             {
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

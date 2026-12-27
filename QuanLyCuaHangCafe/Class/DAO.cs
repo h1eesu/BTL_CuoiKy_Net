@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -7,52 +8,57 @@ namespace QuanLyCuaHangCafe
 {
     internal class DAO
     {
-        public static string connectionString = "Data Source=localhost\\SQLEXPRESS;" +
-            "Initial Catalog=CuaHangCoffe;" +
-            "Integrated Security=True;" +
-            "Encrypt=False";
-        public static SqlConnection con = new SqlConnection();
-        public static void Connect()
+        public static string connectionString
         {
-            try
+            get { return ConfigurationManager.ConnectionStrings["CoffeeStore"].ConnectionString; }
+        }
+
+        public static SqlConnection OpenConnection()
+        {
+            var conn = new SqlConnection(connectionString);
+            try { conn.Open(); return conn; }
+            catch { conn.Dispose(); throw; }
+        }
+        public static void Connect() { using (OpenConnection()) { } }
+        public static void Disconnect() { }
+        public static SqlCommand Command(SqlConnection conn, SqlTransaction tx, string sql, params SqlParameter[] parameters)
+        {
+            var cmd = new SqlCommand(sql, conn, tx);
+            cmd.Parameters.AddRange(parameters);
+            return cmd;
+        }
+        public static SqlParameter P(string name, object value)
+        {
+            return new SqlParameter(name, value ?? DBNull.Value);
+        }
+        public static DataTable LoadDataToTable(string sql, params SqlParameter[] parameters)
+        {
+            using (var conn = OpenConnection())
+            using (var cmd = Command(conn, null, sql, parameters))
+            using (var adapter = new SqlDataAdapter(cmd))
             {
-                con.ConnectionString = connectionString;
-                if (con.State == System.Data.ConnectionState.Closed)
-                {
-                    con.ConnectionString = connectionString;
-                    con.Open();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Kết nối thất bại: " + ex.Message);
+                var table = new DataTable();
+                adapter.Fill(table);
+                return table;
             }
         }
-        public static void Disconnect()
+        public static object Scalar(string sql, params SqlParameter[] parameters)
         {
-            try
-            {
-                if (con.State == System.Data.ConnectionState.Open)
-                {
-                    con.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Ngắt kết nối thất bại: " + ex.Message);
-            }
+            using (var conn = OpenConnection())
+            using (var cmd = Command(conn, null, sql, parameters))
+                return cmd.ExecuteScalar();
         }
-        public static DataTable LoadDataToTable(string sql)
+        public static bool CheckKey(string sql, params SqlParameter[] parameters) { return LoadDataToTable(sql, parameters).Rows.Count > 0; }
+        public static int RunSql(string sql, params SqlParameter[] parameters)
         {
-            using (SqlCommand cmd = new SqlCommand(sql, con))
-            {
-                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
-                {
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    return dt;
-                }
-            }
+            using (var conn = OpenConnection())
+            using (var cmd = Command(conn, null, sql, parameters))
+                return cmd.ExecuteNonQuery();
+        }
+        public static string GetFieldValues(string sql, params SqlParameter[] parameters)
+        {
+            object value = Scalar(sql, parameters);
+            return value == null || value == DBNull.Value ? "" : Convert.ToString(value).Trim();
         }
         public static void LoadPanel(UserControl uc, Panel panel)
         {
@@ -60,68 +66,24 @@ namespace QuanLyCuaHangCafe
             uc.Dock = DockStyle.Fill;
             panel.Controls.Add(uc);
         }
-        public static void LoadDataToComboBox(ComboBox cmb, string sql)
-        {
-            SqlCommand cmd = new SqlCommand(sql, con);
-            SqlDataReader reader = cmd.ExecuteReader();
-            while (reader.Read())
-            {
-                cmb.Items.Add(reader[0].ToString());
-            }
-            reader.Close();
-        }
-        public static bool CheckKey(string sql)
-        {
-            SqlDataAdapter da = new SqlDataAdapter(sql, DAO.con);
-            DataTable table = new DataTable();
-            da.Fill(table);
-            if (table.Rows.Count > 0)
-                return true;
-            else
-                return false;
-        }
-        public static void RunSql(string sql)
-        {
-            SqlCommand cmd = new SqlCommand(sql, con);
-            try
-            {
-                cmd.ExecuteNonQuery();
-            }
-            catch (System.Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-            cmd.Dispose();
-            cmd = null;
-        }
         public static void FillCombo(string sql, ComboBox cbo, string ma, string ten)
         {
-            SqlDataAdapter Mydata = new SqlDataAdapter(sql, DAO.con);
-            DataTable table = new DataTable();
-            Mydata.Fill(table);
-            cbo.DataSource = table;
-            cbo.ValueMember = ma; // Truong gia tri
-            cbo.DisplayMember = ten; // Truong hien thi
+            var data = LoadDataToTable(sql);
+            cbo.DisplayMember = ten;
+            cbo.ValueMember = ma;
+            cbo.DataSource = data;
         }
-        public static string GetFieldValues(string sql)
+        public static void LoadDataToComboBox(ComboBox cbo, string sql)
         {
-            string ma = "";
-            SqlCommand cmd = new SqlCommand(sql, DAO.con);
-            SqlDataReader reader;
-            reader = cmd.ExecuteReader();
-            while (reader.Read())
-            {
-                ma = reader.GetValue(0).ToString();
-            }
-            reader.Close();
-            return ma;
+            var data = LoadDataToTable(sql);
+            cbo.DisplayMember = data.Columns[0].ColumnName;
+            cbo.ValueMember = data.Columns[data.Columns.Count > 1 ? 1 : 0].ColumnName;
+            cbo.DataSource = data;
         }
-        public static string CreateKey(string tiento)
+        public static string CreateKey(string prefix)
         {
-            string datePart = DateTime.Now.ToString("ddMMyy");
-            string timePart = DateTime.Now.ToString("HHmm");
-            string key = tiento + datePart + timePart;
-            return key;
+            long key = Convert.ToInt64(Scalar("SELECT NEXT VALUE FOR dbo.SeqHoaDon"));
+            return prefix + key.ToString("D12");
         }
         static string[] mNumText = "không;một;hai;ba;bốn;năm;sáu;bảy;tám;chín".Split(';');
         //Viết hàm chuyển số hàng chục, giá trị truyền vào là số cần chuyển và một biến đọc phần lẻ hay không ví dụ 101 => một trăm lẻ một
@@ -249,11 +211,10 @@ namespace QuanLyCuaHangCafe
             } while (ty > 0);
             return chuoi + " đồng";
         }
+
         public static string ConvertDateTime(string date)
         {
-            string[] elements = date.Split('/');
-            string dt = string.Format("{0}/{1}/{2}", elements[0], elements[1], elements[2]);
-            return dt;
+            return DateTime.Parse(date).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         }
     }
 }

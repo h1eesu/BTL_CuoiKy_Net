@@ -75,8 +75,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
                 MessageBox.Show("Hãy nhập tên công dụng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtTencongdung.Focus();
             }
-            sql = "UPDATE tblCongDung SET TenCongDung=N'" + txtTencongdung.Text.ToString() + "' WHERE MaCongdung=N'" + txtMacongdung.Text + "'";
-            DAO.RunSql(sql);
+            sql = "UPDATE tblCongDung SET TenCongDung=@v0 WHERE MaCongdung=@v1";
+            var params2767 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtTencongdung.Text.ToString()), DAO.P("@v1",txtMacongdung.Text) };
+            DAO.RunSql(sql, params2767);
             Load_DataGridView();
             btnBoqua.Enabled = false;
             btnThem.Enabled = true;
@@ -97,8 +98,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
             }
             if (MessageBox.Show("Bạn có chắc muốn xóa công dụng này không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                sql = "DELETE tblCongDung WHERE MaCongDung=N'" + txtMacongdung.Text + "'";
-                DAO.RunSql(sql);
+                sql = "DELETE FROM tblCongDung WHERE MaCongDung=@v0";
+                var params3790 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMacongdung.Text) };
+                DAO.RunSql(sql, params3790);
                 Load_DataGridView();
                 ResetValues();
                 btnBoqua.Enabled = true;
@@ -133,15 +135,17 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormCongDung
                 txtTencongdung.Focus();
                 return;
             }
-            sql = "SELECT MaCongDung FROM tblCongDung WHERE MaCongDung=N'" + txtMacongdung.Text.Trim() + "'";
-            if (DAO.CheckKey(sql))
+            sql = "SELECT MaCongDung FROM tblCongDung WHERE MaCongDung=@v0";
+            var params5190 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMacongdung.Text.Trim()) };
+            if (DAO.CheckKey(sql, params5190))
             {
                 MessageBox.Show("Mã công dụng này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtMacongdung.Focus();
                 return;
             }
-            sql = "INSERT INTO tblCongDung(MaCongDung, TenCongDung) VALUES(N'" + txtMacongdung.Text + "',N'" + txtTencongdung.Text + "')";
-            DAO.RunSql(sql);
+            sql = "INSERT INTO tblCongDung(MaCongDung, TenCongDung) VALUES(@v0,@v1)";
+            var params5571 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMacongdung.Text), DAO.P("@v1",txtTencongdung.Text) };
+            DAO.RunSql(sql, params5571);
             MessageBox.Show("Lưu thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Load_DataGridView();
             ResetValues();

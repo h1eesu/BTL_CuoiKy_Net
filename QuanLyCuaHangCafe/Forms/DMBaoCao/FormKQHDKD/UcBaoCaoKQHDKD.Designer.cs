@@ -197,7 +197,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(239, 25);
             this.label8.TabIndex = 35;
-            this.label8.Text = "5. Lợi nhuận trước thuế ";
+            this.label8.Text = "5. Lợi nhuận gộp ";
             // 
             // label9
             // 
@@ -209,7 +209,7 @@
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(271, 50);
             this.label9.TabIndex = 36;
-            this.label9.Text = "6. Chi phí thuế TNDN(20% LNTT)";
+            this.label9.Text = "6. Thuế TNDN (N/A)";
             // 
             // label10
             // 
@@ -221,7 +221,7 @@
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(220, 25);
             this.label10.TabIndex = 37;
-            this.label10.Text = "7. Lợi nhuận sau thuế";
+            this.label10.Text = "7. Lợi nhuận sau thuế (N/A)";
             // 
             // txtDTBH
             // 

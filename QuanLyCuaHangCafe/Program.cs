@@ -16,6 +16,7 @@ namespace QuanLyCuaHangCafe
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.ThreadException += (sender, args) => MessageBox.Show(args.Exception.Message, "Lỗi ứng dụng", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Application.Run(new FormDangNhap());
         }
     }

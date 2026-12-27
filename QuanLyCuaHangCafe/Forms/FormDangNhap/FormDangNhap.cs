@@ -20,19 +20,21 @@ namespace QuanLyCuaHangCafe
 
         private void frmTaikhoan_Load(object sender, EventArgs e)
         {
-            DAO.Connect();
+            // Kết nối được mở theo từng thao tác.
         }
         public bool KiemTraDangNhap(string tenDangNhap, string matKhau)
         {
-            using (SqlConnection conn = new SqlConnection(DAO.connectionString))
+            string stored = DAO.GetFieldValues("SELECT MatKhau FROM dbo.tblTaiKhoan WHERE TenTaiKhoan=@user", DAO.P("@user", tenDangNhap));
+            if (string.IsNullOrEmpty(stored)) return false;
+            string[] parts = stored.Split(':');
+            if (parts.Length != 3) return false;
+            using (var derive = new System.Security.Cryptography.Rfc2898DeriveBytes(matKhau, Convert.FromBase64String(parts[1]), int.Parse(parts[0])))
             {
-                string query = "SELECT COUNT(*) FROM tblTaiKhoan WHERE TenTaiKhoan = @TenTaiKhoan AND MatKhau = @MatKhau";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@TenTaiKhoan", tenDangNhap);
-                cmd.Parameters.AddWithValue("@MatKhau", matKhau);
-                conn.Open();
-                int count = (int)cmd.ExecuteScalar();
-                return count > 0;
+                byte[] expected = Convert.FromBase64String(parts[2]);
+                byte[] actual = derive.GetBytes(expected.Length);
+                int diff = 0;
+                for (int i = 0; i < expected.Length; i++) diff |= expected[i] ^ actual[i];
+                return diff == 0;
             }
         }
         private void button1_Click(object sender, EventArgs e)

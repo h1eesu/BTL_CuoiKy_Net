@@ -23,104 +23,25 @@ namespace Form_HDB_HDN
         }
         private void btnTimkiemHDKD_Click(object sender, EventArgs e)
         {
-            DateTime Ngaybdau = dtpNgaybatdau.Value.Date;
-            DateTime Ngaykthuc = dtpNgayketthuc.Value.Date;
-
-            if (Ngaybdau > Ngaykthuc)
-            {
-                MessageBox.Show("Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc.");
-                return;
-            }
-
-
-            decimal doanhthu = TinhTongDoanhthu(Ngaybdau, Ngaykthuc);
-            decimal khuyenmai = TinhTongKhuyenMai(Ngaybdau, Ngaykthuc);
-            decimal chiphi = TinhTongGiaVon(Ngaybdau, Ngaykthuc);
-
-            // tính toán một số khoản
-            decimal doanhthuthuan = doanhthu - khuyenmai;
-            decimal loinhuantruocthue = doanhthuthuan - chiphi;
-            decimal chiphithue = loinhuantruocthue * 0.2m;
-            decimal loinhuansauthue = loinhuantruocthue - chiphithue;
-
-            // Hiển thị kết quả vào textbox
-            txtDTBH.Text = doanhthu.ToString("N0");
-            txtCKGTDT.Text = khuyenmai.ToString("N0");
-            txtDTTVBH.Text = doanhthuthuan.ToString("N0");
-            txtGVHB.Text = chiphi.ToString("N0");
-            txtLNTT.Text = loinhuantruocthue.ToString("N0");
-            txtCPTTNDN.Text = chiphithue.ToString("N0");
-            txtLNST.Text = loinhuansauthue.ToString("N0");
+            DateTime begin=dtpNgaybatdau.Value.Date, end=dtpNgayketthuc.Value.Date.AddDays(1);
+            if (begin>=end) { MessageBox.Show("Invalid date range."); return; }
+            try {
+                var data=DAO.LoadDataToTable(@"SELECT COALESCE(SUM(CONVERT(decimal(38,2),d.SoLuong*d.DonGia)),0) AS Gross,
+                    COALESCE(SUM(d.ThanhTien),0) AS Net,
+                    COALESCE(SUM(CONVERT(decimal(38,2),d.SoLuong*d.GiaVon)),0) AS Cost
+                    FROM dbo.tblChiTietHDB d JOIN dbo.tblHoaDonBan h ON d.MaHDB=h.MaHDB
+                    WHERE h.NgayBan>=@begin AND h.NgayBan<@end",DAO.P("@begin",begin),DAO.P("@end",end));
+                var row=data.Rows[0];
+                decimal gross=Convert.ToDecimal(row["Gross"]), net=Convert.ToDecimal(row["Net"]),cost=Convert.ToDecimal(row["Cost"]);
+                txtDTBH.Text=gross.ToString("N0");
+                txtCKGTDT.Text=(gross-net).ToString("N0");
+                txtDTTVBH.Text=net.ToString("N0");
+                txtGVHB.Text=cost.ToString("N0");
+                txtLNTT.Text=(net-cost).ToString("N0");
+                txtCPTTNDN.Text="N/A"; txtLNST.Text="N/A";
+            } catch(Exception ex) { MessageBox.Show(ex.Message,"Report",MessageBoxButtons.OK,MessageBoxIcon.Error); }
         }
 
-        public static decimal TinhTongDoanhthu(DateTime Ngaybdau, DateTime Ngaykthuc)
-        {
-            decimal tong = 0;
-            string query = @"SELECT SUM(TongTien) FROM tblHoaDonBan as a WHERE NgayBan >= @Ngaybdau AND NgayBan <= @Ngaykthuc";
-
-            using (SqlConnection con = new SqlConnection(DAO.connectionString))
-            using (SqlCommand cmd = new SqlCommand(query, con))
-            {
-                cmd.Parameters.AddWithValue("@Ngaybdau", Ngaybdau);
-                cmd.Parameters.AddWithValue("@Ngaykthuc", Ngaykthuc);
-
-                con.Open();
-                object result = cmd.ExecuteScalar();
-                con.Close();
-
-                if (result != DBNull.Value)
-                    tong = Convert.ToDecimal(result);
-            }
-
-            return tong;
-        }
-
-        public static decimal TinhTongKhuyenMai(DateTime Ngaybdau, DateTime Ngaykthuc)
-        {
-            decimal tong = 0;
-            string query = @"SELECT SUM(a.KhuyenMai) FROM tblChiTietHDB as a 
-             JOIN tblHoaDonBan as b ON a.MaHDB = b.MaHDB
-             WHERE b.NgayBan >= @Ngaybdau AND b.NgayBan <= @Ngaykthuc";
-
-            using (SqlConnection con = new SqlConnection(DAO.connectionString))
-            using (SqlCommand cmd = new SqlCommand(query, con))
-            {
-                cmd.Parameters.AddWithValue("@Ngaybdau", Ngaybdau);
-                cmd.Parameters.AddWithValue("@Ngaykthuc", Ngaykthuc);
-
-                con.Open();
-                object result = cmd.ExecuteScalar();
-                con.Close();
-
-                if (result != DBNull.Value)
-                    tong = Convert.ToDecimal(result);
-            }
-
-            return tong;
-        }
-
-        public static decimal TinhTongGiaVon(DateTime Ngaybdau, DateTime Ngaykthuc)
-        {
-            decimal tong = 0;
-            string query = @"SELECT SUM(a.TongTien)-SUM(b.KhuyenMai) FROM tblHoaDonNhap as a 
-             JOIN tblChiTietHDN as b ON a.MaHDN = b.MaHDN
-             WHERE a.NgayNhap >= @Ngaybdau AND a.NgayNhap <= @Ngaykthuc";
-
-            using (SqlConnection con = new SqlConnection(DAO.connectionString))
-            using (SqlCommand cmd = new SqlCommand(query, con))
-            {
-                cmd.Parameters.AddWithValue("@Ngaybdau", Ngaybdau);
-                cmd.Parameters.AddWithValue("@Ngaykthuc", Ngaykthuc);
-
-                con.Open();
-                object result = cmd.ExecuteScalar();
-                con.Close();
-
-                if (result != DBNull.Value)
-                    tong = Convert.ToDecimal(result);
-            }
-            return tong;
-        }
         private void btnInhoadonHDKD_Click(object sender, EventArgs e)
         {
             // Khởi động chương trình Excel
@@ -184,13 +105,13 @@ namespace Form_HDB_HDN
             exSheet.Cells[9, 1].Value = "Giá vốn hàng bán:";
             exSheet.Cells[9, 2].Value = txtGVHB.Text;
 
-            exSheet.Cells[10, 1].Value = "Lợi nhuận trước thuế:";
+            exSheet.Cells[10, 1].Value = "Lợi nhuận gộp:";
             exSheet.Cells[10, 2].Value = txtLNTT.Text;
 
-            exSheet.Cells[11, 1].Value = "Chi phí thuế TNDN (20%):";
+            exSheet.Cells[11, 1].Value = "Thuế TNDN (N/A):";
             exSheet.Cells[11, 2].Value = txtCPTTNDN.Text;
 
-            exSheet.Cells[12, 1].Value = "Lợi nhuận sau thuế:";
+            exSheet.Cells[12, 1].Value = "Lợi nhuận sau thuế (N/A):";
             exSheet.Cells[12, 2].Value = txtLNST.Text;
 
             // Căn chỉnh & kẻ viền

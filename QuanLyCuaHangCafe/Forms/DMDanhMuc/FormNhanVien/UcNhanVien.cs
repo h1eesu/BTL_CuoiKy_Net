@@ -142,8 +142,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
             if (MessageBox.Show("Bạn có muốn xóa không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
             {
-                sql = "DELETE tblNhanvien WHERE MaNV=N'" + txtMaNV.Text + "'";
-                DAO.RunSql(sql);
+                sql = "DELETE FROM tblNhanvien WHERE MaNV=@v0";
+                var params5891 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMaNV.Text) };
+                DAO.RunSql(sql, params5891);
                 LoadDataGridView();
                 ResetValues();
                 btnSua.Enabled = false;
@@ -217,14 +218,10 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
             string Ngaysinh = ngaysinh.ToString("yyyy-MM-dd");
             sdt = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
-            sql = "UPDATE tblNhanvien SET  TenNV=N'" + txtTenNV.Text.Trim().ToString() +
-                    "',DiaChi=N'" + txtDiachi.Text.Trim().ToString() +
-                    "',MaQue=N'" + cmbQue.SelectedValue.ToString() +
-                    "',SDT='" + sdt + "',GioiTinh=N'" + gt +
-                    "',NgaySinh='" + Ngaysinh +
-                    "' WHERE MaNV=N'" + txtMaNV.Text + "'";
+            sql = "UPDATE tblNhanvien SET  TenNV=@v0,DiaChi=@v1,MaQue=@v2,SDT=@v3,GioiTinh=@v4,NgaySinh=@v5 WHERE MaNV=@v6";
+            var params8901 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtTenNV.Text.Trim().ToString()), DAO.P("@v1",txtDiachi.Text.Trim().ToString()), DAO.P("@v2",cmbQue.SelectedValue.ToString()), DAO.P("@v3",sdt), DAO.P("@v4",gt), DAO.P("@v5",Ngaysinh), DAO.P("@v6",txtMaNV.Text) };
 
-            DAO.RunSql(sql);
+            DAO.RunSql(sql, params8901);
             LoadDataGridView();
             ResetValues();
             btnSua.Enabled = false;
@@ -296,8 +293,11 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             }
 
 
-            sql = "SELECT MaNV FROM tblNhanvien WHERE MaNV=N'" + txtMaNV.Text.Trim() + "'";
-            if (DAO.CheckKey(sql))
+            sql = "SELECT MaNV FROM tblNhanvien WHERE MaNV=@v0";
+
+
+            var params12035 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMaNV.Text.Trim()) };
+            if (DAO.CheckKey(sql, params12035))
             {
                 MessageBox.Show("Mã nhân viên này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMaNV.Focus();
@@ -307,11 +307,9 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
             string maQue = cmbQue.SelectedValue.ToString();
             string Ngaysinh = ngaysinh.ToString("yyyy-MM-dd");
             string SDT = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
-            sql = "INSERT INTO tblNhanvien(MaNV,TenNV,GioiTinh, DiaChi, MaQue, SDT, NgaySinh) VALUES(N'" +
-                  txtMaNV.Text.Trim() + "', N'" + txtTenNV.Text.Trim() + "', N'" + gt + "', N'" +
-                  txtDiachi.Text.Trim() + "', N'" + maQue + "', N'" + SDT + "', '" +
-                  Ngaysinh + "')";
-            DAO.RunSql(sql);
+            sql = "INSERT INTO tblNhanvien(MaNV,TenNV,GioiTinh, DiaChi, MaQue, SDT, NgaySinh) VALUES(@v0, @v1, @v2, @v3, @v4, @v5, @v6)";
+            var params12628 = new System.Data.SqlClient.SqlParameter[] { DAO.P("@v0",txtMaNV.Text.Trim()), DAO.P("@v1",txtTenNV.Text.Trim()), DAO.P("@v2",gt), DAO.P("@v3",txtDiachi.Text.Trim()), DAO.P("@v4",maQue), DAO.P("@v5",SDT), DAO.P("@v6",Ngaysinh) };
+            DAO.RunSql(sql, params12628);
             LoadDataGridView();
             ResetValues();
             btnXoa.Enabled = true;
@@ -322,122 +320,34 @@ namespace QuanLyCuaHangCafe.Forms.DMDanhMuc.FormNhanVien
         }
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
-            string sql = "SELECT nv.MaNV, nv.TenNV, nv.DiaChi, nv.GioiTinh, nv.NgaySinh, q.TenQue, nv.SDT " +
-                 "FROM tblNhanvien nv " +
-                 "JOIN tblQue q ON nv.MaQue = q.MaQue " +
-                 "WHERE 1=1";
-
-            bool coDieuKien = false;
-
-            if (!string.IsNullOrWhiteSpace(txtMaNV.Text))
+            string[] parts=mskNgaysinh.Text.Trim().Split('/');
+            int? day=null,month=null,year=null;
+            if(parts.Length==3)
             {
-                sql += " AND nv.MaNV LIKE N'%" + txtMaNV.Text.Trim() + "%'";
-                coDieuKien = true;
+                int v;
+                if(!string.IsNullOrWhiteSpace(parts[0])) { if(!int.TryParse(parts[0],out v)||v<1||v>31) {MessageBox.Show("Invalid day.");return;} day=v; }
+                if(!string.IsNullOrWhiteSpace(parts[1])) { if(!int.TryParse(parts[1],out v)||v<1||v>12) {MessageBox.Show("Invalid month.");return;} month=v; }
+                if(!string.IsNullOrWhiteSpace(parts[2])) { if(!int.TryParse(parts[2],out v)||v<1||v>9999) {MessageBox.Show("Invalid year.");return;} year=v; }
+                if(day.HasValue&&month.HasValue&&year.HasValue&&day> DateTime.DaysInMonth(year.Value,month.Value)) {MessageBox.Show("Invalid date.");return;}
             }
-
-            if (!string.IsNullOrWhiteSpace(txtTenNV.Text))
-            {
-                sql += " AND nv.TenNV LIKE N'%" + txtTenNV.Text.Trim() + "%'";
-                coDieuKien = true;
-            }
-
-            if (!string.IsNullOrWhiteSpace(txtDiachi.Text))
-            {
-                sql += " AND nv.DiaChi LIKE N'%" + txtDiachi.Text.Trim() + "%'";
-                coDieuKien = true;
-            }
-
-            string sdt = new string(mskSDT.Text.Where(char.IsDigit).ToArray());
-            if (!string.IsNullOrEmpty(sdt))
-            {
-                sql += " AND nv.SDT LIKE N'%" + sdt + "%'";
-                coDieuKien = true;
-            }
-
-            string ngaysinhInput = mskNgaysinh.Text.Trim();
-            if (!string.IsNullOrWhiteSpace(ngaysinhInput) && ngaysinhInput != "  /  /")
-            {
-                string[] parts = ngaysinhInput.Split('/');
-                if (parts.Length == 3)
-                {
-                    bool hasDay = !string.IsNullOrWhiteSpace(parts[0]);
-                    bool hasMonth = !string.IsNullOrWhiteSpace(parts[1]);
-                    bool hasYear = !string.IsNullOrWhiteSpace(parts[2]);
-
-                    if (hasDay && hasMonth && hasYear)
-                    {
-                        // Tìm đúng ngày sinh
-                        if (DateTime.TryParseExact(ngaysinhInput, "dd/MM/yyyy", null,
-                            System.Globalization.DateTimeStyles.None, out DateTime date))
-                        {
-                            sql += $" AND CONVERT(DATE, nv.NgaySinh) = '{date:yyyy-MM-dd}'";
-                            coDieuKien = true;
-                        }
-                        else
-                        {
-                            MessageBox.Show("Ngày sinh không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        if (hasDay)
-                        {
-                            sql += $" AND DAY(nv.NgaySinh) = {parts[0]}";
-                            coDieuKien = true;
-                        }
-                        if (hasMonth)
-                        {
-                            sql += $" AND MONTH(nv.NgaySinh) = {parts[1]}";
-                            coDieuKien = true;
-                        }
-                        if (hasYear)
-                        {
-                            sql += $" AND YEAR(nv.NgaySinh) = {parts[2]}";
-                            coDieuKien = true;
-                        }
-                    }
-                }
-            }
-
-            if (cmbQue.SelectedIndex != -1)
-            {
-                sql += " AND nv.MaQue LIKE N'%" + cmbQue.SelectedValue.ToString() + "%'";
-                coDieuKien = true;
-            }
-
-            //if (chkNam.CheckState != CheckState.Indeterminate)
-            //{
-            //    string gioiTinh = chkNam.Checked ? "Nam" : "Nữ";
-            //    sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
-            //    coDieuKien = true;
-            //}
-
-            if (rdNam.Checked || rdNu.Checked)
-            {
-                string gioiTinh = rdNam.Checked ? "Nam" : "Nữ";
-                sql += " AND nv.GioiTinh = N'" + gioiTinh + "'";
-                coDieuKien = true;
-            }
-            //else
-            //{
-            //    MessageBox.Show("Vui lòng chọn giới tính");
-            //    return;
-            //}
-
-            if (!coDieuKien)
-            {
-                MessageBox.Show("Hãy nhập ít nhất một điều kiện tìm kiếm!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DataTable dt = DAO.LoadDataToTable(sql);
+            string phone=new string(mskSDT.Text.Where(char.IsDigit).ToArray());
+            string gender=rdNam.Checked?"Nam":rdNu.Checked?"Nữ":"";
+            string que=Convert.ToString(cmbQue.SelectedValue);
+            DataTable dt=DAO.LoadDataToTable(@"SELECT nv.MaNV,nv.TenNV,nv.NgaySinh,nv.GioiTinh,nv.SDT,nv.MaQue,nv.DiaChi
+              FROM dbo.tblNhanvien nv WHERE MaNV LIKE @id AND TenNV LIKE @name AND DiaChi LIKE @address AND SDT LIKE @phone
+              AND (@que='' OR MaQue=@que) AND (@gender='' OR GioiTinh=@gender)
+              AND (@day IS NULL OR DAY(NgaySinh)=@day) AND (@month IS NULL OR MONTH(NgaySinh)=@month) AND (@year IS NULL OR YEAR(NgaySinh)=@year)",
+              DAO.P("@id","%"+txtMaNV.Text.Trim()+"%"),DAO.P("@name","%"+txtTenNV.Text.Trim()+"%"),
+              DAO.P("@address","%"+txtDiachi.Text.Trim()+"%"),DAO.P("@phone","%"+phone+"%"),
+              DAO.P("@que",que),DAO.P("@gender",gender),
+              new SqlParameter("@day",SqlDbType.Int){Value=(object)day??DBNull.Value},
+              new SqlParameter("@month",SqlDbType.Int){Value=(object)month??DBNull.Value},
+              new SqlParameter("@year",SqlDbType.Int){Value=(object)year??DBNull.Value});
             if (dt.Rows.Count == 0)
             {
                 MessageBox.Show("Không có bản ghi thỏa mãn điều kiện!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 dtgNhanVien.DataSource = null;
-                MessageBox.Show(sql);
+
             }
             else
             {
